@@ -1,0 +1,2259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TAKTIS — Cek Stok & Kas (UMKM Stock & Margin Tracker)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            navy: '#0C2C49',
+            tealbrand: '#1C737F',
+            tealsoft: '#E6F3F4',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F8FAFC;
+      background-image:
+        linear-gradient(to right, rgba(12, 44, 73, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(12, 44, 73, 0.045) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: #0C2C49;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .crystal-panel {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(12, 44, 73, 0.09);
+      box-shadow: 0 10px 30px -12px rgba(12, 44, 73, 0.08);
+    }
+    .crystal-card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(12, 44, 73, 0.08);
+      box-shadow: 0 4px 16px -6px rgba(12, 44, 73, 0.06);
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(12, 44, 73, 0.08);
+    }
+    .tab-pill-active {
+      background-color: #0C2C49;
+      color: #FFFFFF;
+    }
+    .tab-pill-idle {
+      color: #475569;
+    }
+    :root {
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    button {
+      transition: transform 140ms var(--ease-out), background-color 140ms ease, border-color 140ms ease, color 140ms ease, opacity 140ms ease;
+    }
+    button:active {
+      transform: scale(0.97);
+    }
+    #btnFilterLowStockCard:active {
+      transform: scale(0.985);
+    }
+    #prodNameSuggestions button:active,
+    #prodCategorySuggestions button:active {
+      transform: none;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .tab-pill-idle:hover {
+        background-color: #E6F3F4;
+        color: #0C2C49;
+      }
+      #btnFilterLowStockCard:hover {
+        border-color: rgba(251, 191, 36, 0.7);
+      }
+    }
+    @media (hover: none) {
+      button:hover {
+        filter: none;
+      }
+    }
+    .modal-backdrop {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 150ms var(--ease-out), visibility 150ms;
+    }
+    .modal-backdrop .modal-panel {
+      opacity: 0;
+      transform: scale(0.96);
+      transition: transform 150ms var(--ease-out), opacity 150ms var(--ease-out);
+    }
+    .modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      transition: opacity 220ms var(--ease-out), visibility 0s;
+    }
+    .modal-backdrop.is-open .modal-panel {
+      opacity: 1;
+      transform: scale(1);
+      transition: transform 220ms var(--ease-out), opacity 200ms var(--ease-out);
+    }
+    #toast {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(120%);
+      transition: transform 200ms var(--ease-out), opacity 180ms var(--ease-out);
+    }
+    #toast.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+      transition: transform 280ms var(--ease-out), opacity 220ms var(--ease-out);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      button:active, #btnFilterLowStockCard:active {
+        transform: none;
+      }
+      .modal-backdrop .modal-panel,
+      .modal-backdrop.is-open .modal-panel,
+      #toast, #toast.is-open {
+        transform: none;
+        transition: opacity 150ms ease;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-tealsoft selection:text-navy">
+
+  <!-- Top Navigation -->
+  <header class="glass-nav sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-navy text-white flex items-center justify-center font-display font-extrabold text-sm tracking-tight shadow-sm">
+          TK
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-display font-bold text-base sm:text-lg text-navy leading-none">TAKTIS</h1>
+            <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-tealsoft text-tealbrand border border-tealbrand/20">
+              Cek Stok &amp; Kas
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 mt-0.5 hidden sm:block">UMKM Stock, Order &amp; Net Margin Starter</p>
+        </div>
+      </div>
+
+      <!-- Navigation Pills -->
+      <nav class="flex items-center gap-1 bg-slate-100/80 p-1 rounded-full border border-slate-200/80">
+        <button type="button" data-tab="overview" class="nav-tab tab-pill-active px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium">
+          Overview
+        </button>
+        <button type="button" data-tab="inventory" class="nav-tab tab-pill-idle px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium">
+          Stock <span id="navLowStockBadge" class="hidden ml-1 px-1.5 py-0.2 rounded-full bg-amber-500 text-white text-[10px] font-mono">0</span>
+        </button>
+        <button type="button" data-tab="orders" class="nav-tab tab-pill-idle px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium">
+          Orders
+        </button>
+      </nav>
+
+      <!-- Primary Actions -->
+      <div class="flex items-center gap-2">
+        <button type="button" id="btnCopyWaRecap" title="Copy WhatsApp Daily Recap" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-medium bg-white border border-slate-200 text-navy hover:bg-tealsoft hover:border-tealbrand/30">
+          <i data-lucide="message-square" class="w-3.5 h-3.5 text-tealbrand"></i>
+          <span class="hidden md:inline">WA Recap</span>
+        </button>
+        <button type="button" id="btnOpenOrderModal" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-navy text-white hover:bg-tealbrand shadow-sm">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>Record Order</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- KPI Row (Always Visible) -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="crystal-card rounded-2xl p-4 sm:p-5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-slate-500">Gross Revenue</span>
+          <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+            <i data-lucide="wallet" class="w-4 h-4"></i>
+          </span>
+        </div>
+        <div id="kpiGross" class="mt-2 font-display font-bold text-xl sm:text-2xl text-navy font-mono">Rp 0</div>
+        <div id="kpiOrderCount" class="mt-1 text-xs text-slate-500">0 orders recorded</div>
+      </div>
+
+      <div class="crystal-card rounded-2xl p-4 sm:p-5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-slate-500">Net Profit (After Fees &amp; HPP)</span>
+          <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <i data-lucide="trending-up" class="w-4 h-4"></i>
+          </span>
+        </div>
+        <div id="kpiNet" class="mt-2 font-display font-bold text-xl sm:text-2xl text-emerald-700 font-mono">Rp 0</div>
+        <div id="kpiMarginPct" class="mt-1 text-xs text-slate-500">0.0% avg net margin</div>
+      </div>
+
+      <div class="crystal-card rounded-2xl p-4 sm:p-5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-slate-500">Stock Asset Value (HPP)</span>
+          <span class="w-8 h-8 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center">
+            <i data-lucide="boxes" class="w-4 h-4"></i>
+          </span>
+        </div>
+        <div id="kpiStockValue" class="mt-2 font-display font-bold text-xl sm:text-2xl text-navy font-mono">Rp 0</div>
+        <div id="kpiSkuCount" class="mt-1 text-xs text-slate-500">0 active SKUs</div>
+      </div>
+
+      <button type="button" id="btnFilterLowStockCard" class="crystal-card rounded-2xl p-4 sm:p-5 text-left hover:border-amber-400/60 group">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-slate-500">Low-Stock Alerts</span>
+          <span class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
+            <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+          </span>
+        </div>
+        <div id="kpiLowStock" class="mt-2 font-display font-bold text-xl sm:text-2xl text-navy font-mono">0</div>
+        <div class="mt-1 text-xs text-tealbrand font-medium group-hover:underline">View items to restock &rarr;</div>
+      </button>
+    </section>
+
+    <!-- TAB 1: OVERVIEW -->
+    <section id="tab-overview" class="space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Chart Panel -->
+        <div class="lg:col-span-2 crystal-panel rounded-2xl p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="font-display font-bold text-base text-navy">Net Profit vs. Fees by Channel</h2>
+              <p class="text-xs text-slate-500">Compare real take-home profit against marketplace admin deductions</p>
+            </div>
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-tealsoft text-tealbrand">04 Sales &amp; Orders</span>
+          </div>
+          <div class="relative h-72">
+            <canvas id="channelChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Low Stock Watchlist + Quick Restock -->
+        <div class="crystal-panel rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="font-display font-bold text-base text-navy">Restock Watchlist</h2>
+              <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200">01 Warehouse</span>
+            </div>
+            <div id="overviewWatchlist" class="space-y-2.5 max-h-60 overflow-y-auto pr-1"></div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs text-slate-500">
+            <span>Auto-deducted on every order</span>
+            <button type="button" id="btnGoToInventory" class="text-tealbrand font-semibold hover:underline">Manage Stock &rarr;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Orders Preview -->
+      <div class="crystal-panel rounded-2xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="font-display font-bold text-base text-navy">Recent Orders &amp; Margins</h2>
+            <p class="text-xs text-slate-500">Latest transactions with automatic COGS (HPP) &amp; channel fee calculation</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btnExportCsv" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-slate-200 text-navy hover:bg-slate-50">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              Export CSV
+            </button>
+            <button type="button" id="btnGoToOrders" class="text-xs font-semibold text-tealbrand hover:underline px-2">All Orders &rarr;</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 text-xs text-slate-500 font-medium">
+                <th class="py-2.5 pr-3">Item</th>
+                <th class="py-2.5 px-3">Channel</th>
+                <th class="py-2.5 px-3 text-right">Qty</th>
+                <th class="py-2.5 px-3 text-right">Gross</th>
+                <th class="py-2.5 px-3 text-right">Fees</th>
+                <th class="py-2.5 pl-3 text-right">Net Profit</th>
+              </tr>
+            </thead>
+            <tbody id="overviewRecentOrders" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: INVENTORY / STOCK -->
+    <section id="tab-inventory" class="hidden space-y-4">
+      <div class="crystal-panel rounded-2xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div class="flex flex-wrap items-center gap-2.5 flex-1 min-w-[220px]">
+            <div class="relative flex-1 max-w-xs flex items-center gap-1.5">
+              <div class="relative flex-1">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                <input id="stockSearchInput" type="text" placeholder="Search or scan SKU + Enter..." class="w-full pl-9 pr-3 py-2 rounded-full text-sm bg-white border border-slate-200 focus:outline-none focus:border-tealbrand" />
+              </div>
+              <button type="button" id="btnScanStockSearch" title="Scan Barcode" class="p-2 rounded-full bg-white border border-slate-200 text-navy hover:bg-tealsoft hover:border-tealbrand/30 shrink-0">
+                <i data-lucide="scan-barcode" class="w-4 h-4 text-tealbrand"></i>
+              </button>
+            </div>
+            <button type="button" id="btnClearStockFilters" class="hidden px-3 py-2 rounded-full text-xs font-medium bg-rose-50 text-rose-700 hover:bg-rose-100">
+              Clear Filters
+            </button>
+            <button type="button" id="btnToggleLowStockOnly" class="px-3.5 py-2 rounded-full text-xs font-medium border border-slate-200 bg-white text-slate-600 hover:bg-amber-50 hover:text-amber-700">
+              Low Stock Only
+            </button>
+            <button type="button" id="btnToggleArchived" class="px-3.5 py-2 rounded-full text-xs font-medium border border-slate-200 bg-white text-slate-600 hover:bg-slate-100">
+              Archived (0)
+            </button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btnOpenSuppliersModal" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-slate-200 text-navy hover:bg-tealsoft">
+              <i data-lucide="truck" class="w-4 h-4 text-tealbrand"></i>
+              Suppliers
+            </button>
+            <button type="button" id="btnOpenProductModal" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-tealbrand text-white hover:bg-navy shadow-sm">
+              <i data-lucide="package-plus" class="w-4 h-4"></i>
+              Add Product
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Source & Supplier/Production Filter Chips -->
+        <div class="mb-4 space-y-2 p-3 rounded-2xl bg-slate-50/80 border border-slate-200/70">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mr-1">Source:</span>
+            <div id="stockSourceChipBar" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mr-1">Supplier / Unit:</span>
+            <div id="stockSupplierChipBar" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 text-xs text-slate-500 font-medium">
+                <th class="py-2.5 pr-3">Product / SKU</th>
+                <th class="py-2.5 px-3">Category</th>
+                <th class="py-2.5 px-3 text-right">HPP (COGS)</th>
+                <th class="py-2.5 px-3 text-right">Sell Price</th>
+                <th class="py-2.5 px-3 text-right">Unit Margin</th>
+                <th class="py-2.5 px-3 text-center">Stock</th>
+                <th class="py-2.5 pl-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="inventoryTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ORDERS -->
+    <section id="tab-orders" class="hidden space-y-4">
+      <div class="crystal-panel rounded-2xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <select id="orderChannelFilter" class="px-3.5 py-2 rounded-full text-xs sm:text-sm bg-white border border-slate-200 text-navy focus:outline-none focus:border-tealbrand">
+              <option value="ALL">All Channels</option>
+              <option value="WhatsApp Direct">WhatsApp Direct (0%)</option>
+              <option value="Shopee">Shopee (8.5%)</option>
+              <option value="Tokopedia">Tokopedia (6.5%)</option>
+              <option value="TikTok Shop">TikTok Shop (8.0%)</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btnResetDemoData" class="px-3 py-1.5 rounded-full text-xs font-medium text-slate-500 hover:text-rose-600 hover:bg-rose-50">
+              Reset Demo Data
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 text-xs text-slate-500 font-medium">
+                <th class="py-2.5 pr-3">Date</th>
+                <th class="py-2.5 px-3">Product</th>
+                <th class="py-2.5 px-3">Channel</th>
+                <th class="py-2.5 px-3 text-right">Qty</th>
+                <th class="py-2.5 px-3 text-right">Gross</th>
+                <th class="py-2.5 px-3 text-right">HPP + Fees</th>
+                <th class="py-2.5 px-3 text-right">Net Profit</th>
+                <th class="py-2.5 pl-3 text-right">Remove</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer Note -->
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 pb-8 pt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+    <span>TAKTIS Starter Kit &bull; Local-first storage (ready for Supabase + Cloudflare Pages)</span>
+    <span class="font-mono">IDR Currency &bull; Real-time Margin Guard</span>
+  </footer>
+
+  <!-- MODAL: Record Order -->
+  <div id="orderModal" class="modal-backdrop fixed inset-0 z-50 bg-navy/40 flex items-center justify-center p-4">
+    <div class="modal-panel bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-display font-bold text-lg text-navy">Record New Order</h3>
+        <button type="button" id="btnCloseOrderModal" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="orderForm" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Scan Barcode / Quick SKU (USB or Camera)</label>
+          <div class="flex items-center gap-2">
+            <input id="orderSkuScanInput" type="text" placeholder="Scan barcode or type SKU + Enter..." class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-sm font-mono uppercase focus:outline-none focus:border-tealbrand" />
+            <button type="button" id="btnScanOrderSku" title="Scan with Camera" class="px-3 py-2 rounded-xl bg-tealsoft text-tealbrand hover:bg-tealbrand hover:text-white inline-flex items-center gap-1 text-xs font-semibold shrink-0">
+              <i data-lucide="scan-barcode" class="w-4 h-4"></i>
+              <span>Scan</span>
+            </button>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Product</label>
+          <select id="orderProductSelect" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-tealbrand"></select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Quantity</label>
+            <input id="orderQtyInput" type="number" min="1" value="1" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-mono focus:outline-none focus:border-tealbrand" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Sales Channel</label>
+            <select id="orderChannelSelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-tealbrand">
+              <option value="WhatsApp Direct">WhatsApp Direct</option>
+              <option value="Shopee">Shopee</option>
+              <option value="Tokopedia">Tokopedia</option>
+              <option value="TikTok Shop">TikTok Shop</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Channel Fee (%)</label>
+            <input id="orderFeeInput" type="number" min="0" max="50" step="0.1" value="0" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-mono focus:outline-none focus:border-tealbrand" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Extra / Packaging (Rp)</label>
+            <input id="orderExtraCostInput" type="number" min="0" step="1" value="0" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-mono focus:outline-none focus:border-tealbrand" />
+          </div>
+        </div>
+
+        <!-- Live Margin Preview -->
+        <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5 space-y-1.5 text-xs">
+          <div class="flex justify-between text-slate-600">
+            <span>Gross Total</span>
+            <span id="previewGross" class="font-mono font-semibold text-navy">Rp 0</span>
+          </div>
+          <div class="flex justify-between text-slate-600">
+            <span>COGS (HPP) + Packaging</span>
+            <span id="previewHpp" class="font-mono">Rp 0</span>
+          </div>
+          <div class="flex justify-between text-slate-600">
+            <span>Marketplace Admin Fee</span>
+            <span id="previewFee" class="font-mono text-rose-600">-Rp 0</span>
+          </div>
+          <div class="pt-1.5 border-t border-slate-200 flex justify-between items-center font-semibold text-sm">
+            <span class="text-navy">Estimated Net Profit</span>
+            <span id="previewNet" class="font-mono text-emerald-700">Rp 0</span>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="btnCancelOrderModal" class="px-4 py-2 rounded-full text-xs font-medium text-slate-600 hover:bg-slate-100">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-navy text-white hover:bg-tealbrand">Save Order &amp; Deduct Stock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Add / Edit Product -->
+  <div id="productModal" class="modal-backdrop fixed inset-0 z-50 bg-navy/40 flex items-center justify-center p-4">
+    <div class="modal-panel bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="productModalTitle" class="font-display font-bold text-lg text-navy">Add New Product</h3>
+        <button type="button" id="btnCloseProductModal" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="productForm" class="space-y-3.5">
+        <input type="hidden" id="prodEditId" value="" />
+        <div class="grid grid-cols-3 gap-3">
+          <div class="col-span-1">
+            <div class="flex items-center justify-between mb-1">
+              <label class="block text-xs font-medium text-slate-600">SKU / Barcode</label>
+              <button type="button" id="btnAutoSku" title="Generate SKU for unbarcoded item" class="text-[10px] font-mono font-semibold text-tealbrand hover:underline">Auto</button>
+            </div>
+            <div class="flex items-center gap-1">
+              <input id="prodSkuInput" type="text" required placeholder="KOP-01" class="w-full min-w-0 px-2.5 py-2 rounded-xl border border-slate-200 text-sm font-mono uppercase focus:outline-none focus:border-tealbrand" />
+              <button type="button" id="btnScanProdSku" title="Scan Barcode" class="p-2 rounded-xl bg-tealsoft text-tealbrand hover:bg-tealbrand hover:text-white shrink-0">
+                <i data-lucide="scan-barcode" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+          <div class="col-span-2">
+            <label class="block text-xs font-medium text-slate-600 mb-1">Product Name</label>
+            <input id="prodNameInput" type="text" required placeholder="Kopi Susu Gula Aren 1L" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-tealbrand" />
+          </div>
+        </div>
+        <div id="prodNameSuggestions" class="hidden flex flex-wrap items-center gap-1.5"></div>
+        <div id="duplicateWarningBanner" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs space-y-2">
+          <div class="flex items-start gap-2 text-amber-900">
+            <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+            <div>
+              <div class="font-semibold">Possible duplicate product detected</div>
+              <div id="duplicateWarningText" class="text-amber-800 mt-0.5"></div>
+            </div>
+          </div>
+          <div class="flex items-center justify-end gap-2">
+            <button type="button" id="btnRestockDuplicate" class="px-3 py-1 rounded-full text-xs font-semibold bg-navy text-white hover:bg-tealbrand">
+              Restock Existing
+            </button>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Category</label>
+            <input id="prodCatInput" type="text" required placeholder="Beverage / Skincare" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-tealbrand" />
+            <div id="prodCategorySuggestions" class="hidden flex flex-wrap items-center gap-1 mt-1.5"></div>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Default Stock Source</label>
+            <select id="prodSourceInput" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-tealbrand">
+              <option value="Supplier">Supplier</option>
+              <option value="Production">Production</option>
+              <option value="Marketplace">Marketplace</option>
+              <option value="Consignment">Consignment</option>
+              <option value="Return">Return</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-xs font-medium text-slate-600">Supplier (Auto-matched by SKU prefix)</label>
+            <div class="flex items-center gap-2">
+              <span id="prodAutoMatchHint" class="hidden text-[11px] font-mono text-tealbrand font-semibold"></span>
+              <button type="button" id="btnProdQuickAddSupplier" class="text-[11px] font-semibold text-tealbrand hover:underline">+ New Supplier</button>
+            </div>
+          </div>
+          <select id="prodSupplierInput" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-tealbrand"></select>
+          <div id="prodNewPrefixBox" class="hidden mt-2 p-2.5 rounded-xl bg-tealsoft/60 border border-tealbrand/20 text-xs space-y-1.5">
+            <div class="text-navy font-medium">
+              Unrecognized prefix <code id="prodDetectedPrefixLabel" class="font-mono font-bold px-1 py-0.5 rounded bg-white"></code>
+            </div>
+            <label class="flex items-center gap-2 text-slate-700 cursor-pointer">
+              <input id="prodSavePrefixCheck" type="checkbox" checked class="rounded border-slate-300 text-tealbrand focus:ring-tealbrand" />
+              <span>Save prefix rule to selected supplier for future scans</span>
+            </label>
+          </div>
+          <div id="prodQuickSupplierBox" class="hidden mt-2 p-2.5 rounded-xl bg-amber-50/70 border border-amber-200 space-y-2">
+            <div class="text-[11px] font-semibold text-amber-900">Supplier not listed? Enter new supplier below (auto-saved with product):</div>
+            <input id="prodQuickSupName" type="text" placeholder="New supplier name (e.g. PT Teh Nusantara)" class="w-full px-2.5 py-1.5 rounded-lg border border-amber-200 bg-white text-xs focus:outline-none focus:border-tealbrand" />
+            <div class="flex items-center gap-2">
+              <input id="prodQuickSupContact" type="text" placeholder="WhatsApp / Contact (optional)" class="flex-1 px-2.5 py-1.5 rounded-lg border border-amber-200 bg-white text-xs focus:outline-none focus:border-tealbrand" />
+              <button type="button" id="btnSaveProdQuickSupplier" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy text-white hover:bg-tealbrand">Save</button>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">HPP / Cost (Rp)</label>
+            <input id="prodHppInput" type="number" min="0" step="1" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-mono focus:outline-none focus:border-tealbrand" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Sell Price (Rp)</label>
+            <input id="prodPriceInput" type="number" min="0" step="1" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-mono focus:outline-none focus:border-tealbrand" />
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Current Stock</label>
+            <input id="prodStockInput" type="number" min="0" required class="w-full px-2.5 py-2 rounded-xl border border-slate-200 text-sm font-mono focus:outline-none focus:border-tealbrand" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Low Alert</label>
+            <input id="prodMinStockInput" type="number" min="0" value="5" required class="w-full px-2.5 py-2 rounded-xl border border-slate-200 text-sm font-mono focus:outline-none focus:border-tealbrand" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Min Restock</label>
+            <input id="prodMinRestockInput" type="number" min="1" value="5" required class="w-full px-2.5 py-2 rounded-xl border border-slate-200 text-sm font-mono focus:outline-none focus:border-tealbrand" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="btnCancelProductModal" class="px-4 py-2 rounded-full text-xs font-medium text-slate-600 hover:bg-slate-100">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-tealbrand text-white hover:bg-navy">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Camera Barcode Scanner -->
+  <div id="scannerModal" class="modal-backdrop fixed inset-0 z-50 bg-navy/50 flex items-center justify-center p-4">
+    <div class="modal-panel bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 space-y-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-bold text-base text-navy">Scan Barcode / QR</h3>
+          <p class="text-[11px] text-slate-500">Point camera at EAN-13, Code 128, or QR label</p>
+        </div>
+        <button type="button" id="btnCloseScannerModal" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="barcodeReader" class="w-full rounded-xl overflow-hidden bg-slate-900 min-h-[210px] flex items-center justify-center text-xs text-slate-300"></div>
+      <div id="scannerStatus" class="text-xs text-slate-500 text-center">Starting camera...</div>
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <button type="button" id="btnSimulateScan" class="px-3 py-1.5 rounded-full text-xs font-medium bg-tealsoft text-tealbrand hover:bg-tealbrand hover:text-white">
+          Simulate Scan (KOP-1L)
+        </button>
+        <button type="button" id="btnCancelScannerModal" class="px-4 py-1.5 rounded-full text-xs font-medium text-slate-600 hover:bg-slate-100">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Restock Product (with Min Restock Validation) -->
+  <div id="restockModal" class="modal-backdrop fixed inset-0 z-50 bg-navy/40 flex items-center justify-center p-4">
+    <div class="modal-panel bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h3 class="font-display font-bold text-base text-navy">Restock Product</h3>
+          <p id="restockProductLabel" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+        <button type="button" id="btnCloseRestockModal" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="restockForm" class="space-y-3">
+        <input type="hidden" id="restockProductId" value="" />
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1.5">Stock Source (1-Tap)</label>
+          <div id="restockSourceChips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-xs font-medium text-slate-600">Select Supplier</label>
+            <button type="button" id="btnToggleQuickSupplier" class="text-[11px] font-semibold text-tealbrand hover:underline">+ Quick Add</button>
+          </div>
+          <select id="restockSupplierSelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-tealbrand"></select>
+          <div id="quickSupplierBox" class="hidden mt-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <input id="quickSupplierName" type="text" placeholder="New supplier name (e.g. PT Kopi Jaya)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:border-tealbrand" />
+            <div class="flex items-center gap-2">
+              <input id="quickSupplierContact" type="text" placeholder="WhatsApp / Contact (optional)" class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:border-tealbrand" />
+              <button type="button" id="btnSaveQuickSupplier" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy text-white hover:bg-tealbrand">Add</button>
+            </div>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Batch / PO Note (Optional)</label>
+          <input id="restockSourceRefInput" type="text" placeholder="e.g. PO-104 or Batch #12" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-tealbrand" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Restock Quantity</label>
+          <input id="restockAmountInput" type="number" min="1" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-mono focus:outline-none focus:border-tealbrand" />
+          <p id="restockMinHint" class="text-[11px] text-slate-500 mt-1 font-mono"></p>
+          <p id="restockError" class="hidden text-xs text-rose-600 mt-1 font-medium"></p>
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" id="btnCancelRestockModal" class="px-4 py-1.5 rounded-full text-xs font-medium text-slate-600 hover:bg-slate-100">Cancel</button>
+          <button type="submit" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-tealbrand text-white hover:bg-navy">Confirm Restock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Manage Suppliers -->
+  <div id="suppliersModal" class="modal-backdrop fixed inset-0 z-50 bg-navy/40 flex items-center justify-center p-4">
+    <div class="modal-panel bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-bold text-base text-navy">Manage Suppliers</h3>
+          <p class="text-xs text-slate-500">Saved vendors &amp; consignment partners</p>
+        </div>
+        <button type="button" id="btnCloseSuppliersModal" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="supplierForm" class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+        <div class="grid grid-cols-2 gap-2">
+          <input id="supNameInput" type="text" required placeholder="Supplier Name" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:border-tealbrand" />
+          <input id="supContactInput" type="text" placeholder="WhatsApp / Phone" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:border-tealbrand" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <input id="supPrefixesInput" type="text" placeholder="SKU Prefixes (e.g. MAT-, 8992)" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-mono uppercase focus:outline-none focus:border-tealbrand" />
+          <select id="supDefaultSourceInput" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:border-tealbrand">
+            <option value="Supplier">Source: Supplier</option>
+            <option value="Production">Source: Production</option>
+            <option value="Marketplace">Source: Marketplace</option>
+            <option value="Consignment">Source: Consignment</option>
+            <option value="Return">Source: Return</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="supNoteInput" type="text" placeholder="Category / Note (optional)" class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:border-tealbrand" />
+          <button type="submit" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-tealbrand text-white hover:bg-navy">Add Supplier</button>
+        </div>
+      </form>
+
+      <div id="suppliersList" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: Bulk Archive / Delete Supplier Items -->
+  <div id="bulkSupplierModal" class="modal-backdrop fixed inset-0 z-50 bg-navy/50 flex items-center justify-center p-4">
+    <div class="modal-panel bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-bold text-base text-navy">Remove Supplier Items</h3>
+          <p id="bulkSupplierSubtitle" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+        <button type="button" id="btnCloseBulkSupplierModal" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="bulkSupplierSkuList" class="max-h-44 overflow-y-auto space-y-1.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs"></div>
+      <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+        <input id="bulkAlsoRemoveSupplier" type="checkbox" checked class="rounded border-slate-300 text-tealbrand focus:ring-tealbrand" />
+        <span>Also remove this supplier from the Suppliers directory</span>
+      </label>
+      <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+        <button type="button" id="btnCancelBulkSupplierModal" class="px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-600 hover:bg-slate-100">Cancel</button>
+        <button type="button" id="btnConfirmArchiveSupplierItems" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-900 hover:bg-amber-200">Archive (Keep History)</button>
+        <button type="button" id="btnConfirmDeleteSupplierItems" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-rose-600 text-white hover:bg-rose-700">Delete Permanently</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-navy text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-3">
+    <span id="toastText">Saved</span>
+    <button type="button" id="toastUndoBtn" class="hidden px-2.5 py-0.5 rounded-full bg-tealbrand text-white text-xs font-semibold hover:bg-white hover:text-navy">Undo</button>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'taktis_cek_stok_kas_v1';
+
+    const CHANNEL_DEFAULT_FEES = {
+      'WhatsApp Direct': 0,
+      'Shopee': 8.5,
+      'Tokopedia': 6.5,
+      'TikTok Shop': 8.0
+    };
+
+    const STOCK_SOURCES = ['Supplier', 'Production', 'Marketplace', 'Consignment', 'Return'];
+
+    const DEMO_SUPPLIERS = [
+      { id: 'sup1', name: 'PT Uji Matcha', contact: '0812-8800-1122', note: 'Matcha & Beverage', skuPrefixes: 'MAT-, UJI-', defaultSource: 'Supplier' },
+      { id: 'sup2', name: 'CV Sehat Sentosa', contact: '0813-7700-3344', note: 'Granola & Dry Food', skuPrefixes: 'CRN-, GRN-', defaultSource: 'Supplier' },
+      { id: 'sup3', name: 'Dapur Manado', contact: '0852-9900-5566', note: 'Consignment Sambal', skuPrefixes: 'SAM-', defaultSource: 'Consignment' },
+      { id: 'sup4', name: 'In-House Kitchen', contact: 'Internal', note: 'Production', skuPrefixes: 'KOP-, BUN-', defaultSource: 'Production' }
+    ];
+
+    const DEMO_PRODUCTS = [
+      { id: 'p1', sku: 'KOP-1L', name: 'Kopi Susu Gula Aren 1L', category: 'Beverage', defaultSource: 'Production', supplierId: 'sup4', lastSourceRef: 'In-House Kitchen · Batch #08', hpp: 38000, price: 75000, stock: 18, minStock: 8, minRestockQty: 12, isArchived: false },
+      { id: 'p2', sku: 'MAT-250', name: 'Matcha Latte Bottled 250ml', category: 'Beverage', defaultSource: 'Supplier', supplierId: 'sup1', lastSourceRef: 'PT Uji Matcha', hpp: 14500, price: 28000, stock: 4, minStock: 10, minRestockQty: 24, isArchived: false },
+      { id: 'p3', sku: 'CRN-500', name: 'Artisan Granola Jar 500g', category: 'Dry Food', defaultSource: 'Supplier', supplierId: 'sup2', lastSourceRef: 'CV Sehat Sentosa', hpp: 32000, price: 65000, stock: 24, minStock: 6, minRestockQty: 6, isArchived: false },
+      { id: 'p4', sku: 'SAM-200', name: 'Sambal Roa Kemasan 200g', category: 'Condiment', defaultSource: 'Consignment', supplierId: 'sup3', lastSourceRef: 'Dapur Manado', hpp: 19000, price: 42000, stock: 5, minStock: 8, minRestockQty: 10, isArchived: false },
+      { id: 'p5', sku: 'BUN-01', name: 'Taktis UMKM Starter Bundle', category: 'Bundle', defaultSource: 'Production', supplierId: 'sup4', lastSourceRef: 'In-House Kitchen · Pack Team', hpp: 68000, price: 135000, stock: 12, minStock: 5, minRestockQty: 5, isArchived: false }
+    ];
+
+    const DEMO_ORDERS = [
+      { id: 'o1', date: '2026-12-08', productId: 'p1', productName: 'Kopi Susu Gula Aren 1L', qty: 4, channel: 'WhatsApp Direct', unitPrice: 75000, unitHpp: 38000, feePct: 0, extraCost: 5000, grossTotal: 300000, feeAmount: 0, netProfit: 143000 },
+      { id: 'o2', date: '2026-12-08', productId: 'p3', productName: 'Artisan Granola Jar 500g', qty: 3, channel: 'Shopee', unitPrice: 65000, unitHpp: 32000, feePct: 8.5, extraCost: 3000, grossTotal: 195000, feeAmount: 16575, netProfit: 79425 },
+      { id: 'o3', date: '2026-12-07', productId: 'p2', productName: 'Matcha Latte Bottled 250ml', qty: 6, channel: 'TikTok Shop', unitPrice: 28000, unitHpp: 14500, feePct: 8.0, extraCost: 4000, grossTotal: 168000, feeAmount: 13440, netProfit: 63560 },
+      { id: 'o4', date: '2026-12-07', productId: 'p4', productName: 'Sambal Roa Kemasan 200g', qty: 5, channel: 'Tokopedia', unitPrice: 42000, unitHpp: 19000, feePct: 6.5, extraCost: 2500, grossTotal: 210000, feeAmount: 13650, netProfit: 98850 },
+      { id: 'o5', date: '2026-12-06', productId: 'p5', productName: 'Taktis UMKM Starter Bundle', qty: 2, channel: 'WhatsApp Direct', unitPrice: 135000, unitHpp: 68000, feePct: 0, extraCost: 0, grossTotal: 270000, feeAmount: 0, netProfit: 134000 }
+    ];
+
+    let state = {
+      products: [],
+      orders: [],
+      suppliers: [],
+      activeTab: 'overview',
+      stockSearch: '',
+      stockSourceFilter: 'ALL',
+      stockSupplierFilter: 'ALL',
+      lowStockOnly: false,
+      showArchived: false,
+      orderChannelFilter: 'ALL'
+    };
+
+    let channelChartInstance = null;
+    let toastTimer = null;
+    let html5QrInstance = null;
+    let scannerTarget = null;
+    let matchedDuplicateId = null;
+    let selectedRestockSource = 'Supplier';
+    let bulkTargetSupplierId = null;
+    let detectedUnmatchedPrefix = '';
+    let pendingUndoFn = null;
+
+    function formatIDR(num) {
+      const val = Math.round(Number(num) || 0);
+      return 'Rp ' + val.toLocaleString('id-ID');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.products) && Array.isArray(parsed.orders)) {
+            state.products = parsed.products.map(p => ({
+              ...p,
+              minRestockQty: Math.max(1, Number(p.minRestockQty) || 5),
+              defaultSource: p.defaultSource || 'Supplier',
+              supplierId: p.supplierId || '',
+              lastSourceRef: p.lastSourceRef || '',
+              isArchived: Boolean(p.isArchived)
+            }));
+            state.orders = parsed.orders;
+            state.suppliers = Array.isArray(parsed.suppliers) && parsed.suppliers.length
+              ? parsed.suppliers
+              : JSON.parse(JSON.stringify(DEMO_SUPPLIERS));
+            return;
+          }
+        }
+      } catch (e) {}
+      state.products = JSON.parse(JSON.stringify(DEMO_PRODUCTS));
+      state.orders = JSON.parse(JSON.stringify(DEMO_ORDERS));
+      state.suppliers = JSON.parse(JSON.stringify(DEMO_SUPPLIERS));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          products: state.products,
+          orders: state.orders,
+          suppliers: state.suppliers
+        }));
+      } catch (e) {}
+    }
+
+    function openModalEl(id) {
+      document.getElementById(id).classList.add('is-open');
+    }
+    function closeModalEl(id) {
+      document.getElementById(id).classList.remove('is-open');
+    }
+
+    function showToast(msg, undoFn) {
+      const el = document.getElementById('toast');
+      const undoBtn = document.getElementById('toastUndoBtn');
+      document.getElementById('toastText').textContent = msg;
+      pendingUndoFn = typeof undoFn === 'function' ? undoFn : null;
+      undoBtn.classList.toggle('hidden', !pendingUndoFn);
+      el.classList.add('is-open');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('is-open');
+        pendingUndoFn = null;
+      }, pendingUndoFn ? 4500 : 2600);
+    }
+
+    document.getElementById('toastUndoBtn').addEventListener('click', () => {
+      if (pendingUndoFn) {
+        const fn = pendingUndoFn;
+        pendingUndoFn = null;
+        document.getElementById('toast').classList.remove('is-open');
+        fn();
+      }
+    });
+
+    function setTab(tabName) {
+      state.activeTab = tabName;
+      ['overview', 'inventory', 'orders'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tabName);
+      });
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const isCurrent = btn.dataset.tab === tabName;
+        btn.classList.toggle('tab-pill-active', isCurrent);
+        btn.classList.toggle('tab-pill-idle', !isCurrent);
+      });
+      renderAll();
+    }
+
+    function renderKPIs() {
+      const gross = state.orders.reduce((s, o) => s + o.grossTotal, 0);
+      const net = state.orders.reduce((s, o) => s + o.netProfit, 0);
+      const marginPct = gross > 0 ? ((net / gross) * 100).toFixed(1) : '0.0';
+      const activeProducts = state.products.filter(p => !p.isArchived);
+      const archivedCount = state.products.length - activeProducts.length;
+      const stockVal = activeProducts.reduce((s, p) => s + (p.hpp * p.stock), 0);
+      const lowStockCount = activeProducts.filter(p => p.stock <= p.minStock).length;
+      const archBtn = document.getElementById('btnToggleArchived');
+      if (archBtn) archBtn.textContent = `Archived (${archivedCount})`;
+
+      document.getElementById('kpiGross').textContent = formatIDR(gross);
+      document.getElementById('kpiOrderCount').textContent = `${state.orders.length} orders recorded`;
+      document.getElementById('kpiNet').textContent = formatIDR(net);
+      document.getElementById('kpiMarginPct').textContent = `${marginPct}% avg net margin`;
+      document.getElementById('kpiStockValue').textContent = formatIDR(stockVal);
+      document.getElementById('kpiSkuCount').textContent = `${activeProducts.length} active SKUs`;
+      document.getElementById('kpiLowStock').textContent = lowStockCount;
+
+      const badge = document.getElementById('navLowStockBadge');
+      if (lowStockCount > 0) {
+        badge.textContent = lowStockCount;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function renderOverview() {
+      const lowItems = state.products.filter(p => !p.isArchived && p.stock <= p.minStock);
+      const watchlistEl = document.getElementById('overviewWatchlist');
+      if (lowItems.length === 0) {
+        watchlistEl.innerHTML = `<div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200/70 text-xs text-emerald-800">All SKUs are above minimum stock levels.</div>`;
+      } else {
+        watchlistEl.innerHTML = lowItems.map(p => `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-amber-200/80">
+            <div class="min-w-0">
+              <div class="text-xs font-semibold text-navy truncate">${escapeHtml(p.name)}</div>
+              <div class="text-[11px] text-amber-700 font-mono">${p.stock} left (min ${p.minStock})</div>
+            </div>
+            <button type="button" onclick="quickAdjustStock('${p.id}', ${Math.max(1, p.minRestockQty || 1)})" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-tealsoft text-tealbrand hover:bg-tealbrand hover:text-white">
+              +${Math.max(1, p.minRestockQty || 1)} Restock
+            </button>
+          </div>
+        `).join('');
+      }
+
+      const recentEl = document.getElementById('overviewRecentOrders');
+      const recent = state.orders.slice(0, 5);
+      if (recent.length === 0) {
+        recentEl.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-xs text-slate-400">No orders yet. Click "Record Order" to add your first sale.</td></tr>`;
+      } else {
+        recentEl.innerHTML = recent.map(o => `
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-2.5 pr-3">
+              <div class="font-medium text-navy">${escapeHtml(o.productName)}</div>
+              <div class="text-[11px] text-slate-400 font-mono">${escapeHtml(o.date)}</div>
+            </td>
+            <td class="py-2.5 px-3">
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-700">${escapeHtml(o.channel)}</span>
+            </td>
+            <td class="py-2.5 px-3 text-right font-mono">${o.qty}</td>
+            <td class="py-2.5 px-3 text-right font-mono">${formatIDR(o.grossTotal)}</td>
+            <td class="py-2.5 px-3 text-right font-mono text-rose-600">${o.feeAmount > 0 ? '-' + formatIDR(o.feeAmount) : 'Rp 0'}</td>
+            <td class="py-2.5 pl-3 text-right font-mono font-semibold ${o.netProfit >= 0 ? 'text-emerald-700' : 'text-rose-600'}">${formatIDR(o.netProfit)}</td>
+          </tr>
+        `).join('');
+      }
+
+      renderChannelChart();
+    }
+
+    function renderChannelChart() {
+      const ctx = document.getElementById('channelChart').getContext('2d');
+      const channels = Object.keys(CHANNEL_DEFAULT_FEES);
+      const netData = channels.map(ch =>
+        state.orders.filter(o => o.channel === ch).reduce((s, o) => s + o.netProfit, 0)
+      );
+      const feeData = channels.map(ch =>
+        state.orders.filter(o => o.channel === ch).reduce((s, o) => s + o.feeAmount, 0)
+      );
+
+      if (channelChartInstance) {
+        channelChartInstance.data.datasets[0].data = netData;
+        channelChartInstance.data.datasets[1].data = feeData;
+        channelChartInstance.update();
+        return;
+      }
+
+      channelChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: channels,
+          datasets: [
+            {
+              label: 'Net Profit (Rp)',
+              data: netData,
+              backgroundColor: '#1C737F',
+              borderRadius: 6
+            },
+            {
+              label: 'Channel Fees (Rp)',
+              data: feeData,
+              backgroundColor: '#F59E0B',
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 12, font: { family: 'Inter', size: 12 } } }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: {
+                callback: v => 'Rp ' + (v / 1000).toLocaleString('id-ID') + 'k',
+                font: { family: 'JetBrains Mono', size: 11 }
+              },
+              grid: { color: 'rgba(12, 44, 73, 0.06)' }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { family: 'Inter', size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    function renderInventory() {
+      const q = state.stockSearch.trim().toLowerCase();
+      renderStockFilterBars();
+      const filtered = state.products.filter(p => {
+        const src = p.defaultSource || 'Supplier';
+        const supObj = state.suppliers.find(x => x.id === p.supplierId);
+        const supName = supObj ? supObj.name : (p.lastSourceRef || '');
+        const matchesArchive = state.showArchived ? Boolean(p.isArchived) : !p.isArchived;
+        const matchesQuery = !q || p.name.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || src.toLowerCase().includes(q) || supName.toLowerCase().includes(q);
+        const matchesLow = !state.lowStockOnly || p.stock <= p.minStock;
+        const matchesSource = state.stockSourceFilter === 'ALL' || src === state.stockSourceFilter;
+        const matchesSupplier = state.stockSupplierFilter === 'ALL' || p.supplierId === state.stockSupplierFilter;
+        return matchesArchive && matchesQuery && matchesLow && matchesSource && matchesSupplier;
+      });
+
+      const tbody = document.getElementById('inventoryTableBody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-xs text-slate-400">No matching products found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(p => {
+        const unitMargin = p.price - p.hpp;
+        const marginPct = p.price > 0 ? Math.round((unitMargin / p.price) * 100) : 0;
+        const isLow = p.stock <= p.minStock;
+        return `
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-3 pr-3">
+              <div class="font-semibold text-navy">${escapeHtml(p.name)}</div>
+              <div class="text-[11px] font-mono text-slate-400">${escapeHtml(p.sku)}</div>
+            </td>
+            <td class="py-3 px-3 text-xs text-slate-600">
+              <div>${escapeHtml(p.category)}</div>
+              <button type="button" onclick="quickFilterByProductSource('${escapeHtml(p.defaultSource || 'Supplier')}', '${escapeHtml(p.supplierId || '')}')" title="Filter by this source & supplier" class="inline-block mt-0.5 px-2 py-0.5 rounded-full text-[10px] font-medium bg-slate-100 hover:bg-tealsoft text-slate-700 hover:text-navy text-left">${escapeHtml(p.defaultSource || 'Supplier')}${p.lastSourceRef ? ` &bull; ${escapeHtml(p.lastSourceRef)}` : ''}</button>
+            </td>
+            <td class="py-3 px-3 text-right font-mono text-slate-600">${formatIDR(p.hpp)}</td>
+            <td class="py-3 px-3 text-right font-mono font-medium text-navy">${formatIDR(p.price)}</td>
+            <td class="py-3 px-3 text-right font-mono text-xs">
+              <span class="text-emerald-700 font-semibold">${formatIDR(unitMargin)}</span>
+              <span class="text-slate-400">(${marginPct}%)</span>
+            </td>
+            <td class="py-3 px-3 text-center">
+              <div class="inline-flex items-center gap-1.5">
+                <button type="button" onclick="quickAdjustStock('${p.id}', -1)" class="w-6 h-6 rounded-full border border-slate-200 text-slate-600 hover:bg-slate-100 font-mono text-xs">-</button>
+                <span class="min-w-[2.2rem] font-mono font-semibold ${isLow ? 'text-rose-600' : 'text-navy'}">${p.stock}</span>
+                <button type="button" onclick="quickAdjustStock('${p.id}', 1)" class="w-6 h-6 rounded-full border border-slate-200 text-slate-600 hover:bg-tealsoft font-mono text-xs">+</button>
+              </div>
+              <div class="text-[10px] font-mono ${isLow ? 'font-medium text-rose-600' : 'text-slate-400'} mt-0.5">${isLow ? `Low (min ${p.minStock})` : `MOQ +${Math.max(1, p.minRestockQty || 1)}`}</div>
+            </td>
+            <td class="py-3 pl-3 text-right whitespace-nowrap">
+              ${p.isArchived
+                ? `<button type="button" onclick="restoreProduct('${p.id}')" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100">Restore</button>`
+                : `<button type="button" onclick="openRestockModal('${p.id}')" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-tealsoft text-tealbrand hover:bg-tealbrand hover:text-white">Restock</button>
+                   <button type="button" onclick="openEditProduct('${p.id}')" class="px-2.5 py-1 rounded-full text-xs font-medium text-navy hover:bg-slate-100">Edit</button>`
+              }
+              <button type="button" onclick="deleteProduct('${p.id}')" class="px-2.5 py-1 rounded-full text-xs font-medium text-rose-600 hover:bg-rose-50">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderOrders() {
+      const ch = state.orderChannelFilter;
+      const filtered = ch === 'ALL' ? state.orders : state.orders.filter(o => o.channel === ch);
+      const tbody = document.getElementById('ordersTableBody');
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-xs text-slate-400">No orders in this channel filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(o => {
+        const totalCost = (o.unitHpp * o.qty) + o.feeAmount + (o.extraCost || 0);
+        return `
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-2.5 pr-3 font-mono text-xs text-slate-500">${escapeHtml(o.date)}</td>
+            <td class="py-2.5 px-3 font-medium text-navy">${escapeHtml(o.productName)}</td>
+            <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[11px] bg-slate-100 text-slate-700">${escapeHtml(o.channel)} (${o.feePct}%)</span></td>
+            <td class="py-2.5 px-3 text-right font-mono">${o.qty}</td>
+            <td class="py-2.5 px-3 text-right font-mono">${formatIDR(o.grossTotal)}</td>
+            <td class="py-2.5 px-3 text-right font-mono text-slate-500">${formatIDR(totalCost)}</td>
+            <td class="py-2.5 px-3 text-right font-mono font-semibold ${o.netProfit >= 0 ? 'text-emerald-700' : 'text-rose-600'}">${formatIDR(o.netProfit)}</td>
+            <td class="py-2.5 pl-3 text-right">
+              <button type="button" onclick="deleteOrder('${o.id}')" class="text-xs text-rose-600 hover:underline">Remove</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderKPIs();
+      if (state.activeTab === 'overview') renderOverview();
+      if (state.activeTab === 'inventory') renderInventory();
+      if (state.activeTab === 'orders') renderOrders();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    window.quickAdjustStock = function(productId, delta) {
+      const prod = state.products.find(p => p.id === productId);
+      if (!prod) return;
+      prod.stock = Math.max(0, prod.stock + delta);
+      saveState();
+      renderAll();
+      showToast(`${prod.sku} stock updated to ${prod.stock}`);
+    };
+
+    window.deleteProduct = function(productId) {
+      const idx = state.products.findIndex(p => p.id === productId);
+      if (idx === -1) return;
+      const removed = state.products[idx];
+      state.products = state.products.filter(p => p.id !== productId);
+      saveState();
+      renderAll();
+      showToast(`Removed ${removed.sku}`, () => {
+        state.products.splice(idx, 0, removed);
+        saveState();
+        renderAll();
+        showToast(`Restored ${removed.sku}`);
+      });
+    };
+
+    window.deleteOrder = function(orderId) {
+      const idx = state.orders.findIndex(o => o.id === orderId);
+      if (idx === -1) return;
+      const removed = state.orders[idx];
+      state.orders = state.orders.filter(o => o.id !== orderId);
+      saveState();
+      renderAll();
+      showToast('Order removed', () => {
+        state.orders.splice(idx, 0, removed);
+        saveState();
+        renderAll();
+        showToast('Order restored');
+      });
+    };
+
+    window.openEditProduct = function(productId) {
+      const p = state.products.find(x => x.id === productId);
+      if (!p) return;
+      document.getElementById('productModalTitle').textContent = 'Edit Product';
+      document.getElementById('prodEditId').value = p.id;
+      document.getElementById('prodSkuInput').value = p.sku;
+      document.getElementById('prodNameInput').value = p.name;
+      document.getElementById('prodCatInput').value = p.category;
+      document.getElementById('prodSourceInput').value = p.defaultSource || 'Supplier';
+      populateProductSupplierSelect(p.supplierId || '');
+      document.getElementById('prodAutoMatchHint').classList.add('hidden');
+      document.getElementById('prodNewPrefixBox').classList.add('hidden');
+      document.getElementById('prodQuickSupplierBox').classList.add('hidden');
+      detectedUnmatchedPrefix = '';
+      document.getElementById('prodHppInput').value = p.hpp;
+      document.getElementById('prodPriceInput').value = p.price;
+      document.getElementById('prodStockInput').value = p.stock;
+      document.getElementById('prodMinStockInput').value = p.minStock;
+      document.getElementById('prodMinRestockInput').value = Math.max(1, p.minRestockQty || 5);
+      document.getElementById('duplicateWarningBanner').classList.add('hidden');
+      matchedDuplicateId = null;
+      openModalEl('productModal');
+    };
+
+    function updateOrderPreview() {
+      const prodId = document.getElementById('orderProductSelect').value;
+      const prod = state.products.find(p => p.id === prodId);
+      if (!prod) return;
+      const qty = Math.max(1, parseInt(document.getElementById('orderQtyInput').value, 10) || 1);
+      const feePct = Math.max(0, parseFloat(document.getElementById('orderFeeInput').value) || 0);
+      const extraCost = Math.max(0, parseFloat(document.getElementById('orderExtraCostInput').value) || 0);
+
+      const gross = prod.price * qty;
+      const totalHpp = (prod.hpp * qty) + extraCost;
+      const feeAmt = gross * (feePct / 100);
+      const net = gross - totalHpp - feeAmt;
+
+      document.getElementById('previewGross').textContent = formatIDR(gross);
+      document.getElementById('previewHpp').textContent = formatIDR(totalHpp);
+      document.getElementById('previewFee').textContent = '-' + formatIDR(feeAmt);
+      const netEl = document.getElementById('previewNet');
+      netEl.textContent = formatIDR(net);
+      netEl.className = 'font-mono ' + (net >= 0 ? 'text-emerald-700' : 'text-rose-600');
+    }
+
+    function openOrderModal() {
+      if (state.products.length === 0) {
+        showToast('Add a product in Stock first');
+        return;
+      }
+      const sel = document.getElementById('orderProductSelect');
+      const activeList = state.products.filter(p => !p.isArchived);
+      sel.innerHTML = activeList.map(p =>
+        `<option value="${p.id}">${escapeHtml(p.name)} (Stock: ${p.stock} | ${formatIDR(p.price)})</option>`
+      ).join('');
+      document.getElementById('orderQtyInput').value = 1;
+      document.getElementById('orderChannelSelect').value = 'WhatsApp Direct';
+      document.getElementById('orderFeeInput').value = CHANNEL_DEFAULT_FEES['WhatsApp Direct'];
+      document.getElementById('orderExtraCostInput').value = 0;
+      updateOrderPreview();
+      openModalEl('orderModal');
+    }
+
+    function copyWaRecap() {
+      const gross = state.orders.reduce((s, o) => s + o.grossTotal, 0);
+      const net = state.orders.reduce((s, o) => s + o.netProfit, 0);
+      const low = state.products.filter(p => p.stock <= p.minStock).map(p => `- ${p.name} (${p.stock} left)`).join('\n');
+      const text = [
+        '*TAKTIS — Cek Stok & Kas Recap*',
+        `Orders: ${state.orders.length}`,
+        `Gross Revenue: ${formatIDR(gross)}`,
+        `Net Profit: ${formatIDR(net)}`,
+        low ? `\n*Low Stock Alert:*\n${low}` : '\nAll stock levels healthy.'
+      ].join('\n');
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('WhatsApp recap copied!')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('WhatsApp recap copied!');
+      } catch (e) {
+        showToast('Could not copy recap');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function exportOrdersCsv() {
+      const headers = ['Date', 'Product', 'Channel', 'Qty', 'Gross_IDR', 'Fee_Pct', 'Fee_IDR', 'Extra_Cost_IDR', 'Net_Profit_IDR'];
+      const rows = state.orders.map(o => [
+        o.date,
+        `"${o.productName.replace(/"/g, '""')}"`,
+        `"${o.channel}"`,
+        o.qty,
+        o.grossTotal,
+        o.feePct,
+        Math.round(o.feeAmount),
+        o.extraCost || 0,
+        Math.round(o.netProfit)
+      ].join(','));
+      const csv = [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'taktis-orders-margin.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('CSV exported');
+    }
+
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => setTab(btn.dataset.tab));
+    });
+
+    document.getElementById('btnGoToInventory').addEventListener('click', () => setTab('inventory'));
+    document.getElementById('btnGoToOrders').addEventListener('click', () => setTab('orders'));
+    document.getElementById('btnFilterLowStockCard').addEventListener('click', () => {
+      state.lowStockOnly = true;
+      document.getElementById('btnToggleLowStockOnly').classList.add('bg-amber-50', 'text-amber-700', 'border-amber-300');
+      setTab('inventory');
+    });
+
+    document.getElementById('stockSearchInput').addEventListener('input', e => {
+      state.stockSearch = e.target.value;
+      renderInventory();
+    });
+
+    function renderStockFilterBars() {
+      const baseList = state.products.filter(p => state.showArchived ? Boolean(p.isArchived) : !p.isArchived);
+      const sourceBar = document.getElementById('stockSourceChipBar');
+      const supBar = document.getElementById('stockSupplierChipBar');
+
+      const sourceOptions = ['ALL', ...STOCK_SOURCES];
+      sourceBar.innerHTML = sourceOptions.map(src => {
+        const count = src === 'ALL'
+          ? baseList.length
+          : baseList.filter(p => (p.defaultSource || 'Supplier') === src).length;
+        if (src !== 'ALL' && count === 0) return '';
+        const active = state.stockSourceFilter === src;
+        return `<button type="button" data-src="${src}" class="px-2.5 py-1 rounded-full text-xs font-medium border ${active ? 'bg-navy text-white border-navy' : 'bg-white text-slate-600 border-slate-200 hover:bg-tealsoft'}">${src === 'ALL' ? 'All' : src} <span class="font-mono text-[10px] opacity-80">(${count})</span></button>`;
+      }).join('');
+
+      sourceBar.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.stockSourceFilter = btn.dataset.src;
+          renderInventory();
+        });
+      });
+
+      const sourceScoped = state.stockSourceFilter === 'ALL'
+        ? baseList
+        : baseList.filter(p => (p.defaultSource || 'Supplier') === state.stockSourceFilter);
+
+      const supButtons = [`<button type="button" data-sup="ALL" class="px-2.5 py-1 rounded-full text-xs font-medium border ${state.stockSupplierFilter === 'ALL' ? 'bg-tealbrand text-white border-tealbrand' : 'bg-white text-slate-600 border-slate-200 hover:bg-tealsoft'}">All Vendors</button>`];
+
+      for (const sup of state.suppliers) {
+        const count = sourceScoped.filter(p => p.supplierId === sup.id).length;
+        if (count === 0 && state.stockSupplierFilter !== sup.id) continue;
+        const active = state.stockSupplierFilter === sup.id;
+        supButtons.push(`<button type="button" data-sup="${sup.id}" class="px-2.5 py-1 rounded-full text-xs font-medium border ${active ? 'bg-tealbrand text-white border-tealbrand' : 'bg-white text-slate-600 border-slate-200 hover:bg-tealsoft'}">${escapeHtml(sup.name)} <span class="font-mono text-[10px] opacity-80">(${count})</span></button>`);
+      }
+
+      supBar.innerHTML = supButtons.join('');
+      supBar.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.stockSupplierFilter = btn.dataset.sup;
+          renderInventory();
+        });
+      });
+
+      const hasActive = state.stockSourceFilter !== 'ALL' || state.stockSupplierFilter !== 'ALL' || state.lowStockOnly || Boolean(state.stockSearch.trim());
+      document.getElementById('btnClearStockFilters').classList.toggle('hidden', !hasActive);
+    }
+
+    window.quickFilterByProductSource = function(src, supId) {
+      state.stockSourceFilter = src || 'ALL';
+      state.stockSupplierFilter = supId || 'ALL';
+      renderInventory();
+    };
+
+    document.getElementById('btnClearStockFilters').addEventListener('click', () => {
+      state.stockSourceFilter = 'ALL';
+      state.stockSupplierFilter = 'ALL';
+      state.lowStockOnly = false;
+      state.stockSearch = '';
+      document.getElementById('stockSearchInput').value = '';
+      const lowBtn = document.getElementById('btnToggleLowStockOnly');
+      lowBtn.classList.remove('bg-amber-50', 'text-amber-700', 'border-amber-300');
+      renderInventory();
+    });
+
+    document.getElementById('btnToggleLowStockOnly').addEventListener('click', e => {
+      state.lowStockOnly = !state.lowStockOnly;
+      e.currentTarget.classList.toggle('bg-amber-50', state.lowStockOnly);
+      e.currentTarget.classList.toggle('text-amber-700', state.lowStockOnly);
+      e.currentTarget.classList.toggle('border-amber-300', state.lowStockOnly);
+      renderInventory();
+    });
+
+    document.getElementById('orderChannelFilter').addEventListener('change', e => {
+      state.orderChannelFilter = e.target.value;
+      renderOrders();
+    });
+
+    document.getElementById('btnOpenOrderModal').addEventListener('click', openOrderModal);
+    document.getElementById('btnCloseOrderModal').addEventListener('click', () => closeModalEl('orderModal'));
+    document.getElementById('btnCancelOrderModal').addEventListener('click', () => closeModalEl('orderModal'));
+
+    document.getElementById('orderChannelSelect').addEventListener('change', e => {
+      document.getElementById('orderFeeInput').value = CHANNEL_DEFAULT_FEES[e.target.value] ?? 0;
+      updateOrderPreview();
+    });
+    ['orderProductSelect', 'orderQtyInput', 'orderFeeInput', 'orderExtraCostInput'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateOrderPreview);
+    });
+
+    document.getElementById('orderForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const prodId = document.getElementById('orderProductSelect').value;
+      const prod = state.products.find(p => p.id === prodId);
+      if (!prod) return;
+      const qty = Math.max(1, parseInt(document.getElementById('orderQtyInput').value, 10) || 1);
+      const channel = document.getElementById('orderChannelSelect').value;
+      const feePct = Math.max(0, parseFloat(document.getElementById('orderFeeInput').value) || 0);
+      const extraCost = Math.max(0, parseFloat(document.getElementById('orderExtraCostInput').value) || 0);
+
+      const grossTotal = prod.price * qty;
+      const feeAmount = grossTotal * (feePct / 100);
+      const netProfit = grossTotal - (prod.hpp * qty) - feeAmount - extraCost;
+
+      const today = new Date().toISOString().slice(0, 10);
+      state.orders.unshift({
+        id: 'o_' + Date.now(),
+        date: today,
+        productId: prod.id,
+        productName: prod.name,
+        qty,
+        channel,
+        unitPrice: prod.price,
+        unitHpp: prod.hpp,
+        feePct,
+        extraCost,
+        grossTotal,
+        feeAmount,
+        netProfit
+      });
+      prod.stock = Math.max(0, prod.stock - qty);
+      saveState();
+      closeModalEl('orderModal');
+      renderAll();
+      showToast(`Order saved! ${prod.name} stock: ${prod.stock}`);
+    });
+
+    function renderRestockSourceChips() {
+      const container = document.getElementById('restockSourceChips');
+      container.innerHTML = STOCK_SOURCES.map(src => {
+        const active = src === selectedRestockSource;
+        return `<button type="button" data-source="${src}" class="px-2.5 py-1 rounded-full text-xs font-medium border ${active ? 'bg-navy text-white border-navy' : 'bg-white text-slate-600 border-slate-200 hover:bg-tealsoft'}">${src}</button>`;
+      }).join('');
+      container.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedRestockSource = btn.dataset.source;
+          renderRestockSourceChips();
+        });
+      });
+    }
+
+    window.openRestockModal = function(productId) {
+      const p = state.products.find(x => x.id === productId);
+      if (!p) return;
+      const minR = Math.max(1, p.minRestockQty || 1);
+      selectedRestockSource = p.defaultSource || 'Supplier';
+      renderRestockSourceChips();
+      document.getElementById('restockProductId').value = p.id;
+      document.getElementById('restockProductLabel').textContent = `${p.name} (${p.sku}) — Current: ${p.stock}`;
+      populateRestockSupplierSelect(p.supplierId || '', p.lastSourceRef || '');
+      document.getElementById('quickSupplierBox').classList.add('hidden');
+      document.getElementById('restockSourceRefInput').value = '';
+      const amtInput = document.getElementById('restockAmountInput');
+      amtInput.value = minR;
+      amtInput.min = minR;
+      document.getElementById('restockMinHint').textContent = `Minimum restock order for this SKU: ${minR} units`;
+      document.getElementById('restockError').classList.add('hidden');
+      openModalEl('restockModal');
+    };
+
+    document.getElementById('btnCloseRestockModal').addEventListener('click', () => closeModalEl('restockModal'));
+    document.getElementById('btnCancelRestockModal').addEventListener('click', () => closeModalEl('restockModal'));
+
+    document.getElementById('restockForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const prodId = document.getElementById('restockProductId').value;
+      const prod = state.products.find(p => p.id === prodId);
+      if (!prod) return;
+      const minR = Math.max(1, prod.minRestockQty || 1);
+      const amt = parseInt(document.getElementById('restockAmountInput').value, 10) || 0;
+      const errEl = document.getElementById('restockError');
+      if (amt < minR) {
+        errEl.textContent = `Restock quantity must be at least ${minR} units for ${prod.sku}.`;
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+      const supId = document.getElementById('restockSupplierSelect').value;
+      const supObj = state.suppliers.find(s => s.id === supId);
+      const batchNote = document.getElementById('restockSourceRefInput').value.trim();
+      prod.stock += amt;
+      prod.defaultSource = selectedRestockSource;
+      prod.supplierId = supId || '';
+      prod.lastSourceRef = [supObj ? supObj.name : '', batchNote].filter(Boolean).join(' · ');
+      saveState();
+      closeModalEl('restockModal');
+      renderAll();
+      showToast(`Restocked +${amt} ${prod.sku} via ${selectedRestockSource}`);
+    });
+
+    function normalizeProductName(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/(\d+)\s*(liter|ltr|l)\b/g, '$1 l')
+        .replace(/(\d+)\s*(mililiter|ml)\b/g, '$1 ml')
+        .replace(/(\d+)\s*(kilogram|kg)\b/g, '$1 kg')
+        .replace(/(\d+)\s*(gram|gr|g)\b/g, '$1 g')
+        .replace(/\b(liter|ltr)\b/g, 'l')
+        .replace(/\b(gram|gr)\b/g, 'g')
+        .replace(/\b(mililiter)\b/g, 'ml')
+        .replace(/\b(botol|btl|bottled)\b/g, 'btl')
+        .replace(/\b(pcs|buah|pc)\b/g, 'pc')
+        .replace(/\b(kemasan|pack)\b/g, 'pack')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function findDuplicateProduct(nameInput, skuInput, excludeId) {
+      const cleanSku = String(skuInput || '').trim().toUpperCase();
+      const normInput = normalizeProductName(nameInput);
+      const tokensA = new Set(normInput.split(' ').filter(Boolean));
+
+      let bestMatch = null;
+      let bestScore = 0;
+      let matchReason = '';
+
+      for (const p of state.products) {
+        if (excludeId && p.id === excludeId) continue;
+
+        if (cleanSku && p.sku.toUpperCase() === cleanSku) {
+          return { product: p, score: 1, reason: `Exact SKU match (${p.sku})` };
+        }
+
+        const normExisting = normalizeProductName(p.name);
+        if (normInput && normInput === normExisting) {
+          return { product: p, score: 1, reason: `Normalized name match` };
+        }
+
+        if (tokensA.size >= 2) {
+          const tokensB = new Set(normExisting.split(' ').filter(Boolean));
+          let intersection = 0;
+          tokensA.forEach(t => { if (tokensB.has(t)) intersection++; });
+          const union = new Set([...tokensA, ...tokensB]).size;
+          const jaccard = union > 0 ? intersection / union : 0;
+          const containment = intersection / Math.min(tokensA.size, tokensB.size);
+          const score = Math.max(jaccard, containment * 0.85);
+
+          if (score >= 0.55 && score > bestScore) {
+            bestScore = score;
+            bestMatch = p;
+            matchReason = `${Math.round(score * 100)}% name similarity`;
+          }
+        }
+      }
+
+      return bestMatch ? { product: bestMatch, score: bestScore, reason: matchReason } : null;
+    }
+
+    function checkProductDuplicateLive() {
+      const editId = document.getElementById('prodEditId').value;
+      const nameVal = document.getElementById('prodNameInput').value;
+      const skuVal = document.getElementById('prodSkuInput').value;
+      const banner = document.getElementById('duplicateWarningBanner');
+      const textEl = document.getElementById('duplicateWarningText');
+
+      const match = findDuplicateProduct(nameVal, skuVal, editId);
+      if (match) {
+        matchedDuplicateId = match.product.id;
+        textEl.textContent = `${match.product.name} (${match.product.sku}) — Stock: ${match.product.stock} [${match.reason}]`;
+        banner.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      } else {
+        matchedDuplicateId = null;
+        banner.classList.add('hidden');
+      }
+    }
+
+    function populateProductSupplierSelect(selectedId) {
+      const sel = document.getElementById('prodSupplierInput');
+      sel.innerHTML = `<option value="">-- Select Supplier (Optional) --</option>` +
+        state.suppliers.map(s => `<option value="${s.id}" ${s.id === selectedId ? 'selected' : ''}>${escapeHtml(s.name)}</option>`).join('') +
+        `<option value="__NEW__" ${selectedId === '__NEW__' ? 'selected' : ''}>+ New Supplier (Not Listed)</option>`;
+    }
+
+    document.getElementById('prodSupplierInput').addEventListener('change', (e) => {
+      const isNew = e.target.value === '__NEW__';
+      document.getElementById('prodQuickSupplierBox').classList.toggle('hidden', !isNew);
+      if (isNew) {
+        document.getElementById('prodQuickSupName').focus();
+      }
+      updateProductNameSuggestions();
+      updateCategorySuggestions();
+    });
+
+    function matchSupplierBySku(rawSku) {
+      const code = String(rawSku || '').trim().toUpperCase();
+      if (!code) return null;
+      let bestMatch = null;
+      let bestPrefix = '';
+      for (const sup of state.suppliers) {
+        const prefixes = String(sup.skuPrefixes || '')
+          .split(',')
+          .map(x => x.trim().toUpperCase())
+          .filter(Boolean);
+        for (const prefix of prefixes) {
+          if (code.startsWith(prefix) && prefix.length > bestPrefix.length) {
+            bestPrefix = prefix;
+            bestMatch = sup;
+          }
+        }
+      }
+      return bestMatch ? { supplier: bestMatch, prefix: bestPrefix } : null;
+    }
+
+    function extractSkuPrefix(rawSku) {
+      const code = String(rawSku || '').trim().toUpperCase();
+      if (!code) return '';
+      const dashIdx = code.indexOf('-');
+      if (dashIdx > 0) return code.slice(0, dashIdx + 1);
+      if (/^\d{6,}$/.test(code)) return code.slice(0, 5);
+      return '';
+    }
+
+    function autoCategorizeFromSku(rawSku) {
+      const hintEl = document.getElementById('prodAutoMatchHint');
+      const newPrefixBox = document.getElementById('prodNewPrefixBox');
+      const match = matchSupplierBySku(rawSku);
+      if (match) {
+        detectedUnmatchedPrefix = '';
+        document.getElementById('prodSupplierInput').value = match.supplier.id;
+        document.getElementById('prodSourceInput').value = match.supplier.defaultSource || 'Supplier';
+        hintEl.textContent = `Matched ${match.prefix} -> ${match.supplier.name}`;
+        hintEl.classList.remove('hidden');
+        newPrefixBox.classList.add('hidden');
+        document.getElementById('prodQuickSupplierBox').classList.add('hidden');
+      } else {
+        hintEl.classList.add('hidden');
+        const prefix = extractSkuPrefix(rawSku);
+        if (prefix) {
+          detectedUnmatchedPrefix = prefix;
+          document.getElementById('prodDetectedPrefixLabel').textContent = prefix;
+          document.getElementById('prodSavePrefixCheck').checked = true;
+          newPrefixBox.classList.remove('hidden');
+          const supSel = document.getElementById('prodSupplierInput');
+          if (!supSel.value || supSel.value === '__NEW__') {
+            supSel.value = '__NEW__';
+            document.getElementById('prodQuickSupplierBox').classList.remove('hidden');
+          }
+        } else {
+          detectedUnmatchedPrefix = '';
+          newPrefixBox.classList.add('hidden');
+        }
+      }
+    }
+
+    document.getElementById('btnAutoSku').addEventListener('click', () => {
+      const prodName = document.getElementById('prodNameInput').value.trim();
+      const supId = document.getElementById('prodSupplierInput').value;
+      const sup = state.suppliers.find(x => x.id === supId);
+      const seed = (prodName || (sup ? sup.name : '') || 'ITM')
+        .replace(/[^a-zA-Z0-9]/g, '')
+        .toUpperCase()
+        .slice(0, 3)
+        .padEnd(3, 'X');
+
+      let num = 101;
+      let candidate = `${seed}-${num}`;
+      const existingSkus = new Set(state.products.map(p => p.sku.toUpperCase()));
+      while (existingSkus.has(candidate)) {
+        num++;
+        candidate = `${seed}-${num}`;
+      }
+      document.getElementById('prodSkuInput').value = candidate;
+      autoCategorizeFromSku(candidate);
+      checkProductDuplicateLive();
+      showToast(`Generated SKU: ${candidate}`);
+    });
+
+    document.getElementById('btnProdQuickAddSupplier').addEventListener('click', () => {
+      document.getElementById('prodQuickSupplierBox').classList.toggle('hidden');
+    });
+
+    document.getElementById('btnSaveProdQuickSupplier').addEventListener('click', () => {
+      const nameEl = document.getElementById('prodQuickSupName');
+      const contactEl = document.getElementById('prodQuickSupContact');
+      const sourceVal = document.getElementById('prodSourceInput').value || 'Supplier';
+      const sup = addSupplierRecord(nameEl.value, contactEl.value, '', detectedUnmatchedPrefix, sourceVal);
+      if (sup) {
+        populateProductSupplierSelect(sup.id);
+        nameEl.value = '';
+        contactEl.value = '';
+        document.getElementById('prodQuickSupplierBox').classList.add('hidden');
+        if (detectedUnmatchedPrefix) {
+          document.getElementById('prodNewPrefixBox').classList.add('hidden');
+          const hintEl = document.getElementById('prodAutoMatchHint');
+          hintEl.textContent = `Saved ${detectedUnmatchedPrefix} -> ${sup.name}`;
+          hintEl.classList.remove('hidden');
+          detectedUnmatchedPrefix = '';
+        }
+        showToast(`Added supplier: ${sup.name}`);
+      }
+    });
+
+    function updateProductNameSuggestions() {
+      const box = document.getElementById('prodNameSuggestions');
+      const inputEl = document.getElementById('prodNameInput');
+      const currentRaw = inputEl.value;
+      const currentTrim = currentRaw.trim();
+      const supId = document.getElementById('prodSupplierInput').value;
+
+      const activeProds = state.products.filter(p => !p.isArchived);
+      const sameSup = (supId && supId !== '__NEW__') ? activeProds.filter(p => p.supplierId === supId) : [];
+      const orderedProds = [...sameSup, ...activeProds.filter(p => !sameSup.includes(p))];
+
+      const suggestions = [];
+      const seen = new Set();
+
+      const addSug = (label, applyText) => {
+        const key = label.toLowerCase();
+        if (!label || seen.has(key)) return;
+        seen.add(key);
+        suggestions.push({ label, applyText });
+      };
+
+      if (!currentTrim) {
+        for (const p of orderedProds) {
+          const words = p.name.trim().split(/\s+/);
+          if (words.length >= 2) addSug(words.slice(0, Math.min(3, words.length - 1)).join(' '), words.slice(0, Math.min(3, words.length - 1)).join(' ') + ' ');
+          if (words.length >= 1) addSug(words[0], words[0] + ' ');
+        }
+      } else {
+        const endedWithSpace = /\s$/.test(currentRaw);
+        const typedWords = currentTrim.split(/\s+/);
+        const lastWord = endedWithSpace ? '' : typedWords[typedWords.length - 1].toLowerCase();
+        const prefixWords = endedWithSpace ? typedWords : typedWords.slice(0, -1);
+        const prefixStr = prefixWords.join(' ');
+
+        for (const p of orderedProds) {
+          const pWords = p.name.trim().split(/\s+/);
+          const matchesPrefix = prefixWords.every((pw, idx) => pWords[idx] && pWords[idx].toLowerCase() === pw.toLowerCase());
+          if (matchesPrefix && pWords.length > prefixWords.length) {
+            const nextWord = pWords[prefixWords.length];
+            if (!lastWord || nextWord.toLowerCase().startsWith(lastWord)) {
+              const twoWords = pWords.slice(prefixWords.length, prefixWords.length + 2).join(' ');
+              if (pWords.length > prefixWords.length + 1) {
+                const nextFull = (prefixStr ? prefixStr + ' ' : '') + twoWords + ' ';
+                addSug('+ ' + twoWords, nextFull);
+              }
+              const oneFull = (prefixStr ? prefixStr + ' ' : '') + nextWord + ' ';
+              addSug(nextWord, oneFull);
+            }
+          }
+        }
+
+        for (const p of orderedProds) {
+          const pWords = p.name.trim().split(/\s+/);
+          for (const w of pWords) {
+            const alreadyUsed = prefixWords.some(pw => pw.toLowerCase() === w.toLowerCase());
+            if (alreadyUsed) continue;
+            if (!lastWord || w.toLowerCase().startsWith(lastWord)) {
+              const nextFull = (prefixStr ? prefixStr + ' ' : '') + w + ' ';
+              addSug(w, nextFull);
+            }
+          }
+        }
+      }
+
+      const top = suggestions.slice(0, 6);
+      if (top.length === 0) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+
+      box.innerHTML = `<span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Quick words:</span>` +
+        top.map((item, idx) =>
+          `<button type="button" data-sug-idx="${idx}" class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-navy hover:bg-tealsoft hover:text-tealbrand border border-slate-200/80">${escapeHtml(item.label)}</button>`
+        ).join('');
+      box.classList.remove('hidden');
+
+      box.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const chosen = top[Number(btn.dataset.sugIdx)];
+          if (!chosen) return;
+          inputEl.value = chosen.applyText;
+          inputEl.focus();
+          checkProductDuplicateLive();
+          updateProductNameSuggestions();
+        });
+      });
+    }
+
+    function updateCategorySuggestions() {
+      const box = document.getElementById('prodCategorySuggestions');
+      const inputEl = document.getElementById('prodCatInput');
+      const q = inputEl.value.trim().toLowerCase();
+      const supId = document.getElementById('prodSupplierInput').value;
+
+      const activeProds = state.products.filter(p => !p.isArchived);
+      const sameSup = (supId && supId !== '__NEW__') ? activeProds.filter(p => p.supplierId === supId) : [];
+      const orderedProds = [...sameSup, ...activeProds.filter(p => !sameSup.includes(p))];
+
+      const cats = [];
+      const seen = new Set();
+      for (const p of orderedProds) {
+        const c = String(p.category || '').trim();
+        if (!c || seen.has(c.toLowerCase())) continue;
+        if (q && !c.toLowerCase().includes(q)) continue;
+        if (q && c.toLowerCase() === q) continue;
+        seen.add(c.toLowerCase());
+        cats.push(c);
+      }
+
+      const top = cats.slice(0, 5);
+      if (top.length === 0) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+
+      box.innerHTML = top.map((c, idx) =>
+        `<button type="button" data-cat-idx="${idx}" class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-navy border border-slate-200/80 hover:bg-tealsoft hover:text-tealbrand">${escapeHtml(c)}</button>`
+      ).join('');
+      box.classList.remove('hidden');
+
+      box.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const chosen = top[Number(btn.dataset.catIdx)];
+          if (!chosen) return;
+          inputEl.value = chosen;
+          inputEl.focus();
+          updateCategorySuggestions();
+        });
+      });
+    }
+
+    document.getElementById('prodCatInput').addEventListener('input', updateCategorySuggestions);
+    document.getElementById('prodNameInput').addEventListener('input', () => {
+      checkProductDuplicateLive();
+      updateProductNameSuggestions();
+    });
+    document.getElementById('prodSkuInput').addEventListener('input', (e) => {
+      autoCategorizeFromSku(e.target.value);
+      checkProductDuplicateLive();
+      updateProductNameSuggestions();
+    });
+    document.getElementById('btnRestockDuplicate').addEventListener('click', () => {
+      if (!matchedDuplicateId) return;
+      const targetId = matchedDuplicateId;
+      closeModalEl('productModal');
+      openRestockModal(targetId);
+    });
+
+    document.getElementById('btnOpenProductModal').addEventListener('click', () => {
+      document.getElementById('productModalTitle').textContent = 'Add New Product';
+      document.getElementById('prodEditId').value = '';
+      document.getElementById('productForm').reset();
+      populateProductSupplierSelect('');
+      document.getElementById('prodAutoMatchHint').classList.add('hidden');
+      document.getElementById('prodNewPrefixBox').classList.add('hidden');
+      document.getElementById('prodQuickSupplierBox').classList.add('hidden');
+      detectedUnmatchedPrefix = '';
+      document.getElementById('prodMinStockInput').value = 5;
+      document.getElementById('prodMinRestockInput').value = 5;
+      document.getElementById('duplicateWarningBanner').classList.add('hidden');
+      matchedDuplicateId = null;
+      updateProductNameSuggestions();
+      updateCategorySuggestions();
+      openModalEl('productModal');
+    });
+    document.getElementById('btnCloseProductModal').addEventListener('click', () => closeModalEl('productModal'));
+    document.getElementById('btnCancelProductModal').addEventListener('click', () => closeModalEl('productModal'));
+
+    document.getElementById('productForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const editId = document.getElementById('prodEditId').value;
+      let chosenSupplierId = document.getElementById('prodSupplierInput').value || '';
+      const sourceVal = document.getElementById('prodSourceInput').value || 'Supplier';
+      if (chosenSupplierId === '__NEW__') {
+        const quickName = document.getElementById('prodQuickSupName').value.trim();
+        const quickContact = document.getElementById('prodQuickSupContact').value.trim();
+        if (quickName) {
+          const prefixToSave = (detectedUnmatchedPrefix && document.getElementById('prodSavePrefixCheck').checked) ? detectedUnmatchedPrefix : '';
+          const createdSup = addSupplierRecord(quickName, quickContact, '', prefixToSave, sourceVal);
+          chosenSupplierId = createdSup ? createdSup.id : '';
+        } else {
+          chosenSupplierId = '';
+        }
+      }
+
+      const chosenSupObj = state.suppliers.find(s => s.id === chosenSupplierId);
+      const payload = {
+        sku: document.getElementById('prodSkuInput').value.trim().toUpperCase(),
+        name: document.getElementById('prodNameInput').value.trim(),
+        category: document.getElementById('prodCatInput').value.trim(),
+        defaultSource: sourceVal,
+        supplierId: chosenSupplierId,
+        lastSourceRef: chosenSupObj ? chosenSupObj.name : '',
+        hpp: Math.max(0, parseInt(document.getElementById('prodHppInput').value, 10) || 0),
+        price: Math.max(0, parseInt(document.getElementById('prodPriceInput').value, 10) || 0),
+        stock: Math.max(0, parseInt(document.getElementById('prodStockInput').value, 10) || 0),
+        minStock: Math.max(0, parseInt(document.getElementById('prodMinStockInput').value, 10) || 0),
+        minRestockQty: Math.max(1, parseInt(document.getElementById('prodMinRestockInput').value, 10) || 1)
+      };
+
+      let learnedMsg = '';
+      if (detectedUnmatchedPrefix && document.getElementById('prodSavePrefixCheck').checked && payload.supplierId) {
+        const sup = state.suppliers.find(s => s.id === payload.supplierId);
+        if (sup) {
+          const existing = String(sup.skuPrefixes || '').split(',').map(x => x.trim().toUpperCase()).filter(Boolean);
+          if (!existing.includes(detectedUnmatchedPrefix)) {
+            existing.push(detectedUnmatchedPrefix);
+            sup.skuPrefixes = existing.join(', ');
+            learnedMsg = ` & saved ${detectedUnmatchedPrefix} rule`;
+          }
+        }
+      }
+
+      if (editId) {
+        const idx = state.products.findIndex(p => p.id === editId);
+        if (idx !== -1) state.products[idx] = { ...state.products[idx], ...payload };
+        showToast(`Product updated${learnedMsg}`);
+      } else {
+        state.products.unshift({ id: 'p_' + Date.now(), ...payload });
+        showToast(`Product added${learnedMsg}`);
+      }
+      saveState();
+      closeModalEl('productModal');
+      renderAll();
+    });
+
+    document.getElementById('btnCopyWaRecap').addEventListener('click', copyWaRecap);
+    document.getElementById('btnExportCsv').addEventListener('click', exportOrdersCsv);
+    function populateRestockSupplierSelect(selectedId, fallbackName) {
+      const sel = document.getElementById('restockSupplierSelect');
+      const matchedByName = !selectedId && fallbackName
+        ? state.suppliers.find(s => fallbackName.toLowerCase().includes(s.name.toLowerCase()))
+        : null;
+      const activeId = selectedId || (matchedByName ? matchedByName.id : '');
+      sel.innerHTML = `<option value="">-- Select Supplier (Optional) --</option>` +
+        state.suppliers.map(s => `<option value="${s.id}" ${s.id === activeId ? 'selected' : ''}>${escapeHtml(s.name)}${s.contact ? ` (${escapeHtml(s.contact)})` : ''}</option>`).join('');
+    }
+
+    function addSupplierRecord(name, contact, note, skuPrefixes, defaultSource) {
+      const cleanName = String(name || '').trim();
+      if (!cleanName) return null;
+      const existing = state.suppliers.find(s => s.name.toLowerCase() === cleanName.toLowerCase());
+      if (existing) {
+        showToast(`Supplier "${existing.name}" already exists`);
+        return existing;
+      }
+      const sup = {
+        id: 'sup_' + Date.now(),
+        name: cleanName,
+        contact: String(contact || '').trim(),
+        note: String(note || '').trim(),
+        skuPrefixes: String(skuPrefixes || '').trim().toUpperCase(),
+        defaultSource: defaultSource || 'Supplier'
+      };
+      state.suppliers.unshift(sup);
+      saveState();
+      return sup;
+    }
+
+    window.deleteSupplier = function(supId) {
+      const idx = state.suppliers.findIndex(s => s.id === supId);
+      if (idx === -1) return;
+      const removed = state.suppliers[idx];
+      state.suppliers = state.suppliers.filter(s => s.id !== supId);
+      saveState();
+      renderSuppliersList();
+      showToast(`Removed ${removed.name}`, () => {
+        state.suppliers.splice(idx, 0, removed);
+        saveState();
+        renderSuppliersList();
+        showToast(`Restored ${removed.name}`);
+      });
+    };
+
+    function getSupplierProducts(sup) {
+      return state.products.filter(p =>
+        !p.isArchived && (
+          p.supplierId === sup.id ||
+          (!p.supplierId && p.lastSourceRef && p.lastSourceRef.toLowerCase().includes(sup.name.toLowerCase()))
+        )
+      );
+    }
+
+    window.restoreProduct = function(productId) {
+      const p = state.products.find(x => x.id === productId);
+      if (!p) return;
+      p.isArchived = false;
+      saveState();
+      renderAll();
+      showToast(`Restored ${p.sku}`);
+    };
+
+    window.openBulkSupplierModal = function(supId) {
+      const sup = state.suppliers.find(s => s.id === supId);
+      if (!sup) return;
+      const linked = getSupplierProducts(sup);
+      if (linked.length === 0) {
+        showToast(`No active SKUs linked to ${sup.name}`);
+        return;
+      }
+      bulkTargetSupplierId = sup.id;
+      document.getElementById('bulkSupplierSubtitle').textContent = `${linked.length} active SKU(s) supplied by ${sup.name}`;
+      document.getElementById('bulkSupplierSkuList').innerHTML = linked.map(p =>
+        `<div class="flex justify-between items-center py-1 border-b border-slate-200/60 last:border-0">
+          <span class="font-medium text-navy">${escapeHtml(p.name)}</span>
+          <span class="font-mono text-slate-500">${escapeHtml(p.sku)} (${p.stock})</span>
+        </div>`
+      ).join('');
+      document.getElementById('bulkAlsoRemoveSupplier').checked = true;
+      closeModalEl('suppliersModal');
+      openModalEl('bulkSupplierModal');
+    };
+
+    function applyBulkSupplierAction(mode) {
+      const sup = state.suppliers.find(s => s.id === bulkTargetSupplierId);
+      if (!sup) return;
+      const linkedIds = new Set(getSupplierProducts(sup).map(p => p.id));
+      if (mode === 'archive') {
+        state.products.forEach(p => { if (linkedIds.has(p.id)) p.isArchived = true; });
+      } else {
+        state.products = state.products.filter(p => !linkedIds.has(p.id));
+      }
+      if (document.getElementById('bulkAlsoRemoveSupplier').checked) {
+        state.suppliers = state.suppliers.filter(s => s.id !== sup.id);
+      }
+      saveState();
+      closeModalEl('bulkSupplierModal');
+      renderAll();
+      showToast(`${mode === 'archive' ? 'Archived' : 'Deleted'} ${linkedIds.size} SKU(s) from ${sup.name}`);
+    }
+
+    document.getElementById('btnCloseBulkSupplierModal').addEventListener('click', () => closeModalEl('bulkSupplierModal'));
+    document.getElementById('btnCancelBulkSupplierModal').addEventListener('click', () => closeModalEl('bulkSupplierModal'));
+    document.getElementById('btnConfirmArchiveSupplierItems').addEventListener('click', () => applyBulkSupplierAction('archive'));
+    document.getElementById('btnConfirmDeleteSupplierItems').addEventListener('click', () => applyBulkSupplierAction('delete'));
+
+    document.getElementById('btnToggleArchived').addEventListener('click', e => {
+      state.showArchived = !state.showArchived;
+      e.currentTarget.classList.toggle('bg-navy', state.showArchived);
+      e.currentTarget.classList.toggle('text-white', state.showArchived);
+      renderInventory();
+    });
+
+    function renderSuppliersList() {
+      const listEl = document.getElementById('suppliersList');
+      if (state.suppliers.length === 0) {
+        listEl.innerHTML = `<div class="py-4 text-center text-xs text-slate-400">No suppliers saved yet.</div>`;
+        return;
+      }
+      listEl.innerHTML = state.suppliers.map(s => {
+        const count = getSupplierProducts(s).length;
+        return `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="font-semibold text-navy truncate">${escapeHtml(s.name)}</span>
+                <span class="px-1.5 py-0.5 rounded-full text-[10px] font-mono bg-tealsoft text-tealbrand">${count} SKU${count === 1 ? '' : 's'}</span>
+              </div>
+              <div class="text-[11px] text-slate-500 truncate">${escapeHtml(s.contact || 'No contact')}${s.note ? ` &bull; ${escapeHtml(s.note)}` : ''}</div>
+              ${s.skuPrefixes ? `<div class="text-[10px] font-mono text-tealbrand mt-0.5">Auto SKU: ${escapeHtml(s.skuPrefixes)} &rarr; ${escapeHtml(s.defaultSource || 'Supplier')}</div>` : ''}
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              ${count > 0 ? `<button type="button" onclick="openBulkSupplierModal('${s.id}')" class="px-2 py-1 rounded-full text-[11px] font-medium bg-amber-50 text-amber-800 hover:bg-amber-100">Clear Items</button>` : ''}
+              <button type="button" onclick="deleteSupplier('${s.id}')" class="px-2 py-1 rounded-full text-[11px] text-rose-600 hover:bg-rose-50">Remove</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('btnOpenSuppliersModal').addEventListener('click', () => {
+      renderSuppliersList();
+      openModalEl('suppliersModal');
+    });
+    document.getElementById('btnCloseSuppliersModal').addEventListener('click', () => closeModalEl('suppliersModal'));
+
+    document.getElementById('supplierForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const sup = addSupplierRecord(
+        document.getElementById('supNameInput').value,
+        document.getElementById('supContactInput').value,
+        document.getElementById('supNoteInput').value,
+        document.getElementById('supPrefixesInput').value,
+        document.getElementById('supDefaultSourceInput').value
+      );
+      if (sup) {
+        document.getElementById('supplierForm').reset();
+        renderSuppliersList();
+        showToast(`Saved supplier: ${sup.name}`);
+      }
+    });
+
+    document.getElementById('btnToggleQuickSupplier').addEventListener('click', () => {
+      document.getElementById('quickSupplierBox').classList.toggle('hidden');
+    });
+
+    document.getElementById('btnSaveQuickSupplier').addEventListener('click', () => {
+      const nameEl = document.getElementById('quickSupplierName');
+      const contactEl = document.getElementById('quickSupplierContact');
+      const sup = addSupplierRecord(nameEl.value, contactEl.value, '');
+      if (sup) {
+        populateRestockSupplierSelect(sup.id, '');
+        nameEl.value = '';
+        contactEl.value = '';
+        document.getElementById('quickSupplierBox').classList.add('hidden');
+        showToast(`Selected supplier: ${sup.name}`);
+      }
+    });
+
+    document.getElementById('btnResetDemoData').addEventListener('click', () => {
+      state.products = JSON.parse(JSON.stringify(DEMO_PRODUCTS));
+      state.orders = JSON.parse(JSON.stringify(DEMO_ORDERS));
+      state.suppliers = JSON.parse(JSON.stringify(DEMO_SUPPLIERS));
+      saveState();
+      renderAll();
+      showToast('Demo data restored');
+    });
+
+    function applyScannedBarcode(rawCode) {
+      const code = String(rawCode || '').trim().toUpperCase();
+      if (!code) return;
+
+      if (scannerTarget === 'product-sku') {
+        document.getElementById('prodSkuInput').value = code;
+        autoCategorizeFromSku(code);
+        checkProductDuplicateLive();
+        document.getElementById('prodNameInput').focus();
+        showToast(`Scanned SKU: ${code}`);
+      } else if (scannerTarget === 'stock-search') {
+        const searchEl = document.getElementById('stockSearchInput');
+        searchEl.value = code;
+        state.stockSearch = code;
+        renderInventory();
+        showToast(`Filtered by SKU: ${code}`);
+      } else if (scannerTarget === 'order-product') {
+        selectOrderProductBySku(code);
+      }
+    }
+
+    function selectOrderProductBySku(code) {
+      const prod = state.products.find(p => p.sku.toUpperCase() === code.toUpperCase());
+      if (!prod) {
+        showToast(`SKU "${code}" not found in stock`);
+        return false;
+      }
+      const sel = document.getElementById('orderProductSelect');
+      const qtyEl = document.getElementById('orderQtyInput');
+      if (sel.value === prod.id) {
+        qtyEl.value = (parseInt(qtyEl.value, 10) || 1) + 1;
+      } else {
+        sel.value = prod.id;
+      }
+      updateOrderPreview();
+      showToast(`Selected ${prod.name} (${prod.sku})`);
+      return true;
+    }
+
+    async function closeScannerModal() {
+      closeModalEl('scannerModal');
+      if (html5QrInstance) {
+        try {
+          await html5QrInstance.stop();
+        } catch (e) {}
+        try {
+          html5QrInstance.clear();
+        } catch (e) {}
+        html5QrInstance = null;
+      }
+    }
+
+    async function openScannerModal(target) {
+      scannerTarget = target;
+      openModalEl('scannerModal');
+      const statusEl = document.getElementById('scannerStatus');
+      statusEl.textContent = 'Starting camera...';
+
+      if (typeof Html5Qrcode === 'undefined') {
+        statusEl.textContent = 'Camera library unavailable offline. Use USB scanner or Simulate Scan.';
+        return;
+      }
+
+      try {
+        html5QrInstance = new Html5Qrcode('barcodeReader');
+        await html5QrInstance.start(
+          { facingMode: 'environment' },
+          { fps: 10, qrbox: { width: 220, height: 130 } },
+          (decodedText) => {
+            closeScannerModal();
+            applyScannedBarcode(decodedText);
+          },
+          () => {}
+        );
+        statusEl.textContent = 'Camera active — align barcode inside frame';
+      } catch (err) {
+        statusEl.textContent = 'Camera permission blocked or no camera found. Use USB/Bluetooth scanner or Simulate Scan.';
+      }
+    }
+
+    document.getElementById('btnScanStockSearch').addEventListener('click', () => openScannerModal('stock-search'));
+    document.getElementById('btnScanProdSku').addEventListener('click', () => openScannerModal('product-sku'));
+    document.getElementById('btnScanOrderSku').addEventListener('click', () => openScannerModal('order-product'));
+    document.getElementById('btnCloseScannerModal').addEventListener('click', closeScannerModal);
+    document.getElementById('btnCancelScannerModal').addEventListener('click', closeModalEl);
+    document.getElementById('btnSimulateScan').addEventListener('click', async () => {
+      const sampleSku = state.products[0]?.sku || 'KOP-1L';
+      await closeScannerModal();
+      applyScannedBarcode(sampleSku);
+    });
+
+    document.getElementById('stockSearchInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const val = e.target.value.trim().toUpperCase();
+        if (val) showToast(`Scanned / searched: ${val}`);
+      }
+    });
+
+    document.getElementById('prodSkuInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        document.getElementById('prodNameInput').focus();
+      }
+    });
+
+    document.getElementById('orderSkuScanInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const code = e.target.value.trim().toUpperCase();
+        if (code && selectOrderProductBySku(code)) {
+          e.target.value = '';
+        }
+      }
+    });
+
+    loadState();
+    renderAll();
+  </script>
+</body>
+</html>
