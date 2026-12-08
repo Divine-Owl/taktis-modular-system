@@ -2,6 +2,9 @@ export interface TaktisEventMap {
   'sales.order.completed': {
     orderId: string;
     channel: string;
+    customerEmail?: string;
+    customerName?: string;
+    grossTotal: number;
     items: Array<{ sku: string; qty: number }>;
     actorUserId: string;
   };
@@ -10,6 +13,25 @@ export interface TaktisEventMap {
     productName: string;
     currentStock: number;
     minStock: number;
+  };
+  'production.batch.completed': {
+    batchId: string;
+    outputSku: string;
+    outputQty: number;
+    materialsUsed: Array<{ sku: string; qty: number }>;
+    actorUserId: string;
+  };
+  'content.post.scheduled': {
+    postId: string;
+    platform: string;
+    title: string;
+    scheduledFor: string;
+  };
+  'chatbot.handoff.requested': {
+    conversationId: string;
+    channel: string;
+    customerHandle: string;
+    summary: string;
   };
 }
 

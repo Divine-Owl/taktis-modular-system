@@ -1,4 +1,10 @@
-export type ModuleId = 'warehouse' | 'sales' | 'crm' | 'production';
+export type ModuleId =
+  | 'warehouse'
+  | 'production'
+  | 'sales'
+  | 'content'
+  | 'crm'
+  | 'chatbot';
 
 export interface NavItem {
   label: string;

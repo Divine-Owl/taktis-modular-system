@@ -26,4 +26,22 @@ export function registerWarehouseEvents(): void {
       }
     }
   });
+
+  eventBus.on('production.batch.completed', async ({ batchId, outputSku, outputQty, materialsUsed, actorUserId }) => {
+    await WarehouseService.adjustStock({
+      sku: outputSku,
+      delta: Math.abs(outputQty),
+      reason: `production_output:${batchId}`,
+      actorUserId,
+    });
+
+    for (const mat of materialsUsed) {
+      await WarehouseService.deductStock({
+        sku: mat.sku,
+        qty: mat.qty,
+        reason: `production_material:${batchId}`,
+        actorUserId,
+      });
+    }
+  });
 }

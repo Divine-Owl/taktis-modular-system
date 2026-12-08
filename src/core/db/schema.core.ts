@@ -24,3 +24,11 @@ export const coreAuditLogs = sqliteTable('core_audit_logs', {
   metadataJson: text('metadata_json'),
   createdAt: integer('created_at', { mode: 'timestamp' }).notNull(),
 });
+
+export const coreWebhooks = sqliteTable('core_webhooks', {
+  id: text('id').primaryKey(),
+  event: text('event').notNull(), // e.g. 'warehouse.stock.low', 'chatbot.handoff.requested'
+  targetUrl: text('target_url').notNull(),
+  isActive: integer('is_active', { mode: 'boolean' }).notNull().default(true),
+  createdAt: integer('created_at', { mode: 'timestamp' }).notNull(),
+});

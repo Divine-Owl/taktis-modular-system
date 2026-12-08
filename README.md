@@ -1,11 +1,17 @@
 # TAKTIS Modular System
 
-Self-hosted, client-VPS-ready operational suite for Indonesian UMKM and solopreneurs. Built as a **Modular Monolith** so clients can start with **01 Warehouse & Stock** on Day 1 and enable **04 Sales & Orders** or **06 CRM** later via `.env` without changing servers or migrating away from their data.
+Self-hosted, client-VPS-ready operational suite for Indonesian UMKM and solopreneurs. Built as a **Modular Monolith** covering all **7 TAKTIS modules** from the Notion system architecture, so clients can enable only what they need today via `.env` and turn on more modules later without changing servers or migrating databases.
 
-## Architecture
-- **03 TAKTIS Core (`src/core/`)**: Auth, RBAC, `ModuleRegistry`, typed `EventBus`, and Drizzle ORM (`SQLite WAL` default for 1GB–2GB VPS, or `PostgreSQL`).
-- **01 Warehouse & Stock (`src/modules/warehouse/`)**: `wh_products`, `wh_stock_movements` ledger, low-stock threshold alerts.
-- **04 Sales & Orders (`src/modules/sales/`)**: `sales_orders`, channel fee & HPP margin snapshots, emits `sales.order.completed` to deduct stock automatically.
+## All 7 TAKTIS Modules
+| # | Module | Key (`TAKTIS_MODULES`) | Tables | Role |
+| :--- | :--- | :--- | :--- | :--- |
+| **01** | **Warehouse & Stock** | `warehouse` | `wh_products`, `wh_stock_movements` | SKUs, stock ledger, low-stock alerts |
+| **02** | **Production Tracking** | `production` | `prod_batches`, `prod_stage_logs` | Work orders, stage tracking, finished-goods output |
+| **03** | **Web, API & TAKTIS Core** | *(always on)* | `core_businesses`, `core_users`, `core_audit_logs`, `core_webhooks` | Auth, RBAC, `ModuleRegistry`, `EventBus`, n8n/WA webhook dispatcher |
+| **04** | **Sales & Orders** | `sales` | `sales_orders`, `sales_order_items` | Multi-channel orders, HPP & fee margin snapshots |
+| **05** | **Content Automation** | `content` | `cnt_campaigns`, `cnt_posts` | Content calendar, status pipeline, publish triggers |
+| **06** | **CRM & Database** | `crm` | `crm_customers`, `crm_interactions` | Leads, customer LTV, auto-updated from orders |
+| **07** | **AI Chatbot & Service** | `chatbot` | `bot_faqs`, `bot_conversations`, `bot_messages` | FAQ knowledge base, support threads, human handoff |
 
 ## Client VPS Quick Start (Docker)
 1. Copy `.env.example` to `.env` and set `TAKTIS_MODULES`, `APP_DOMAIN`, and `SESSION_SECRET`:
@@ -18,7 +24,7 @@ Self-hosted, client-VPS-ready operational suite for Indonesian UMKM and solopren
    ```
 
 ## Enabling Additional Modules
-Update `TAKTIS_MODULES` in `.env` (e.g. `TAKTIS_MODULES=warehouse,sales`) and restart:
+Update `TAKTIS_MODULES` in `.env` (for example, `TAKTIS_MODULES=warehouse,production,sales,content,crm,chatbot`) and restart:
 ```bash
 docker compose up -d
 ```
