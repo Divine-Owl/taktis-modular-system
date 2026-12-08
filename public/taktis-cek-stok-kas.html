@@ -2220,7 +2220,7 @@
     document.getElementById('btnScanProdSku').addEventListener('click', () => openScannerModal('product-sku'));
     document.getElementById('btnScanOrderSku').addEventListener('click', () => openScannerModal('order-product'));
     document.getElementById('btnCloseScannerModal').addEventListener('click', closeScannerModal);
-    document.getElementById('btnCancelScannerModal').addEventListener('click', closeModalEl);
+    document.getElementById('btnCancelScannerModal').addEventListener('click', closeScannerModal);
     document.getElementById('btnSimulateScan').addEventListener('click', async () => {
       const sampleSku = state.products[0]?.sku || 'KOP-1L';
       await closeScannerModal();
