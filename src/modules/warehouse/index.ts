@@ -6,8 +6,7 @@ export const warehouseModule: TaktisModule = {
   name: '01 Warehouse & Stock',
   version: '1.0.0',
   navItems: [
-    { label: 'Stock & SKUs', href: '/warehouse', icon: 'boxes' },
-    { label: 'Movements', href: '/warehouse/movements', icon: 'arrow-left-right' },
+    { label: 'Warehouse', href: '/warehouse', icon: 'boxes' },
   ],
   register: () => {
     registerWarehouseEvents();

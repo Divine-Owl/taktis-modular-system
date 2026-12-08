@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background-color: #F8FAFC;
+  background-image:
+    linear-gradient(to right, rgba(12, 44, 73, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(12, 44, 73, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: #0C2C49;
+}
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(12, 44, 73, 0.08);
+}
+
+.crystal-panel {
+  background: rgba(255, 255, 255, 0.47);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(12, 44, 73, 0.09);
+  box-shadow: 0 10px 30px -12px rgba(12, 44, 73, 0.08);
+}
+
+.crystal-card {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(12, 44, 73, 0.08);
+  box-shadow: 0 4px 16px -6px rgba(12, 44, 73, 0.06);
+}
+
+.crystal-subcard {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(12, 44, 73, 0.07);
+}
