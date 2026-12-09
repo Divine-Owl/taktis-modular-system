@@ -41,6 +41,10 @@ export function findProductBySku(sqlite: Database.Database, sku: string): Produc
   return (sqlite.prepare('SELECT * FROM core_products WHERE sku = ?').get(sku.trim()) as ProductRow | undefined) ?? null;
 }
 
+export function findProductById(sqlite: Database.Database, productId: string): ProductRow | null {
+  return (sqlite.prepare('SELECT * FROM core_products WHERE id = ?').get(productId) as ProductRow | undefined) ?? null;
+}
+
 export function listProducts(sqlite: Database.Database, limit = 100): ProductRow[] {
   return sqlite.prepare('SELECT * FROM core_products ORDER BY name LIMIT ?').all(limit) as ProductRow[];
 }

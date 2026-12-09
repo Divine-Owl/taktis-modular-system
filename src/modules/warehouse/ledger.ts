@@ -3,7 +3,7 @@ import type Database from 'better-sqlite3';
 import { fail, ok, type PortResult } from '../../core/ports/result';
 import type { Tx } from '../../core/ports/tx';
 import { findLocation } from './locations';
-import type { MovementRow, StockLevelRow } from './schema';
+import type { LevelChangeHook, MovementRow, StockLevelRow } from './schema';
 
 export interface PostMovementInput {
   productId: string;
@@ -42,8 +42,16 @@ export function getLevel(sqlite: Database.Database, locationId: string, productI
  * transaction. The ledger is the truth; on_hand is a cache equal to the sum of
  * deltas. A replay of the same idempotency key returns the stored movement and
  * writes nothing.
+ *
+ * WH-05: the optional hook runs inside the same transaction with the before and
+ * after on_hand, so the low-stock edge is judged from the write itself.
  */
-export function postMovement(tx: Tx, input: PostMovementInput, now = new Date()): PortResult<PostMovementResult> {
+export function postMovement(
+  tx: Tx,
+  input: PostMovementInput,
+  now = new Date(),
+  onLevel?: LevelChangeHook,
+): PortResult<PostMovementResult> {
   if (!Number.isInteger(input.delta) || input.delta === 0) {
     return fail('conflict', 'delta must be a non-zero integer');
   }
@@ -92,6 +100,8 @@ export function postMovement(tx: Tx, input: PostMovementInput, now = new Date())
        ON CONFLICT(location_id, product_id) DO UPDATE SET on_hand = ?, updated_at = excluded.updated_at`,
     )
     .run(input.locationId, input.productId, next, ts, next);
+
+  onLevel?.(tx, { productId: input.productId, locationId: input.locationId, before: current, after: next }, now);
 
   return ok({ movementId: id, onHand: next, replayed: false });
 }

@@ -85,4 +85,13 @@ export interface ReceiptLineRow {
   unit_cost: number;
 }
 
+export interface LevelChange {
+  productId: string;
+  locationId: string;
+  before: number;
+  after: number;
+}
+
+export type LevelChangeHook = (tx: import('../../core/ports/tx').Tx, change: LevelChange, now: Date) => void;
+
 export const DEFAULT_MIN_STOCK = 5;
