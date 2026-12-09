@@ -31,7 +31,10 @@ export function verifyWhatsAppSignature(rawBody: string, header: string | null, 
 
 /** Meta webhook verification handshake for GET. */
 export function verifyWebhookToken(mode: string | null, token: string | null, expected: string): boolean {
-  return mode === 'subscribe' && expected !== '' && token === expected;
+  if (mode !== 'subscribe' || expected === '' || token === null) return false;
+  const provided = Buffer.from(token);
+  const wanted = Buffer.from(expected);
+  return provided.length === wanted.length && timingSafeEqual(provided, wanted);
 }
 
 type Loose = Record<string, unknown>;

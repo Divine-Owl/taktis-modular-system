@@ -29,7 +29,8 @@ export async function GET(
     headers: {
       'content-type': file.mimeType,
       'content-length': String(file.bytes.byteLength),
-      'content-disposition': `inline; filename="${file.filename.replace(/"/g, '')}"`,
+      'content-disposition': `inline; filename="${file.filename.replace(/[\r\n"]/g, '')}"`,
+      'x-content-type-options': 'nosniff',
       'x-checksum-sha256': file.checksum,
     },
   });

@@ -4,6 +4,7 @@ import { getCredentials } from '@/core/integrations/credentials';
 import { createPartyPort } from '@/core/parties/ports';
 import { normalizeWhatsAppInbound, verifyWebhookToken, verifyWhatsAppSignature } from '@/core/webhooks/whatsapp';
 import { ingestInbound } from '@/modules/chatbot/channel';
+import { clientIp, consume } from '@/core/http/ratelimit';
 
 export const dynamic = 'force-dynamic';
 
@@ -26,6 +27,9 @@ export async function GET(request: Request): Promise<Response> {
 }
 
 export async function POST(request: Request): Promise<NextResponse> {
+  if (!consume(`webhook:meta:${clientIp(request)}`, 120, 60_000)) {
+    return NextResponse.json({ error: { code: 'rate_limited' } }, { status: 429 });
+  }
   const db = getDatabase();
   const rawBody = await request.text();
   const signature = request.headers.get('x-hub-signature-256');
@@ -50,7 +54,8 @@ export async function POST(request: Request): Promise<NextResponse> {
   for (const message of normalized.messages) {
     const result = await ingestInbound(db, message, parties);
     if (!result.ok) {
-      return NextResponse.json({ error: { code: 'ingest_failed', message: result.message } }, { status: 500 });
+      console.error('[TAKTIS chatbot] ingest failed', result.reason);
+      return NextResponse.json({ error: { code: 'ingest_failed' } }, { status: 500 });
     }
     stored.push(result.data.status);
   }

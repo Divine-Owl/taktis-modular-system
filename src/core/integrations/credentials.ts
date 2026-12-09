@@ -4,8 +4,11 @@ import type Database from 'better-sqlite3';
 const PREFIX = 'v1';
 
 function key(): Buffer {
-  const secret = process.env.SESSION_SECRET ?? 'dev-session-secret';
-  return scryptSync(secret, 'taktis-credentials', 32);
+  const secret = process.env.SESSION_SECRET ?? '';
+  if (process.env.NODE_ENV === 'production' && (secret.length < 32 || secret === 'change-this-to-a-secure-random-secret')) {
+    throw new Error('SESSION_SECRET must be a random string of at least 32 characters in production');
+  }
+  return scryptSync(secret || 'dev-session-secret', 'taktis-credentials', 32);
 }
 
 export function encryptJson(value: Record<string, string>): string {

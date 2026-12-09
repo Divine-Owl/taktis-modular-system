@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { checkCsrf } from '@/core/auth/csrf';
 import { currentUser } from '@/core/auth/request';
 import { requirePermission } from '@/core/auth/permissions';
 import { writeGuard } from '@/core/license/guard';
@@ -7,6 +8,10 @@ import { getDatabase } from '@/core/db/runtime';
 import { ALLOWED_MIME, DEFAULT_MAX_BYTES, storeFile } from '@/core/files/files';
 
 export async function POST(request: Request): Promise<NextResponse> {
+  const csrf = checkCsrf(request);
+  if (csrf) {
+    return NextResponse.json({ error: { code: csrf.code, message: csrf.message } }, { status: csrf.status });
+  }
   const user = currentUser(request);
   if (!user) {
     return NextResponse.json({ error: { code: 'forbidden', message: 'login required' } }, { status: 403 });

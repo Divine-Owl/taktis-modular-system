@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
+import { checkCsrf } from '@/core/auth/csrf';
 import { can } from '@/core/auth/permissions';
 import { findSession, SESSION_COOKIE } from '@/core/auth/sessions';
 import { getDatabase } from '@/core/db/runtime';
@@ -13,6 +14,11 @@ export const dynamic = 'force-dynamic';
 export async function POST(request: Request): Promise<NextResponse> {
   const gate = addonGate(hasAddon('CM-10'));
   if (!gate.ok) return NextResponse.json({ error: { code: gate.code } }, { status: gate.status });
+
+  const csrf = checkCsrf(request);
+  if (csrf) {
+    return NextResponse.json({ error: { code: csrf.code, message: csrf.message } }, { status: csrf.status });
+  }
 
   const db = getDatabase();
   const token = (await cookies()).get(SESSION_COOKIE)?.value;

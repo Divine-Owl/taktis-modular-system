@@ -4,6 +4,7 @@ import { addonGate } from '@/core/license/guard';
 import { hasAddon } from '@/core/license/license';
 import { createPaymentPort } from '@/core/payments/gateway';
 import { handleGatewayCallback } from '@/modules/sales/gateway';
+import { clientIp, consume } from '@/core/http/ratelimit';
 
 export const dynamic = 'force-dynamic';
 
@@ -11,6 +12,10 @@ export const dynamic = 'force-dynamic';
 export async function POST(request: Request): Promise<NextResponse> {
   const gate = addonGate(hasAddon('SL-07'));
   if (!gate.ok) return NextResponse.json({ error: { code: gate.code } }, { status: gate.status });
+
+  if (!consume(`webhook:payment:${clientIp(request)}`, 120, 60_000)) {
+    return NextResponse.json({ error: { code: 'rate_limited' } }, { status: 429 });
+  }
 
   const db = getDatabase();
   const rawBody = await request.text();

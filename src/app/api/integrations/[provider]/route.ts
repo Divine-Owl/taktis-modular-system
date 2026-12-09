@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { checkCsrf } from '@/core/auth/csrf';
 import { currentUser } from '@/core/auth/request';
 import { requirePermission } from '@/core/auth/permissions';
 import { getDatabase } from '@/core/db/runtime';
@@ -6,6 +7,12 @@ import { getIntegration, getMaskedCredentials, rotateCredentials, saveCredential
 import { writeGuard } from '@/core/license/guard';
 
 async function guard(request: Request) {
+  if (request.method !== 'GET') {
+    const csrf = checkCsrf(request);
+    if (csrf) {
+      return { error: NextResponse.json({ error: { code: csrf.code, message: csrf.message } }, { status: csrf.status }) };
+    }
+  }
   const user = currentUser(request);
   if (!user) return { error: NextResponse.json({ error: { code: 'forbidden' } }, { status: 403 }) };
   const permission = requirePermission(user.role, 'settings.write');
