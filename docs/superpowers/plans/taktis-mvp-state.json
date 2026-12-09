@@ -323,11 +323,11 @@
       "notes": "batch creation and stage pipeline; 6 tests"
     },
     "P4.3": {
-      "status": "pending",
-      "branch": null,
-      "commit": null,
-      "verifier": null,
-      "notes": ""
+      "status": "merged",
+      "branch": "main",
+      "commit": "PENDING",
+      "verifier": "orchestrator review",
+      "notes": "start reservation via StockPort; 4 tests"
     },
     "P4.4": {
       "status": "pending",

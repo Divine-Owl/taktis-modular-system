@@ -32,9 +32,12 @@ export function bomLines(sqlite: Database.Database, bomId: string): BomLineRow[]
   return sqlite.prepare('SELECT * FROM prod_bom_lines WHERE bom_id = ? ORDER BY unit, component_product_id').all(bomId) as BomLineRow[];
 }
 
-/** Planned quantity for a batch: component qty times target times the scrap allowance, rounded up. */
+/**
+ * Planned quantity for a batch: component qty times target times the scrap
+ * allowance, rounded up to a whole unit because StockPort reserves integers.
+ */
 export function plannedQty(qty: number, targetQty: number, scrapBp: number): number {
-  return Math.ceil(qty * targetQty * ((10000 + scrapBp) / 10000) * 1000 - 1e-9) / 1000;
+  return Math.ceil(qty * targetQty * ((10000 + scrapBp) / 10000) - 1e-9);
 }
 
 /**

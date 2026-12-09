@@ -32,6 +32,8 @@ export interface BatchRow {
   created_by: string;
   created_at: string;
   updated_at: string;
+  location_id: string | null;
+  reservation_id: string | null;
   started_at: string | null;
   completed_at: string | null;
   cancelled_at: string | null;

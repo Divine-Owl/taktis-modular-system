@@ -130,9 +130,10 @@ test('qty, scrap, unit, duplicates, and unknown products are validated', () => {
   }
 });
 
-test('planned quantity applies target and scrap, rounded up to three decimals', () => {
+test('planned quantity applies target and scrap and rounds up to whole units', () => {
   assert.equal(plannedQty(2, 10, 0), 20);
-  assert.equal(plannedQty(0.5, 3, 500), 1.575);
-  assert.equal(plannedQty(1, 3, 1000), 3.3);
-  assert.equal(plannedQty(1 / 3, 1, 0), 0.334);
+  assert.equal(plannedQty(0.5, 3, 500), 2);
+  assert.equal(plannedQty(1, 3, 1000), 4);
+  assert.equal(plannedQty(1 / 3, 1, 0), 1);
+  assert.equal(plannedQty(4, 10, 500), 42);
 });
