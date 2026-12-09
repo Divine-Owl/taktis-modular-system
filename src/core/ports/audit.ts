@@ -6,6 +6,9 @@ export interface AuditEntry {
   action: string;
   entityType: string;
   entityId: string;
+  beforeHash?: string;
+  afterHash?: string;
+  ip?: string;
   metadata?: Record<string, unknown>;
 }
 

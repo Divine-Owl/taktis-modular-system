@@ -7,6 +7,8 @@ export const PERMISSIONS = {
   'settings.write': ['owner'],
   'catalog.write': ['owner', 'staff'],
   'parties.write': ['owner', 'staff'],
+  'files.read': ['owner', 'staff'],
+  'files.write': ['owner', 'staff'],
   'sales.write': ['owner', 'staff'],
   'sales.price_override': ['owner'],
   'warehouse.write': ['owner', 'staff'],
