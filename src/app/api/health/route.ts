@@ -1,10 +1,8 @@
 import { NextResponse } from 'next/server';
-import { moduleRegistry } from '@/core/modules/registry';
+import { getDatabase } from '@/core/db/runtime';
+import { healthReport } from '@/core/dashboard/health';
 
-export async function GET() {
-  return NextResponse.json({
-    status: 'ok',
-    core: '03 Web, API & TAKTIS Core',
-    enabledModules: moduleRegistry.getEnabledModules(),
-  });
+export async function GET(): Promise<NextResponse> {
+  const report = healthReport(getDatabase());
+  return NextResponse.json(report, { status: report.ok ? 200 : 503 });
 }

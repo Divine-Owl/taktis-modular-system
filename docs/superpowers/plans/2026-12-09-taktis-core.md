@@ -331,7 +331,7 @@ Exit: `npm test tests/core/license.test.ts`.
 
 Spec: `docs/modules/03-core.md` CR-01, CR-16.
 
-Files: `src/app/api/health/route.ts`, `src/app/(app)/page.tsx`, `src/core/dashboard/*.ts`, `tests/core/health.test.ts`.
+Files: `src/app/api/health/route.ts`, `src/app/(app)/page.tsx`, `src/core/dashboard/*.ts`, `tests/core/health.test.ts`. The baseline `src/app/page.tsx` is removed: it performed per-module KPI math, which CR-16 forbids, and it collided with the `(app)` dashboard route.
 
 Steps:
 

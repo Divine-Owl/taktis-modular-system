@@ -141,11 +141,11 @@
       "notes": "license, install, add-ons, registry, null adapters; 13/13"
     },
     "P1.14": {
-      "status": "pending",
-      "branch": null,
-      "commit": null,
-      "verifier": null,
-      "notes": ""
+      "status": "merged",
+      "branch": "main",
+      "commit": "PENDING",
+      "verifier": "orchestrator review",
+      "notes": "health + dashboard host; 6/6"
     },
     "P1.15": {
       "status": "pending",
