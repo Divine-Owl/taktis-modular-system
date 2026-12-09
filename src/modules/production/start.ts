@@ -5,9 +5,18 @@ import { withTx } from '../../core/db/tx';
 import { makeEnvelope } from '../../core/events/bus';
 import { enqueueOutbox } from '../../core/outbox/outbox';
 import type { LocationPort } from '../../core/ports/location';
-import { fail, ok, type PortResult } from '../../core/ports/result';
+import { fail, ok, type PortFailureReason, type PortResult } from '../../core/ports/result';
 import type { StockPort } from '../../core/ports/stock';
 import { batchMaterials, getBatch } from './batches';
+
+class Abort extends Error {
+  constructor(
+    readonly reason: PortFailureReason,
+    message: string,
+  ) {
+    super(message);
+  }
+}
 
 export interface StartPorts {
   stock: StockPort;
@@ -66,67 +75,72 @@ export async function startBatch(
   }
 
   const ts = now.toISOString();
-  return withTx(sqlite, (tx) => {
-    const reservation = ports.stock.reserve(
-      {
-        refType: 'production_batch',
-        refId: batch.id,
+  try {
+    return withTx(sqlite, (tx) => {
+      const reservation = ports.stock.reserve(
+        {
+          refType: 'production_batch',
+          refId: batch.id,
+          locationId,
+          items: materials.map((material) => ({ productId: material.component_product_id, qty: material.planned_qty })),
+          idempotencyKey: `production-start:${batch.id}`,
+        },
+        tx,
+      );
+      if (!reservation.ok) throw new Abort(reservation.reason, reservation.message ?? 'stock reservation failed');
+
+      tx.sqlite
+        .prepare(
+          "UPDATE prod_batches SET stage = 'in_progress', started_at = ?, updated_at = ?, location_id = ?, reservation_id = ? WHERE id = ?",
+        )
+        .run(ts, ts, locationId, reservation.data.reservationId, batch.id);
+      tx.sqlite
+        .prepare('UPDATE prod_batch_materials SET reserved_qty = planned_qty WHERE batch_id = ?')
+        .run(batch.id);
+      tx.sqlite
+        .prepare(
+          `INSERT INTO prod_stage_logs (id, batch_id, from_stage, to_stage, actor_user_id, note, created_at)
+           VALUES (?, ?, 'queued', 'in_progress', ?, ?, ?)`,
+        )
+        .run(randomUUID(), batch.id, input.actorUserId, 'start: materials reserved', ts);
+
+      appendAudit(
+        tx,
+        {
+          moduleId: 'production',
+          actorUserId: input.actorUserId,
+          action: 'production.batch.started',
+          entityType: 'batch',
+          entityId: batch.id,
+          metadata: { reservationId: reservation.data.reservationId, locationId },
+        },
+        now,
+      );
+
+      enqueueOutbox(
+        tx,
+        makeEnvelope({
+          event: 'production.batch.started',
+          data: { batchId: batch.id, productId: batch.product_id, targetQty: batch.target_qty },
+          moduleId: 'production',
+          actorUserId: input.actorUserId,
+          eventId: randomUUID(),
+          occurredAt: ts,
+        }),
+        'bus',
+        now,
+      );
+
+      return ok({
+        batchId: batch.id,
+        stage: 'in_progress',
+        reservationId: reservation.data.reservationId,
         locationId,
-        items: materials.map((material) => ({ productId: material.component_product_id, qty: material.planned_qty })),
-        idempotencyKey: `production-start:${batch.id}`,
-      },
-      tx,
-    );
-    if (!reservation.ok) return reservation as PortResult<never>;
-
-    tx.sqlite
-      .prepare(
-        "UPDATE prod_batches SET stage = 'in_progress', started_at = ?, updated_at = ?, location_id = ?, reservation_id = ? WHERE id = ?",
-      )
-      .run(ts, ts, locationId, reservation.data.reservationId, batch.id);
-    tx.sqlite
-      .prepare('UPDATE prod_batch_materials SET reserved_qty = planned_qty WHERE batch_id = ?')
-      .run(batch.id);
-    tx.sqlite
-      .prepare(
-        `INSERT INTO prod_stage_logs (id, batch_id, from_stage, to_stage, actor_user_id, note, created_at)
-         VALUES (?, ?, 'queued', 'in_progress', ?, ?, ?)`,
-      )
-      .run(randomUUID(), batch.id, input.actorUserId, 'start: materials reserved', ts);
-
-    appendAudit(
-      tx,
-      {
-        moduleId: 'production',
-        actorUserId: input.actorUserId,
-        action: 'production.batch.started',
-        entityType: 'batch',
-        entityId: batch.id,
-        metadata: { reservationId: reservation.data.reservationId, locationId },
-      },
-      now,
-    );
-
-    enqueueOutbox(
-      tx,
-      makeEnvelope({
-        event: 'production.batch.started',
-        data: { batchId: batch.id, productId: batch.product_id, targetQty: batch.target_qty },
-        moduleId: 'production',
-        actorUserId: input.actorUserId,
-        eventId: randomUUID(),
-        occurredAt: ts,
-      }),
-      'bus',
-      now,
-    );
-
-    return ok({
-      batchId: batch.id,
-      stage: 'in_progress',
-      reservationId: reservation.data.reservationId,
-      locationId,
-      alreadyStarted: false,
+        alreadyStarted: false,
+      });
     });
-  });
+  } catch (error) {
+    if (error instanceof Abort) return fail(error.reason, error.message);
+    throw error;
+  }
 }
