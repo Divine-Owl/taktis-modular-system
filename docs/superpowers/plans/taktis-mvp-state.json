@@ -505,11 +505,11 @@
       "notes": "token bucket per conversation, lazy refill, 15m block, logged; 4 tests"
     },
     "P7.7": {
-      "status": "pending",
-      "branch": null,
-      "commit": null,
-      "verifier": null,
-      "notes": ""
+      "status": "merged",
+      "branch": "main",
+      "commit": "PENDING",
+      "verifier": "orchestrator review",
+      "notes": "ConversationPort, merge port, manifest, inbox UI, card; 5 tests"
     },
     "P7.8": {
       "status": "pending",
