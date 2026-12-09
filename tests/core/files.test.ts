@@ -11,7 +11,7 @@ import { createUser, login } from '@/core/auth/login';
 import { SESSION_COOKIE } from '@/core/auth/sessions';
 import { withTx } from '@/core/db/tx';
 import { resetDatabase, setDatabase } from '@/core/db/runtime';
-import { createFilePort, fileRowCount, filesDir, signAccess, storeFile, verifyAccess } from '@/core/files/files';
+import { createFilePort, fileRowCount, filesDir, storeFile } from '@/core/files/files';
 import { tempDir } from '../helpers/db';
 import { createTestDb } from '../helpers/db';
 
@@ -49,7 +49,6 @@ function fixture(): Fixture {
   if (!session.ok) throw new Error('login failed in fixture');
 
   process.env.FILES_DIR = join(work, 'files');
-  process.env.FILE_SECRET = 'test-secret';
   const previousDb = process.env.DATABASE_URL;
   process.env.DATABASE_URL = file;
   setDatabase(sqlite, file);
@@ -66,7 +65,6 @@ function fixture(): Fixture {
       if (previousDb === undefined) delete process.env.DATABASE_URL;
       else process.env.DATABASE_URL = previousDb;
       delete process.env.FILES_DIR;
-      delete process.env.FILE_SECRET;
     },
   };
 }
@@ -179,25 +177,6 @@ test('storeFile rejects a disallowed mime and an oversized file without a row', 
   }
 });
 
-test('signAccess produces an HMAC that expires and rejects tampering', () => {
-  const f = fixture();
-  try {
-    const bytes = new Uint8Array(Buffer.from('halo'));
-    const stored = withTx(f.sqlite, (tx) => storeFile(tx, { moduleId: 'core', filename: 'a.txt', mimeType: 'text/plain', bytes }));
-    const signed = signAccess(f.sqlite, stored.fileId, 60, { now: TS });
-    const url = new URL(`http://x${signed.url}`);
-    const expires = Number(url.searchParams.get('expires'));
-    const sig = url.searchParams.get('sig') ?? '';
-
-    assert.equal(verifyAccess(stored.fileId, expires, sig, { now: new Date('2026-12-10T00:00:30.000Z') }), true);
-    assert.equal(verifyAccess(stored.fileId, expires, sig, { now: new Date('2026-12-10T00:02:00.000Z') }), false);
-    assert.equal(verifyAccess(stored.fileId, expires, sig.slice(0, -1) + (sig.endsWith('a') ? 'b' : 'a'), { now: TS }), false);
-    assert.equal(verifyAccess('other', expires, sig, { now: TS }), false);
-  } finally {
-    f.cleanup();
-  }
-});
-
 test('the file port returns a reason instead of throwing', async () => {
   const f = fixture();
   try {
@@ -240,16 +219,18 @@ test('the download route returns 403 before any bytes when unauthenticated', asy
   }
 });
 
-test('the download route serves a signed url without a session', async () => {
+test('the download route serves the file to a logged-in session', async () => {
   const f = fixture();
   try {
     const stored = withTx(f.sqlite, (tx) =>
       storeFile(tx, { moduleId: 'core', filename: 'a.txt', mimeType: 'text/plain', bytes: new Uint8Array([104, 105]) }),
     );
-    const signed = signAccess(f.sqlite, stored.fileId, 60);
-    const response = await downloadRoute(new Request(`http://localhost${signed.url}`), {
-      params: Promise.resolve({ id: stored.fileId }),
-    });
+    const response = await downloadRoute(
+      new Request(`http://localhost/api/files/${stored.fileId}`, {
+        headers: { cookie: `${SESSION_COOKIE}=${f.token}` },
+      }),
+      { params: Promise.resolve({ id: stored.fileId }) },
+    );
     assert.equal(response.status, 200);
     assert.equal(response.headers.get('content-type'), 'text/plain');
     assert.deepEqual(new Uint8Array(await response.arrayBuffer()), new Uint8Array([104, 105]));

@@ -20,5 +20,4 @@ export interface FilePort {
     tx: Tx,
   ): PortResult<StoredFile>;
   read(fileId: string): Promise<PortResult<FileBytes>>;
-  signAccess(fileId: string, ttlSeconds: number): Promise<PortResult<{ url: string; expiresAt: string }>>;
 }

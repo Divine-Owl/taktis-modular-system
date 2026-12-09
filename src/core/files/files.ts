@@ -1,4 +1,4 @@
-import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
@@ -33,10 +33,6 @@ export interface FileRow {
 
 export function filesDir(): string {
   return resolve(process.env.FILES_DIR ?? './var/files');
-}
-
-function secret(): string {
-  return process.env.FILE_SECRET ?? process.env.SESSION_SECRET ?? 'dev-file-secret';
 }
 
 export function storeFile(
@@ -86,39 +82,6 @@ export function readStoredFile(sqlite: Database.Database, fileId: string): FileB
   return { filename: row.filename, mimeType: row.mime_type, bytes, checksum };
 }
 
-export interface SignedAccess {
-  url: string;
-  expiresAt: string;
-}
-
-export function signAccess(
-  sqlite: Database.Database,
-  fileId: string,
-  ttlSeconds: number,
-  options: { now?: Date; path?: string } = {},
-): SignedAccess {
-  if (!getFileRow(sqlite, fileId)) throw new Error(`file not found: ${fileId}`);
-  const now = options.now ?? new Date();
-  const expires = Math.floor(now.getTime() / 1000) + ttlSeconds;
-  const signature = createHmac('sha256', secret()).update(`${fileId}.${expires}`).digest('hex');
-  const base = options.path ?? `/api/files/${fileId}`;
-  return { url: `${base}?expires=${expires}&sig=${signature}`, expiresAt: new Date(expires * 1000).toISOString() };
-}
-
-export function verifyAccess(
-  fileId: string,
-  expires: number,
-  signature: string,
-  options: { now?: Date } = {},
-): boolean {
-  const now = options.now ?? new Date();
-  if (!Number.isFinite(expires) || expires * 1000 <= now.getTime()) return false;
-  const expected = createHmac('sha256', secret()).update(`${fileId}.${expires}`).digest('hex');
-  const a = Buffer.from(expected);
-  const b = Buffer.from(signature);
-  return a.length === b.length && timingSafeEqual(a, b);
-}
-
 export function fileRowCount(sqlite: Database.Database, fileId: string): number {
   return getFileRow(sqlite, fileId) ? 1 : 0;
 }
@@ -138,13 +101,6 @@ export function createFilePort(sqlite: Database.Database): FilePort {
       const file = readStoredFile(sqlite, fileId);
       if (!file) return fail('unavailable', `file ${fileId} not found`);
       return ok(file);
-    },
-    async signAccess(fileId, ttlSeconds) {
-      try {
-        return ok(signAccess(sqlite, fileId, ttlSeconds));
-      } catch (error) {
-        return fail('unavailable', error instanceof Error ? error.message : 'sign failed');
-      }
     },
   };
 }

@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { requirePermission } from '@/core/auth/permissions';
 import { currentUser } from '@/core/auth/request';
 import { getDatabase } from '@/core/db/runtime';
-import { readStoredFile, verifyAccess } from '@/core/files/files';
+import { readStoredFile } from '@/core/files/files';
 
 export async function GET(
   request: Request,
@@ -10,20 +10,13 @@ export async function GET(
 ): Promise<NextResponse> {
   const { id } = await context.params;
 
-  const signed = new URL(request.url);
-  const expires = Number(signed.searchParams.get('expires') ?? '');
-  const signature = signed.searchParams.get('sig') ?? '';
-  const signatureValid = signature !== '' && verifyAccess(id, expires, signature);
-
-  if (!signatureValid) {
-    const user = currentUser(request);
-    if (!user) {
-      return NextResponse.json({ error: { code: 'forbidden', message: 'login required' } }, { status: 403 });
-    }
-    const guard = requirePermission(user.role, 'files.read');
-    if (!guard.ok) {
-      return NextResponse.json({ error: { code: guard.code, message: guard.message } }, { status: guard.status });
-    }
+  const user = currentUser(request);
+  if (!user) {
+    return NextResponse.json({ error: { code: 'forbidden', message: 'login required' } }, { status: 403 });
+  }
+  const guard = requirePermission(user.role, 'files.read');
+  if (!guard.ok) {
+    return NextResponse.json({ error: { code: guard.code, message: guard.message } }, { status: guard.status });
   }
 
   const file = readStoredFile(getDatabase(), id);

@@ -203,7 +203,8 @@ Steps:
 3. File store writes bytes under `FILES_DIR/<yyyy>/<mm>/<uuid>`, records mime,
    size, and SHA-256 in `core_files`.
 4. Upload rejects a mime type outside the allowlist and a size above the limit.
-5. `signAccess` returns a URL containing an HMAC of the file id and expiry.
+5. There are no signed URLs: CR-11 says access requires permission, so every
+   read resolves the session and checks `files.read`.
 6. Reading without permission returns 403 before any bytes are sent.
 
 Tests: the four assertions named in the orchestration plan.
