@@ -421,11 +421,11 @@
       "notes": "pipeline moves + history + events, tasks + due sweep; 4 tests"
     },
     "P6.4": {
-      "status": "pending",
-      "branch": null,
-      "commit": null,
-      "verifier": null,
-      "notes": ""
+      "status": "merged",
+      "branch": "main",
+      "commit": "PENDING",
+      "verifier": "orchestrator review",
+      "notes": "fixed filter fields; 3 tests"
     },
     "P6.5": {
       "status": "pending",
