@@ -4,7 +4,7 @@
  * enters the repository.
  */
 export const LICENSE_PUBLIC_KEY = `-----BEGIN PUBLIC KEY-----
-MCowBQYDK2VwAyEAJP3aOTcRQ3Wd+7INv9K9f5aYYT+nXHtFQ6WeAn1Ivas=
+MCowBQYDK2VwAyEAtoCu/j7aS6dibP7TtEckIa1R2QsUq+WH27zSpNwLrvg=
 -----END PUBLIC KEY-----
 `;
 

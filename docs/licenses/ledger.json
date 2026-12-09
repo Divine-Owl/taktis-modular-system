@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "updatedAt": "2026-12-10T00:00:00.000Z",
+  "keys": [
+    {
+      "keyId": "taktis-prod-2026-12",
+      "publicKeySha256": "18b3ccf828ad851ef4a7dfb18d138feb331bd950d0298ffa0d1b064850403659",
+      "createdAt": "2026-12-10T00:00:00.000Z",
+      "privateKeyLocation": "operator workstation, outside the repository",
+      "status": "active"
+    }
+  ],
+  "licenses": [
+    {
+      "licenseId": "lic_self_2026_12",
+      "client": "Self-test local install",
+      "keyId": "taktis-prod-2026-12",
+      "modules": ["core", "warehouse", "production", "sales", "content", "crm", "chatbot"],
+      "addons": ["CR-14", "CR-20", "PR-06", "SL-07", "SL-09", "SL-11", "CT-05", "CT-06", "CT-08", "CM-10", "CB-09"],
+      "coreRange": "^0.1.0",
+      "issuedAt": "2026-12-10T00:00:00.000Z",
+      "expiresAt": "2027-12-10T00:00:00.000Z",
+      "status": "active",
+      "notes": "Validation install only. Not sold."
+    }
+  ]
+}

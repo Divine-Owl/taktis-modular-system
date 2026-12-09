@@ -121,6 +121,8 @@ npm run license:issue -- --claims claims.json --private .license/private.pem --o
 
 The private key stays with the vendor. Only the signed `license.json` goes to the client host. The app reads `LICENSE_PATH` at boot.
 
+Issuing, renewing, key rotation, and the ledger are documented in `docs/licenses/README.md`. The issuer dashboard is deferred and tracked in GitHub issue #1.
+
 ### 3.1 Install or replace a license
 
 Keep the old file before replacing it:

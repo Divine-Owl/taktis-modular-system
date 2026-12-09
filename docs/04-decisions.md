@@ -271,3 +271,15 @@ Two flows are part of this decision:
 **Consequences:** Any port call that needs the network or the filesystem outside a short local write belongs in the outbox, not in the transaction. Messaging, payment, and file ports therefore record a pending row inside `tx` and do the slow work after commit. This matches the standing rule in the phase plans.
 
 **Rejected:** Making `withTx` async (loses transactionality on a shared connection); letting the merge run outside one transaction (a half-merged customer is worse than a failed merge).
+
+## ADR-022: License issuance is offline, the issuer dashboard is deferred
+
+**Status:** Accepted.
+
+**Context:** TAKTIS ships signed Ed25519 licenses per install. The first clients need issuance, renewal, and a record of who holds what. A web dashboard is the obvious long-term answer, but it is a second product: admin auth, hosting, uptime, backups, and a customer database. It also pushes toward installs phoning home, which contradicts ADR-001. Two gaps are real but separate: a license file is not bound to one deployment, and offline verification cannot revoke a delivered license.
+
+**Decision:** Issue licenses with `scripts/license-issue.ts` and keep an append-only ledger in `docs/licenses/ledger.json`, both offline. The private key lives on the operator workstation, never in the repository, an image, or a service database. Build the issuer dashboard only when one of two triggers is met: 20 or more active installs, or a piracy or revocation problem that expiry renewal cannot handle. The dashboard is tracked in GitHub issue #1 and must be a separate issuer service that client installs never depend on.
+
+**Consequences:** No uptime risk for clients and no customer data outside a private repo. Renewal is manual and error-prone at volume, which is the accepted cost until the trigger. Install binding and remote revocation stay unsolved by design; expiry plus renewal is the only lever. Rotating the public key invalidates every outstanding license, so it is a release event.
+
+**Rejected:** A dashboard now (premature product with a security surface and no clients); phone-home licensing (breaks offline operation and the single-tenant promise); binding licenses to a machine hash in 0.1.0 (adds support burden before there is a piracy signal).

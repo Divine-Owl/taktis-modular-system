@@ -92,6 +92,7 @@ All commands ran in Podman with `--cpus=4`.
 | Docs audit | `npm run audit:docs` | 22 events, 17 ports, 71 tables, 227 feature ids, 14 parse checks, 0 violations |
 | Container | `podman build` and `podman run` | image builds; container runs as uid 10001; 16 base migrations applied; 6 modules installed; health 200 |
 | Clean host install | `TAKTIS_BUILD_CPUS=4 bash scripts/install.sh` | exit 0 on a fresh volume and fresh `.env`; health 200 through Caddy over HTTPS |
+| Signed license | `scripts/license-issue.ts` then restart | health reports `license.valid: true`; 9 add-on migrations applied; add-on routes answer 401/403/400 instead of 404 |
 | Backup and restore | `scripts/backup.ts`, `scripts/restore.ts` in the container | backup wrote db and manifest; restore produced 62 tables, 16 migrations, 6 installs |
 | Pilot | `npx tsx scripts/pilot.ts` | 13 of 13 business-day steps pass on a fresh database |
 | Load, full target | `npx tsx scripts/load.ts --full` | 1,400 calls, 0 failures, 0 `SQLITE_BUSY`, every path under threshold |
@@ -139,8 +140,10 @@ Accepted risks are listed in `docs/security-review.md`.
    layer, without JSON serialization or network.
 6. No restore drill against a real production volume. Restore is verified by
    row counts into a second file.
-7. The signing key pair used in tests is a development key. A real release needs
-   an operator-held private key.
+7. The license public key in `src/core/license/public-key.ts` is a real
+   operator key generated on 2026-12-10. The private half is held outside the
+   repository. Installation, renewal, and rotation are in
+   `docs/licenses/README.md`.
 8. CSV import, CSV export, and the receipt print path are tested as functions,
    not as printed pages.
 9. The dashboard is fixed per-module cards and quick actions with no computed
