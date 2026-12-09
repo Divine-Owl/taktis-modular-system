@@ -219,6 +219,6 @@ test('the base ships no broadcast route and claims no merge execution', () => {
   assert.equal(manifest.jobs.every((job) => job.kind === 'task.due'), true);
   assert.deepEqual(
     manifest.migrations.map((migration) => migration.file),
-    ['0001_init.sql'],
+    ['0001_init.sql', '0002_broadcast.sql'],
   );
 });

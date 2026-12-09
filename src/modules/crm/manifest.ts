@@ -29,7 +29,7 @@ export const manifest: ModuleManifest = {
   id: 'crm',
   name: 'CRM & Pelanggan',
   version: '0.1.0',
-  schemaVersion: 1,
+  schemaVersion: 2,
   builtForCore: '^0.1',
   requires: [{ id: 'core', range: '^0.1' }],
   enhances: ['sales', 'chatbot'],
@@ -56,5 +56,5 @@ export const manifest: ModuleManifest = {
   eventsConsumed: ['sales.order.paid', 'chatbot.conversation.resolved', 'core.party.merged'],
   portsProvided: ['PartyMergePort'],
   portsConsumed: ['PartyPort', 'OrderPort', 'ConversationPort', 'NotificationPort', 'AuditPort', 'FilePort'],
-  migrations: [{ file: '0001_init.sql' }],
+  migrations: [{ file: '0001_init.sql' }, { file: '0002_broadcast.sql' }],
 };
