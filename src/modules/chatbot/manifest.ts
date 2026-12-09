@@ -19,7 +19,7 @@ export const manifest: ModuleManifest = {
   id: 'chatbot',
   name: '07 AI Chatbot & Service',
   version: '0.1.0',
-  schemaVersion: 1,
+  schemaVersion: 3,
   builtForCore: '^0.1',
   requires: [{ id: 'core', range: '^0.1' }],
   enhances: ['crm'],
@@ -55,5 +55,9 @@ export const manifest: ModuleManifest = {
     'CatalogPort',
     'LocationPort',
   ],
-  migrations: [{ file: '0001_init.sql' }, { file: '0002_ratelimit.sql' }],
+  migrations: [
+    { file: '0001_init.sql' },
+    { file: '0002_ratelimit.sql' },
+    { file: '0003_llm.sql' },
+  ],
 };
