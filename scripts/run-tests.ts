@@ -37,7 +37,11 @@ if (argv.includes('--list')) {
   process.exit(0);
 }
 
-const env: NodeJS.ProcessEnv = { ...process.env, NODE_OPTIONS: '' };
+const env: NodeJS.ProcessEnv = {
+  ...process.env,
+  NODE_OPTIONS: '',
+  TSX_TSCONFIG_PATH: join(root, 'tests/tsconfig.json'),
+};
 delete env.NODE_TEST_CONTEXT;
 
 const result = spawnSync(process.execPath, ['--import', 'tsx', '--test', '--test-reporter=spec', ...files], {
