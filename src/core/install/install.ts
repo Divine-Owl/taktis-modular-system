@@ -17,6 +17,12 @@ export interface InstallResult {
   error?: string;
 }
 
+/** Non-core modules named in `requires` that are not installed yet. */
+export function missingRequirements(manifest: ModuleManifest, installed: readonly string[]): string[] {
+  const present = new Set(installed);
+  return manifest.requires.filter((entry) => entry.id !== 'core' && !present.has(entry.id)).map((entry) => entry.id);
+}
+
 /**
  * Applies base migrations and records the install in one transaction. Add-on
  * migrations run only when their id is licensed. A failure rolls back both the
@@ -24,6 +30,15 @@ export interface InstallResult {
  */
 export function installModule(sqlite: Database.Database, input: InstallInput): InstallResult {
   const now = input.now ?? new Date();
+  const missing = missingRequirements(input.manifest, installedModules(sqlite));
+  if (missing.length > 0) {
+    return {
+      ok: false,
+      applied: [],
+      skipped: [],
+      error: `${input.manifest.id} requires module(s) installed first: ${missing.join(', ')}`,
+    };
+  }
   const roots: MigrationRoot[] = [{ module: input.manifest.id, dir: input.dir }];
   let applied: string[] = [];
   let skipped: string[] = [];
