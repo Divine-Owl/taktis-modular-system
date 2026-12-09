@@ -1,5 +1,4 @@
 import { TaktisModule } from '@/core/modules/types';
-import { registerCrmEvents } from './events';
 
 export const crmModule: TaktisModule = {
   id: 'crm',
@@ -8,7 +7,5 @@ export const crmModule: TaktisModule = {
   navItems: [
     { label: 'Customers (CRM)', href: '/crm', icon: 'users' },
   ],
-  register: () => {
-    registerCrmEvents();
-  },
+  register: () => {},
 };
