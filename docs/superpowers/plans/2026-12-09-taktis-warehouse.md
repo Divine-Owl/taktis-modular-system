@@ -149,8 +149,10 @@ Files: `src/modules/warehouse/receipts.ts`, `src/app/(app)/warehouse/receipts/**
 
 Steps:
 
-1. A receipt has a supplier party id resolved through `PartyPort`, a reference,
-   and lines.
+1. A receipt has a supplier party id, a location, a reference, and lines. The
+   supplier is validated against `core_parties` (type supplier or both, not
+   merged); `PartyPort` as documented has no get-by-id method, so Warehouse reads
+   the Core row instead of widening that contract.
 2. Commit writes one inbound movement per line and links the receipt.
 3. Duplicate reference plus idempotency key is rejected.
 4. No purchase order state machine exists.

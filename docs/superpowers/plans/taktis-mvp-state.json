@@ -204,11 +204,11 @@
       "notes": "opening import + barcode scan; 5 tests"
     },
     "P2.7": {
-      "status": "pending",
-      "branch": null,
-      "commit": null,
-      "verifier": null,
-      "notes": ""
+      "status": "merged",
+      "branch": "main",
+      "commit": "PENDING",
+      "verifier": "orchestrator review",
+      "notes": "supplier receipts; 5 tests"
     },
     "P2.8": {
       "status": "pending",
