@@ -21,13 +21,19 @@ Files: `src/modules/warehouse/schema.ts`, `src/modules/warehouse/locations.ts`, 
 
 Steps:
 
-1. Tables: `wh_locations`, `wh_stock_levels(location_id, product_id, on_hand, reserved)`,
-   `wh_movements`, `wh_reservations`, `wh_reservation_lines`,
-   `wh_receipts`, `wh_receipt_lines`, `wh_thresholds`.
+1. Tables: `wh_locations`, `wh_stock_levels(location_id, product_id, on_hand, reserved, min_stock)`,
+   `wh_stock_movements`, `wh_reservations`, `wh_reservation_lines`, `wh_counts`,
+   `wh_count_lines`, `wh_stock_receipts`, `wh_stock_receipt_lines`. Names follow
+   `docs/modules/01-warehouse.md`; `min_stock` on the level row is the
+   per-product-per-location threshold, so there is no separate `wh_thresholds`
+   table. The baseline `wh_products` table is gone: product identity and HPP
+   live in `core_products`.
 2. `wh_stock_levels` has a composite primary key `(location_id, product_id)` and
    FKs to Warehouse's own locations and to `core_products.id`.
 3. Install creates exactly one location named `Gudang Utama` and inserts a
-   level row for every active product with zero quantities.
+   level row for every active product with zero quantities. The migration does
+   it, so a Core-only to Warehouse install works through `installModule` with no
+   module-specific hook.
 4. `LocationPort.default` returns that row; `list` returns active locations.
 5. A second location is a row plus level rows, never a schema change.
 
