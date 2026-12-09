@@ -1,8 +1,9 @@
 import { randomUUID } from 'node:crypto';
 import type Database from 'better-sqlite3';
+import { withTx } from '../../core/db/tx';
+import { recordInboundMessage } from '../../core/messaging/messaging';
 import type { PartyPort } from '../../core/ports/party';
 import { fail, ok, type PortResult } from '../../core/ports/result';
-import { withTx } from '../../core/db/tx';
 import type { NormalizedInbound } from '../../core/webhooks/whatsapp';
 import type { ChannelRow, ConversationRow, MessageRow } from './schema';
 
@@ -155,6 +156,16 @@ export async function ingestInbound(
            VALUES (?, ?, 'inbound', 'customer', ?, ?, 'received', 'provider', ?)`,
         )
         .run(messageId, conversation.id, input.text.trim(), input.providerMessageId, ts);
+
+      // Core transport keeps its own window from core_messages; record the same
+      // inbound there so a free-form reply passes the transport guard.
+      const recorded = recordInboundMessage(tx, {
+        to: input.fromHandle,
+        body: input.text.trim(),
+        providerMessageId: input.providerMessageId,
+        at: new Date(input.occurredAt),
+      });
+      if (!recorded.ok) return recorded as PortResult<never>;
 
       return ok({ status: 'stored', conversationId: conversation.id, messageId, partyId });
     });
