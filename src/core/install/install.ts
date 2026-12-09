@@ -5,7 +5,7 @@ import type { ModuleManifest } from '../manifest/types';
 export interface InstallInput {
   manifest: ModuleManifest;
   dir: string;
-  licenseId: string;
+  licenseId: string | null;
   addons?: string[];
   now?: Date;
 }
