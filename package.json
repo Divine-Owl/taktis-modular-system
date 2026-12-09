@@ -27,7 +27,8 @@
     "gate:g7": "tsx scripts/run-tests.ts tests/gates/g7.test.ts",
     "gate:g8": "tsx scripts/run-tests.ts tests/gates/g1.test.ts tests/gates/g2.test.ts tests/gates/g3.test.ts tests/gates/g4.test.ts tests/gates/g5.test.ts tests/gates/g6.test.ts tests/gates/g7.test.ts tests/gates/g8.test.ts",
     "load": "tsx scripts/load.ts",
-    "audit:docs": "tsx scripts/audit-docs.ts"
+    "audit:docs": "tsx scripts/audit-docs.ts",
+    "validate:llm": "tsx scripts/validate-llm.ts"
   },
   "dependencies": {
     "better-sqlite3": "^11.5.0",

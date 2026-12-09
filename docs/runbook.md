@@ -397,7 +397,47 @@ docker compose restart app
 podman-compose restart app
 ```
 
-## 7. Troubleshooting
+## 7. Provider credentials
+
+Credentials are encrypted with `SESSION_SECRET` and stored in `core_integrations`.
+The integrations page shows masked values only. To save a value, write a JSON
+object of strings to a file with `chmod 600` and import it inside the app
+container:
+
+```bash
+podman-compose exec app node --import tsx scripts/set-credential.ts llm /tmp/llm.json
+```
+
+Provider key names:
+
+| Provider | Key | Used for |
+| :--- | :--- | :--- |
+| `llm` | `apiKey` | AI gateway, add-ons CR-14, CT-08, CB-09 |
+| `whatsapp` | `app_secret` | Meta webhook signature |
+
+Delete the file after import. Changing `SESSION_SECRET` makes stored
+credentials unreadable; restore the old secret before rotating it, or re-enter
+every credential.
+
+Enable the AI gateway in `.env`, then restart:
+
+```
+AI_ENABLED=true
+AI_MODEL=openai/gpt-oss-120b
+AI_BASE_URL=https://api.groq.com/openai/v1
+```
+
+Validate a live call:
+
+```bash
+podman-compose exec app node --import tsx scripts/validate-llm.ts
+```
+
+It prints model, base URL, latency, token counts, and whether the reply is bare
+JSON. It never prints the key. Live validation results are recorded in
+`docs/integration-validation.md`.
+
+## 8. Troubleshooting
 
 ### No compose command
 
@@ -464,7 +504,7 @@ sudo chown -R 10001:10001 /path/to/bind/mount
 
 Schema read-only is a safety switch, not a license problem. Restore the pre-upgrade backup into an empty volume. The process-local override requires UID 0 and writes an audit row; use it only when you understand the failed migration.
 
-## 8. Uninstall
+## 9. Uninstall
 
 Stop and remove containers and the Compose network, keeping named volumes:
 
