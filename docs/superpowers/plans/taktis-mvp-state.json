@@ -106,11 +106,11 @@
       "notes": "audit + files; 9/9"
     },
     "P1.9": {
-      "status": "pending",
-      "branch": null,
-      "commit": null,
-      "verifier": null,
-      "notes": ""
+      "status": "merged",
+      "branch": "main",
+      "commit": "PENDING",
+      "verifier": "orchestrator review",
+      "notes": "bus, outbox, webhooks; 8/8"
     },
     "P1.10": {
       "status": "pending",

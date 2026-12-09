@@ -98,9 +98,12 @@ test('audit appends inside the caller transaction and lists by entity', () => {
     });
     const rows = listAudit(sqlite, { entityType: 'party', entityId: 'p-1' });
     assert.equal(rows.length, 2);
-    assert.equal(rows[0].after_hash, null);
-    assert.equal(rows[1].metadata, '{"source":"csv"}');
-    assert.equal(rows[0].actor_user_id, 'user-1');
+    const created = rows.find((row) => row.action === 'party.create');
+    const updated = rows.find((row) => row.action === 'party.update');
+    assert.equal(created?.metadata, '{"source":"csv"}');
+    assert.equal(created?.after_hash, 'abc');
+    assert.equal(updated?.after_hash, null);
+    assert.equal(rows.every((row) => row.actor_user_id === 'user-1'), true);
   } finally {
     cleanup();
   }
