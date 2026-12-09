@@ -21,7 +21,8 @@
     "gate:g1": "tsx scripts/run-tests.ts tests/gates/g1.test.ts",
     "gate:g2": "tsx scripts/run-tests.ts tests/gates/g2.test.ts",
     "gate:g3": "tsx scripts/run-tests.ts tests/gates/g3.test.ts",
-    "gate:g4": "tsx scripts/run-tests.ts tests/gates/g4.test.ts"
+    "gate:g4": "tsx scripts/run-tests.ts tests/gates/g4.test.ts",
+    "gate:g5": "tsx scripts/run-tests.ts tests/gates/g5.test.ts"
   },
   "dependencies": {
     "better-sqlite3": "^11.5.0",
