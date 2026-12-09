@@ -13,7 +13,7 @@ export const manifest: ModuleManifest = {
   id: 'production',
   name: 'Produksi & Perakitan',
   version: '0.1.0',
-  schemaVersion: 2,
+  schemaVersion: 3,
   builtForCore: '^0.1',
   requires: [
     { id: 'core', range: '^0.1' },
@@ -43,5 +43,9 @@ export const manifest: ModuleManifest = {
   eventsConsumed: [],
   portsProvided: [],
   portsConsumed: ['CatalogPort', 'StockPort', 'NumberingPort', 'AuditPort'],
-  migrations: [{ file: '0001_init.sql' }, { file: '0002_start.sql' }],
+  migrations: [
+    { file: '0001_init.sql' },
+    { file: '0002_start.sql' },
+    { file: '0003_costing.sql' },
+  ],
 };

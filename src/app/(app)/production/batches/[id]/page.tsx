@@ -154,6 +154,9 @@ export default async function BatchPage({
           {yieldView?.variance !== null && yieldView?.variance !== undefined
             ? ` (${yieldView.variance >= 0 ? '+' : ''}${yieldView.variance})`
             : ''}
+          {batch.cost_idr !== null && batch.cost_idr !== undefined
+            ? ` · biaya bahan Rp${batch.cost_idr.toLocaleString('id-ID')}`
+            : ''}
         </p>
       </header>
 

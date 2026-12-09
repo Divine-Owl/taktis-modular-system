@@ -21,7 +21,7 @@ function db() {
 
 test('the manifest declares the Warehouse dependency, nav, card, events, and migrations', () => {
   assert.equal(productionManifest.id, 'production');
-  assert.equal(productionManifest.schemaVersion, 2);
+  assert.equal(productionManifest.schemaVersion, 3);
   assert.deepEqual(productionManifest.requires, [
     { id: 'core', range: '^0.1' },
     { id: 'warehouse', range: '^0.1' },
@@ -39,7 +39,11 @@ test('the manifest declares the Warehouse dependency, nav, card, events, and mig
   assert.deepEqual(productionManifest.eventsConsumed, []);
   assert.deepEqual(productionManifest.portsProvided, []);
   assert.deepEqual(productionManifest.portsConsumed, ['CatalogPort', 'StockPort', 'NumberingPort', 'AuditPort']);
-  assert.deepEqual(productionManifest.migrations, [{ file: '0001_init.sql' }, { file: '0002_start.sql' }]);
+  assert.deepEqual(productionManifest.migrations, [
+    { file: '0001_init.sql' },
+    { file: '0002_start.sql' },
+    { file: '0003_costing.sql' },
+  ]);
 });
 
 test('installing Production without Warehouse is blocked with a clear message', () => {

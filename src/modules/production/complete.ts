@@ -7,6 +7,7 @@ import { enqueueOutbox } from '../../core/outbox/outbox';
 import { fail, ok, type PortFailureReason, type PortResult } from '../../core/ports/result';
 import type { StockPort } from '../../core/ports/stock';
 import { getBatch } from './batches';
+import { applyBatchCost } from './costing';
 
 class Abort extends Error {
   constructor(
@@ -34,6 +35,8 @@ export interface CompletedBatch {
   actualQty: number;
   completedAt: string | null;
   alreadyCompleted: boolean;
+  /** Null when the PR-06 add-on is off or its migration has not run. */
+  costIdr: number | null;
 }
 
 /**
@@ -57,6 +60,7 @@ export function completeBatch(
       actualQty: batch.actual_qty ?? 0,
       completedAt: batch.completed_at,
       alreadyCompleted: true,
+      costIdr: batch.cost_idr ?? null,
     });
   }
   if (batch.stage === 'cancelled') return fail('conflict', 'a cancelled batch cannot complete');
@@ -90,6 +94,7 @@ export function completeBatch(
         .prepare("UPDATE prod_batches SET stage = 'completed', actual_qty = ?, completed_at = ?, updated_at = ? WHERE id = ?")
         .run(input.actualQty, ts, ts, batch.id);
       tx.sqlite.prepare('UPDATE prod_batch_materials SET consumed_qty = reserved_qty WHERE batch_id = ?').run(batch.id);
+      const costIdr = applyBatchCost(tx, batch.id, now);
       tx.sqlite
         .prepare(
           `INSERT INTO prod_stage_logs (id, batch_id, from_stage, to_stage, actor_user_id, note, created_at)
@@ -130,6 +135,7 @@ export function completeBatch(
         actualQty: input.actualQty,
         completedAt: ts,
         alreadyCompleted: false,
+        costIdr,
       });
     });
   } catch (error) {

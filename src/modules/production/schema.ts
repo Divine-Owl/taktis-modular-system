@@ -38,6 +38,9 @@ export interface BatchRow {
   completed_at: string | null;
   cancelled_at: string | null;
   cancel_reason: string | null;
+  /** Present only when the PR-06 costing migration has run. */
+  cost_idr?: number | null;
+  costed_at?: string | null;
 }
 
 export interface BatchMaterialRow {
