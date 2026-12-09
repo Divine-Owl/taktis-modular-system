@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 const root = resolve(import.meta.dirname, '..');
 
 const steps: Array<{ name: string; command: string[] }> = [
+  { name: 'deps', command: ['run', 'deps'] },
   { name: 'typecheck', command: ['run', 'typecheck'] },
   { name: 'boundaries', command: ['run', 'boundaries'] },
   { name: 'test', command: ['test'] },

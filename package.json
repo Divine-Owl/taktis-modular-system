@@ -11,7 +11,8 @@
     "boundaries": "tsx scripts/check-boundaries.ts",
     "verify": "tsx scripts/verify.ts",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "tsx scripts/migrate.ts"
+    "db:migrate": "tsx scripts/migrate.ts",
+    "deps": "tsx scripts/check-deps.ts"
   },
   "dependencies": {
     "better-sqlite3": "^11.5.0",

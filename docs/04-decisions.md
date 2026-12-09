@@ -235,3 +235,27 @@ Two flows are part of this decision:
 **Consequences:** Sales and Chatbot stay sellable without Warehouse. One more port to keep stable. The default location remains a Warehouse row, not a Core setting.
 
 **Rejected:** Sales hard-depends on Warehouse (removes an independent sale); default location id stored in `core_businesses` (Core writes Warehouse's dimension); direct read of `wh_locations` (breaks the ownership rule).
+
+## ADR-020: Build conventions for the MVP
+
+**Status:** Accepted.
+
+**Context:** The build plan freezes a small number of conventions that would be expensive to change once 91 packages depend on them. The baseline contradicts several of them, so they are recorded here rather than left to the first implementer.
+
+**Decision:** The following hold for every module.
+
+1. IDs are UUIDv4 text from `crypto.randomUUID()`. No timestamp-derived ids.
+2. Timestamps are ISO-8601 UTC strings with milliseconds. Rendering uses the business timezone, storage does not.
+3. Money is integer IDR everywhere, including stored columns, computed totals, and API payloads. No floats.
+4. Phones normalize to E.164 with `+62` as the default country in exactly one kernel function.
+5. Every boundary validates with Zod. No hand-rolled shape checks.
+6. The layout is `src/core` and `src/modules/<id>`, matching the baseline. There is no `src/kernel`.
+7. The baseline's UI shell and page routes are kept; its data layer, schema, ids, and timestamps are replaced rather than extended.
+8. Parties live in `core_parties`. CRM keeps a profile row that references a party and never owns the identity.
+9. Runtime is Node 22, pinned in `.nvmrc`, matched by the container. `better-sqlite3` 11.x does not build on Node 26.
+10. The generated module registry is the only core file allowed to import module code. It is generated, never edited by hand.
+11. Package branches merge into `phase/<n>`; one pull request per phase goes to `main` at the gate. Ten pull requests, not ninety-one.
+
+**Consequences:** The baseline's `crm_customers` table is dropped when CRM becomes party-aware. Timestamp ids and integer epoch columns are rewritten by the kernel and module schema packages, not patched in place. The plan's 67 package-day estimate is optimistic because P1 is construction rather than extension.
+
+**Rejected:** Keeping integer epoch timestamps (loses sub-second ordering, contradicts the storage rule); extending the baseline's schema incrementally (inherits the mutations the spec forbids); renaming `src/core` to `src/kernel` (import churn with no functional gain).
