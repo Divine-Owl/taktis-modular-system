@@ -1,3 +1,4 @@
+import type Database from 'better-sqlite3';
 import type { ModuleManifest, ModuleId } from '../manifest/types';
 
 export interface DashboardCard {
@@ -15,6 +16,7 @@ export interface DashboardCard {
 export function dashboardCards(
   manifests: readonly ModuleManifest[],
   installed: readonly string[],
+  sqlite?: Database.Database,
 ): DashboardCard[] {
   const installedSet = new Set(installed);
   return manifests
@@ -23,7 +25,10 @@ export function dashboardCards(
       moduleId: manifest.id,
       name: manifest.name,
       label: manifest.dashboard?.label ?? manifest.name,
-      summary: manifest.dashboard?.summary ?? '',
+      summary:
+        manifest.dashboard?.summaryFor && sqlite
+          ? manifest.dashboard.summaryFor(sqlite)
+          : manifest.dashboard?.summary ?? '',
       href: manifest.navItems[0]?.href ?? `/${manifest.id}`,
     }));
 }

@@ -28,7 +28,12 @@ export interface ModuleManifest {
   enhances: string[];
   permissions: Array<{ key: string; label: string }>;
   navItems: NavItem[];
-  dashboard: { label: string; summary: string } | null;
+  dashboard: {
+    label: string;
+    summary: string;
+    /** Module-supplied live summary. Core passes the handle; the module does the math. */
+    summaryFor?: (sqlite: import('better-sqlite3').Database) => string;
+  } | null;
   jobs: JobDefinition[];
   eventsProduced: EventName[];
   eventsConsumed: EventName[];

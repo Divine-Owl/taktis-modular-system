@@ -1,10 +1,13 @@
 import { revalidatePath } from 'next/cache';
+import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { parseCsv } from '@/core/csv/csv';
 import { findProductBySku } from '@/core/catalog/catalog';
+import { findSession, SESSION_COOKIE } from '@/core/auth/sessions';
 import { getDatabase } from '@/core/db/runtime';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { listLocations } from '@/modules/warehouse/locations';
+import { warehouseAccess } from '@/modules/warehouse/access';
 import { createReceipt } from '@/modules/warehouse/receipts';
 
 export const dynamic = 'force-dynamic';
@@ -47,6 +50,16 @@ export default async function ReceiptsPage({
 }) {
   const params = await searchParams;
   const db = getDatabase();
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
+  const access = warehouseAccess(token ? findSession(db, token)?.role ?? null : null);
+  if (!access.ok) {
+    return (
+      <section className="space-y-6">
+        <h1 className="text-xl font-semibold text-slate-900">Penerimaan Barang</h1>
+        <EmptyState message="Akses ditolak" hint={access.message} />
+      </section>
+    );
+  }
   const ready = Boolean(
     db.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'wh_stock_receipts'").get(),
   );

@@ -11,7 +11,7 @@ export default function DashboardPage() {
   const installed = (
     db.prepare('SELECT module_id FROM core_module_installs WHERE active = 1').all() as Array<{ module_id: string }>
   ).map((row) => row.module_id);
-  const cards = dashboardCards(MODULE_MANIFESTS, installed);
+  const cards = dashboardCards(MODULE_MANIFESTS, installed, db);
 
   return (
     <section className="space-y-6">

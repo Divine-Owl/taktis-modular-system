@@ -1,7 +1,10 @@
 import { revalidatePath } from 'next/cache';
+import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
+import { findSession, SESSION_COOKIE } from '@/core/auth/sessions';
 import { getDatabase } from '@/core/db/runtime';
 import { EmptyState } from '@/components/ui/EmptyState';
+import { warehouseAccess } from '@/modules/warehouse/access';
 import { importOpeningStock, listOpeningImports } from '@/modules/warehouse/import';
 import { BarcodeScan } from './BarcodeScan';
 
@@ -43,6 +46,16 @@ export default async function WarehousePage({
 }) {
   const params = await searchParams;
   const db = getDatabase();
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
+  const access = warehouseAccess(token ? findSession(db, token)?.role ?? null : null);
+  if (!access.ok) {
+    return (
+      <section className="space-y-6">
+        <h1 className="text-xl font-semibold text-slate-900">Gudang</h1>
+        <EmptyState message="Akses ditolak" hint={access.message} />
+      </section>
+    );
+  }
   if (!installed(db)) {
     return (
       <section className="space-y-6">
