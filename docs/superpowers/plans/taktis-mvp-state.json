@@ -617,11 +617,11 @@
       "notes": "full target run passes 1400/1400, 0 SQLITE_BUSY; order list index and paged stock API added after first failing run"
     },
     "P9.5": {
-      "status": "pending",
-      "branch": null,
-      "commit": null,
-      "verifier": null,
-      "notes": ""
+      "status": "merged",
+      "branch": "main",
+      "commit": "PENDING",
+      "verifier": "orchestrator review",
+      "notes": "13-step scripted business day passes end to end on a fresh database; screenshots not captured"
     },
     "P9.6": {
       "status": "merged",
