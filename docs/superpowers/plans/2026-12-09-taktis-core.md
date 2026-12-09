@@ -375,7 +375,8 @@ Steps:
 
 1. Write the boundary tests: null adapters, event handler rule, read-only boot.
 2. Install Core only, boot, log in, change a setting, import a party, merge two
-   parties with fake modules, restart the outbox, expire the license.
+   parties with fake modules, restart the outbox, expire the license. Expiry is
+   the soft failure from ADR-015; the read-only case is a schema failure.
 3. Run `npm run verify` and `npm run gate:g1`.
 4. Write the gate report with evidence and unverified items.
 

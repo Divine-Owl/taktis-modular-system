@@ -17,7 +17,8 @@
     "license:keygen": "tsx scripts/license-keygen.ts",
     "license:issue": "tsx scripts/license-issue.ts",
     "backup": "TAKTIS_BACKUP_CLI=1 tsx scripts/backup.ts",
-    "restore": "TAKTIS_RESTORE_CLI=1 tsx scripts/restore.ts"
+    "restore": "TAKTIS_RESTORE_CLI=1 tsx scripts/restore.ts",
+    "gate:g1": "tsx scripts/run-tests.ts tests/gates/g1.test.ts"
   },
   "dependencies": {
     "better-sqlite3": "^11.5.0",

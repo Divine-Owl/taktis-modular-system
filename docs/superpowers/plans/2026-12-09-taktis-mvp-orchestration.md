@@ -564,7 +564,7 @@ Exit: `npm test tests/core/backup.test.ts`.
 #### P1.16 Gate G1
 Deliver: kernel acceptance suite and a gate report.
 Files: `tests/gates/g1.test.ts`, `docs/superpowers/plans/gates/g1.md`.
-Tests: every boundary test that does not need a business module; install Core only and boot; login, logout, lockout; settings; catalog and party import; merge with two fake modules; outbox restart; license expiry read-only.
+Tests: every boundary test that does not need a business module; install Core only and boot; login, logout, lockout; settings; catalog and party import; merge with two fake modules; outbox restart; license expiry disables module surfaces while Core stays writable (ADR-015).
 Exit: `npm run verify`; `npm run gate:g1`.
 
 Gate G1: all P1 packages merged; `npm run verify` and `npm run gate:g1` exit 0; gate report lists evidence and unverified items.
