@@ -28,7 +28,7 @@ export const manifest: ModuleManifest = {
   id: 'sales',
   name: '04 Sales & Orders',
   version: '0.1.0',
-  schemaVersion: 2,
+  schemaVersion: 3,
   builtForCore: '^0.1',
   requires: [{ id: 'core', range: '^0.1' }],
   enhances: ['warehouse', 'crm', 'chatbot'],
@@ -72,5 +72,5 @@ export const manifest: ModuleManifest = {
     'NumberingPort',
     'FilePort',
   ],
-  migrations: [{ file: '0001_init.sql' }, { file: '0002_invoices.sql' }],
+  migrations: [{ file: '0001_init.sql' }, { file: '0002_invoices.sql' }, { file: '0003_returns.sql' }],
 };

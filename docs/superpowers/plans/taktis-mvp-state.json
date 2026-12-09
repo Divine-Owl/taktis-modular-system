@@ -526,11 +526,11 @@
       "notes": "zip export add-on, checksum manifest, gated route; 4 tests"
     },
     "P8.2": {
-      "status": "pending",
-      "branch": null,
-      "commit": null,
-      "verifier": null,
-      "notes": ""
+      "status": "merged",
+      "branch": "main",
+      "commit": "PENDING",
+      "verifier": "orchestrator review",
+      "notes": "returns add-on with refund and optional stock receive; 5 tests"
     },
     "P8.3": {
       "status": "pending",
