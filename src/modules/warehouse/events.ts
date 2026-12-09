@@ -7,7 +7,7 @@ export function registerWarehouseEvents(): void {
   if (registered) return;
   registered = true;
 
-  eventBus.on('sales.order.completed', async ({ orderId, items, actorUserId }) => {
+  eventBus.on('sales.order.confirmed', async ({ orderId, items, actorUserId }) => {
     for (const item of items) {
       const updated = await WarehouseService.deductStock({
         sku: item.sku,

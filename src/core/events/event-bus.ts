@@ -1,5 +1,5 @@
 export interface TaktisEventMap {
-  'sales.order.completed': {
+  'sales.order.confirmed': {
     orderId: string;
     channel: string;
     customerEmail?: string;

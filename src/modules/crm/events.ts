@@ -7,7 +7,7 @@ export function registerCrmEvents(): void {
   if (registered) return;
   registered = true;
 
-  eventBus.on('sales.order.completed', ({ customerEmail, customerName, channel, grossTotal }) => {
+  eventBus.on('sales.order.confirmed', ({ customerEmail, customerName, channel, grossTotal }) => {
     const handle = customerEmail || customerName;
     if (!handle) return;
 

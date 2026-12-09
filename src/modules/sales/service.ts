@@ -54,9 +54,10 @@ export const SalesService = {
       }
     });
 
-    await eventBus.emit('sales.order.completed', {
+    await eventBus.emit('sales.order.confirmed', {
       orderId,
       channel: input.channel,
+      grossTotal,
       items: input.items.map((i) => ({ sku: i.sku, qty: i.qty })),
       actorUserId: input.actorUserId,
     });

@@ -43,7 +43,7 @@ export function registerCoreWebhooks(): void {
   registered = true;
 
   eventBus.on('warehouse.stock.low', (payload) => dispatchEvent('warehouse.stock.low', payload));
-  eventBus.on('sales.order.completed', (payload) => dispatchEvent('sales.order.completed', payload));
+  eventBus.on('sales.order.confirmed', (payload) => dispatchEvent('sales.order.confirmed', payload));
   eventBus.on('production.batch.completed', (payload) => dispatchEvent('production.batch.completed', payload));
   eventBus.on('content.post.scheduled', (payload) => dispatchEvent('content.post.scheduled', payload));
   eventBus.on('chatbot.handoff.requested', (payload) => dispatchEvent('chatbot.handoff.requested', payload));
