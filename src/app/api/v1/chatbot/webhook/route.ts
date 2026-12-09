@@ -1,0 +1,59 @@
+import { NextResponse } from 'next/server';
+import { getDatabase } from '@/core/db/runtime';
+import { getCredentials } from '@/core/integrations/credentials';
+import { createPartyPort } from '@/core/parties/ports';
+import { normalizeWhatsAppInbound, verifyWebhookToken, verifyWhatsAppSignature } from '@/core/webhooks/whatsapp';
+import { ingestInbound } from '@/modules/chatbot/channel';
+
+export const dynamic = 'force-dynamic';
+
+function appSecret(sqlite: ReturnType<typeof getDatabase>): string {
+  const credentials = getCredentials(sqlite, 'whatsapp');
+  return credentials?.app_secret ?? process.env.WHATSAPP_APP_SECRET ?? '';
+}
+
+/** Meta webhook verification handshake. */
+export async function GET(request: Request): Promise<Response> {
+  const url = new URL(request.url);
+  const mode = url.searchParams.get('hub.mode');
+  const token = url.searchParams.get('hub.verify_token');
+  const challenge = url.searchParams.get('hub.challenge') ?? '';
+  const expected = process.env.WHATSAPP_VERIFY_TOKEN ?? '';
+  if (!verifyWebhookToken(mode, token, expected)) {
+    return new Response('forbidden', { status: 403 });
+  }
+  return new Response(challenge, { status: 200, headers: { 'content-type': 'text/plain' } });
+}
+
+export async function POST(request: Request): Promise<NextResponse> {
+  const db = getDatabase();
+  const rawBody = await request.text();
+  const signature = request.headers.get('x-hub-signature-256');
+  if (!verifyWhatsAppSignature(rawBody, signature, appSecret(db))) {
+    return NextResponse.json({ error: { code: 'bad_signature' } }, { status: 401 });
+  }
+
+  let payload: unknown;
+  try {
+    payload = JSON.parse(rawBody);
+  } catch {
+    return NextResponse.json({ error: { code: 'invalid_json' } }, { status: 400 });
+  }
+
+  const normalized = normalizeWhatsAppInbound(payload);
+  if (normalized.error) {
+    return NextResponse.json({ error: { code: 'unrecognized_payload', message: normalized.error } }, { status: 400 });
+  }
+
+  const parties = createPartyPort(db);
+  const stored: string[] = [];
+  for (const message of normalized.messages) {
+    const result = await ingestInbound(db, message, parties);
+    if (!result.ok) {
+      return NextResponse.json({ error: { code: 'ingest_failed', message: result.message } }, { status: 500 });
+    }
+    stored.push(result.data.status);
+  }
+
+  return NextResponse.json({ received: stored.length, skipped: normalized.skipped, results: stored }, { status: 200 });
+}
