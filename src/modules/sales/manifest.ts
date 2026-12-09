@@ -28,7 +28,7 @@ export const manifest: ModuleManifest = {
   id: 'sales',
   name: '04 Sales & Orders',
   version: '0.1.0',
-  schemaVersion: 5,
+  schemaVersion: 6,
   builtForCore: '^0.1',
   requires: [{ id: 'core', range: '^0.1' }],
   enhances: ['warehouse', 'crm', 'chatbot'],
@@ -78,5 +78,6 @@ export const manifest: ModuleManifest = {
     { file: '0003_returns.sql' },
     { file: '0004_gateway.sql' },
     { file: '0005_marketplace.sql' },
+    { file: '0006_list_indexes.sql' },
   ],
 };

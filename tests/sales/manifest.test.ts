@@ -60,7 +60,7 @@ function fixture() {
 
 test('the manifest declares permissions, nav, card, ports, events, and migrations', () => {
   assert.equal(manifest.id, 'sales');
-  assert.equal(manifest.schemaVersion, 5);
+  assert.equal(manifest.schemaVersion, 6);
   assert.deepEqual(manifest.permissions.map((entry) => entry.key), ['sales.write', 'sales.price_override']);
   assert.deepEqual(manifest.navItems.map((item) => [item.key, item.href]), [['sales.orders', '/sales']]);
   assert.equal(manifest.dashboard?.label, 'Penjualan');
@@ -89,6 +89,7 @@ test('the manifest declares permissions, nav, card, ports, events, and migration
     { file: '0003_returns.sql' },
     { file: '0004_gateway.sql' },
     { file: '0005_marketplace.sql' },
+    { file: '0006_list_indexes.sql' },
   ]);
   assert.equal(manifest.navItems[0].permission, 'sales.write');
   assert.deepEqual(manifest.requires, [{ id: 'core', range: '^0.1' }]);

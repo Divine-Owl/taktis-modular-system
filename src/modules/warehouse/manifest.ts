@@ -1,16 +1,16 @@
 import type Database from 'better-sqlite3';
 import type { ModuleManifest } from '../../core/manifest/types';
 import { MODULE_NAV } from '../../core/settings/nav';
-import { stockValuation, totalValue } from './reports';
+import { stockTotals } from './reports';
 
 export function warehouseCardSummary(sqlite: Database.Database): string {
-  const rows = stockValuation(sqlite);
-  const units = rows.reduce((sum, row) => sum + row.on_hand, 0);
+  const totals = stockTotals(sqlite);
+  const units = totals.units;
   const lowRows = sqlite
     .prepare('SELECT COUNT(*) AS n FROM wh_stock_levels WHERE on_hand - reserved < min_stock')
     .get() as { n: number } | undefined;
   const lowCount = lowRows?.n ?? 0;
-  return `${units} unit · Rp${totalValue(rows).toLocaleString('id-ID')} · ${lowCount} stok rendah`;
+  return `${units} unit · Rp${totals.valueIdr.toLocaleString('id-ID')} · ${lowCount} stok rendah`;
 }
 
 const staticSummary = 'Stok, pergerakan, dan penerimaan barang.';

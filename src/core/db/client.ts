@@ -11,4 +11,6 @@ export function applyPragmas(sqlite: Database.Database): void {
   sqlite.pragma('busy_timeout = 5000');
   sqlite.pragma('foreign_keys = ON');
   sqlite.pragma('synchronous = NORMAL');
+  sqlite.pragma('cache_size = -32000');
+  sqlite.pragma('mmap_size = 134217728');
 }

@@ -19,8 +19,9 @@ export interface MovementHistoryRow extends MovementRow {
 }
 
 /** WH-10: stock value is on_hand times Core's HPP, per location. */
-export function stockValuation(sqlite: Database.Database, locationId?: string): ValuationRow[] {
+export function stockValuation(sqlite: Database.Database, locationId?: string, limit?: number): ValuationRow[] {
   const where = locationId ? 'WHERE l.location_id = ?' : '';
+  const bound = limit !== undefined ? 'LIMIT ?' : '';
   const statement = sqlite.prepare(
     `SELECT l.location_id, loc.name AS location_name, l.product_id, p.sku, p.name,
             l.on_hand, p.hpp_idr, l.on_hand * p.hpp_idr AS value_idr
@@ -28,9 +29,26 @@ export function stockValuation(sqlite: Database.Database, locationId?: string): 
      JOIN wh_locations loc ON loc.id = l.location_id
      JOIN core_products p ON p.id = l.product_id
      ${where}
-     ORDER BY loc.name, p.name, l.product_id`,
+     ORDER BY loc.name, p.name, l.product_id
+     ${bound}`,
   );
-  return (locationId ? statement.all(locationId) : statement.all()) as ValuationRow[];
+  const params: Array<string | number> = [];
+  if (locationId) params.push(locationId);
+  if (limit !== undefined) params.push(limit);
+  return statement.all(...params) as ValuationRow[];
+}
+
+/** Whole-table totals in one aggregate scan, for cards and page headers. */
+export function stockTotals(sqlite: Database.Database): { rows: number; units: number; valueIdr: number } {
+  const row = sqlite
+    .prepare(
+      `SELECT COUNT(*) AS rows, COALESCE(SUM(l.on_hand), 0) AS units,
+              COALESCE(SUM(l.on_hand * p.hpp_idr), 0) AS value_idr
+       FROM wh_stock_levels l
+       JOIN core_products p ON p.id = l.product_id`,
+    )
+    .get() as { rows: number; units: number; value_idr: number };
+  return { rows: row.rows, units: row.units, valueIdr: row.value_idr };
 }
 
 export function totalValue(rows: ValuationRow[]): number {
