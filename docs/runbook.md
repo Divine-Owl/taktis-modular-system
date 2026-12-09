@@ -18,7 +18,8 @@ Do not copy a database over a live one. A restore must target an empty volume.
   - Podman plus `podman-compose` (`podman-compose --version` succeeds)
 - `curl` on the host for health checks.
 - `openssl` or `node` on the host for `SESSION_SECRET` generation during install.
-- Ports 80 and 443 free for Caddy. Port 3000 is the app health and login port on the loopback interface.
+- `node` or `python3` on the host for license JSON validation during upgrade.
+- Ports 80 and 443 free for Caddy, or a free pair from 1024 up on a rootless Podman host that cannot bind low ports; set `CADDY_HTTP_PORT` and `CADDY_HTTPS_PORT` in `.env`, for example `8080` and `8443`. Port 3000 is the app health and login port on the loopback interface and must stay free.
 - DNS `A` or `AAAA` record for `APP_DOMAIN` pointing at the host when Caddy issues HTTPS certificates.
 - The repository checkout, including `docker-compose.yml`, `Caddyfile`, and `scripts/`.
 
@@ -60,6 +61,14 @@ Preview without changing anything:
 
 ```bash
 bash scripts/install.sh --domain app.example.com --dry-run
+```
+
+To bound the image build, for example on a small VPS, pass a CPU count. The
+script builds the image with `podman build --cpu-quota` and then starts the
+stack without rebuilding:
+
+```bash
+TAKTIS_BUILD_CPUS=4 bash scripts/install.sh --domain app.example.com
 ```
 
 Manual install, if you do not use the script:
@@ -176,7 +185,7 @@ Run the upgrade script with the new signed license:
 bash scripts/upgrade.sh --license ./license.json
 ```
 
-The script validates the license JSON, checks that every licensed add-on id is in `TAKTIS_ADDONS`, backs up the database, copies the license to `/data/license.json`, rebuilds and restarts the stack, waits for health, and prints the migration result.
+The script validates the license JSON envelope and add-on ids, checks that every licensed add-on id is in `TAKTIS_ADDONS`, backs up the database, copies the license to `/data/license.json`, rebuilds and restarts the stack, waits for health, and prints the migration result.
 
 Preview the plan:
 

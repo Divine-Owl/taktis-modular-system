@@ -23,6 +23,11 @@ Usage: bash scripts/install.sh [--dry-run] [--domain <domain>]
   --dry-run         Validate prerequisites and print the plan. Changes nothing.
   --domain <domain> Rewrite APP_DOMAIN in .env.
 
+Environment:
+  TAKTIS_BUILD_CPUS  Limit the image build to this many CPUs with podman.
+                     The image is built first, then the stack starts without a
+                     rebuild.
+
 Prerequisites: docker compose or podman-compose, curl, and openssl or node.
 USAGE
 }
@@ -91,7 +96,12 @@ print_plan() {
   elif [[ -n "$DOMAIN" ]]; then
     printf '  set APP_DOMAIN=%s in .env\n' "$DOMAIN"
   fi
-  printf '  %s up -d --build\n' "${COMPOSE[*]}"
+  if [[ -n "${TAKTIS_BUILD_CPUS:-}" ]]; then
+    printf '  podman build --cpu-period=100000 --cpu-quota=%s -t taktis:local .\n' "$((TAKTIS_BUILD_CPUS * 100000))"
+    printf '  %s up -d --no-build\n' "${COMPOSE[*]}"
+  else
+    printf '  %s up -d --build\n' "${COMPOSE[*]}"
+  fi
   printf '  poll %s for up to 90 seconds\n' "$HEALTH_URL"
 }
 
@@ -198,8 +208,18 @@ for key in TAKTIS_MODULES DATABASE_URL FILES_DIR APP_DOMAIN LICENSE_PATH SESSION
   [[ -n "$value" ]] || die "$key is empty in .env. Set it before starting the stack."
 done
 
-printf 'install: starting the stack with %s\n' "${COMPOSE[*]}"
-"${COMPOSE[@]}" up -d --build
+if [[ -n "${TAKTIS_BUILD_CPUS:-}" ]]; then
+  [[ "${TAKTIS_BUILD_CPUS}" =~ ^[1-9][0-9]*$ ]] || die "TAKTIS_BUILD_CPUS must be a positive integer"
+  command -v podman >/dev/null 2>&1 || die "TAKTIS_BUILD_CPUS needs podman to limit the build"
+  quota=$((TAKTIS_BUILD_CPUS * 100000))
+  printf 'install: building the image with podman, cpu quota %s\n' "$TAKTIS_BUILD_CPUS"
+  podman build --cpu-period=100000 --cpu-quota="$quota" -t taktis:local .
+  printf 'install: starting the stack with %s (no rebuild)\n' "${COMPOSE[*]}"
+  "${COMPOSE[@]}" up -d --no-build
+else
+  printf 'install: starting the stack with %s\n' "${COMPOSE[*]}"
+  "${COMPOSE[@]}" up -d --build
+fi
 
 printf 'install: waiting for %s (up to 90 seconds)\n' "$HEALTH_URL"
 deadline=$((SECONDS + 90))

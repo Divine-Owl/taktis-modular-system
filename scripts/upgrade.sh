@@ -22,6 +22,9 @@ Usage: bash scripts/upgrade.sh --license <path> [--dry-run]
   --license <path>  Signed license JSON containing payload and signature.
   --dry-run         Validate and print the plan. Changes nothing.
 
+Environment:
+  TAKTIS_BUILD_CPUS  Limit the image rebuild to this many CPUs with podman.
+
 The app container must be running. The script backs up the database, installs
 the license at /data/license.json, rebuilds the app, and waits for health.
 USAGE
@@ -260,7 +263,12 @@ if [[ "$DRY_RUN" -eq 1 ]]; then
   printf 'upgrade: plan (dry run, no changes)\n'
   printf '  %s exec app sh -lc %q\n' "${COMPOSE[*]}" "$BACKUP_COMMAND"
   printf '  copy %s to /data/license.json inside the app container\n' "$LICENSE_FILE"
-  printf '  %s up -d --build\n' "${COMPOSE[*]}"
+  if [[ -n "${TAKTIS_BUILD_CPUS:-}" ]]; then
+    printf '  podman build --cpu-period=100000 --cpu-quota=%s -t taktis:local .\n' "$((TAKTIS_BUILD_CPUS * 100000))"
+    printf '  %s up -d --no-build\n' "${COMPOSE[*]}"
+  else
+    printf '  %s up -d --build\n' "${COMPOSE[*]}"
+  fi
   printf '  poll %s for up to 90 seconds\n' "$HEALTH_URL"
   printf '  print applied migrations from app logs or migrate.ts\n'
   exit 0
@@ -275,8 +283,18 @@ compose_exec app sh -lc "$BACKUP_COMMAND"
 printf 'upgrade: copying license to /data/license.json\n'
 copy_into_app "$LICENSE_FILE" "/data/license.json"
 
-printf 'upgrade: rebuilding and restarting the stack\n'
-"${COMPOSE[@]}" up -d --build
+if [[ -n "${TAKTIS_BUILD_CPUS:-}" ]]; then
+  [[ "${TAKTIS_BUILD_CPUS}" =~ ^[1-9][0-9]*$ ]] || die "TAKTIS_BUILD_CPUS must be a positive integer"
+  command -v podman >/dev/null 2>&1 || die "TAKTIS_BUILD_CPUS needs podman to limit the build"
+  quota=$((TAKTIS_BUILD_CPUS * 100000))
+  printf 'upgrade: rebuilding the image with podman, cpu quota %s\n' "$TAKTIS_BUILD_CPUS"
+  podman build --cpu-period=100000 --cpu-quota="$quota" -t taktis:local .
+  printf 'upgrade: restarting the stack (no rebuild)\n'
+  "${COMPOSE[@]}" up -d --no-build
+else
+  printf 'upgrade: rebuilding and restarting the stack\n'
+  "${COMPOSE[@]}" up -d --build
+fi
 
 wait_for_health
 
