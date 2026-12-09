@@ -3,8 +3,8 @@ import { getCredentials } from '../src/core/integrations/credentials';
 import { getDatabase } from '../src/core/db/runtime';
 
 const PROMPT =
-  'Jawab dalam JSON with exactly two keys: answer (string, one short sentence) and confidence (number 0 to 1). ' +
-  'Question: apakah stok produk yang tersedia bisa dilihat di laporan?';
+  'Balas hanya dengan JSON, tanpa teks lain. Tepat dua kunci: answer (string, isi dengan "siap") ' +
+  'dan confidence (number, isi dengan 0.9).';
 
 async function main(): Promise<void> {
   const config = aiConfigFromEnv();
@@ -42,11 +42,16 @@ async function main(): Promise<void> {
   } catch {
     parsed = null;
   }
-  if (parsed && typeof parsed === 'object') {
-    const record = parsed as Record<string, unknown>;
-    console.log(`llm: json answer=${typeof record.answer === 'string'} confidence=${typeof record.confidence === 'number'}`);
-  } else {
-    console.log('llm: json parse failed, the answer was not bare JSON');
+  if (!parsed || typeof parsed !== 'object') {
+    console.log('llm: FAILED the answer was not bare JSON');
+    process.exit(1);
+  }
+  const record = parsed as Record<string, unknown>;
+  const shaped = record.answer === 'siap' && record.confidence === 0.9;
+  console.log(`llm: contract answer=${JSON.stringify(record.answer)} confidence=${JSON.stringify(record.confidence)}`);
+  if (!shaped) {
+    console.log('llm: FAILED the model did not follow the JSON contract');
+    process.exit(1);
   }
 }
 

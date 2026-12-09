@@ -95,6 +95,7 @@ All commands ran in Podman with `--cpus=4`.
 | Backup and restore | `scripts/backup.ts`, `scripts/restore.ts` in the container | backup wrote db and manifest; restore produced 62 tables, 16 migrations, 6 installs |
 | Pilot | `npx tsx scripts/pilot.ts` | 13 of 13 business-day steps pass on a fresh database |
 | Load, full target | `npx tsx scripts/load.ts --full` | 1,400 calls, 0 failures, 0 `SQLITE_BUSY`, every path under threshold |
+| Live LLM call | `npx tsx scripts/validate-llm.ts` | Groq free tier, `openai/gpt-oss-20b`, 3 of 3 calls returned the exact JSON contract, 710 to 921 ms |
 
 Load numbers at 50 users, 10,000 products, 50,000 orders, 100,000 movements,
 10 concurrent workers:
@@ -126,9 +127,10 @@ Accepted risks are listed in `docs/security-review.md`.
 
 ## Known limitations
 
-1. No live provider was called. Meta WhatsApp, payment gateway, marketplace,
-   social publishing, and the LLM gateway are exercised through local fakes or
-   deterministic stand-ins.
+1. Only the LLM gateway has been called live. It passed against Groq on the
+   free tier; details are in `docs/integration-validation.md`. Meta WhatsApp,
+   payment gateway, marketplace, and social publishing are still exercised
+   through local fakes only.
 2. No browser end-to-end test and no screenshots. Pages compile and server
    routes are tested, but no form was clicked in a browser.
 3. No physical barcode scanner was tested. Barcode input is plain text.

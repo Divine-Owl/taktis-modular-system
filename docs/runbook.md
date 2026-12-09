@@ -423,9 +423,13 @@ Enable the AI gateway in `.env`, then restart:
 
 ```
 AI_ENABLED=true
-AI_MODEL=openai/gpt-oss-120b
+AI_MODEL=openai/gpt-oss-20b
 AI_BASE_URL=https://api.groq.com/openai/v1
 ```
+
+The Groq free tier allows 30 requests per minute, 1,000 per day, and 8,000
+tokens per minute for `openai/gpt-oss-20b`. That is enough for a pilot and not
+enough for a busy multi-module install; raise the plan before load grows.
 
 Validate a live call:
 
