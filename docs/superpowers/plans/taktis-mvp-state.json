@@ -631,11 +631,11 @@
       "notes": "audit-docs clean, 351 checks 0 violations after reconciling 23 doc drifts"
     },
     "P9.7": {
-      "status": "pending",
-      "branch": null,
-      "commit": null,
-      "verifier": null,
-      "notes": ""
+      "status": "merged",
+      "branch": "main",
+      "commit": "PENDING",
+      "verifier": "orchestrator review",
+      "notes": "release notes and G9 report; verify, G1-G8, audit, clean-host install, backup and restore all green"
     }
   },
   "gates": {
