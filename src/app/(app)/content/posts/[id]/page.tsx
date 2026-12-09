@@ -4,11 +4,14 @@ import { cookies } from 'next/headers';
 import { notFound, redirect } from 'next/navigation';
 import { findSession, SESSION_COOKIE } from '@/core/auth/sessions';
 import { getDatabase } from '@/core/db/runtime';
+import { hasAddon } from '@/core/license/license';
+import { createSocialAdapter } from '@/core/social/publish';
 import { contentAccess } from '@/modules/content/access';
 import { approvePost, cancelPost, rejectPost, schedulePost, submitForReview } from '@/modules/content/approval';
 import { duplicatePost } from '@/modules/content/duplicate';
 import { PLATFORM_LABEL, STATUS_LABEL } from '@/modules/content/labels';
 import { campaignById, postById, postHashtags, updatePost } from '@/modules/content/posts';
+import { publishPost } from '@/modules/content/publish';
 import { PLATFORMS } from '@/modules/content/schema';
 
 export const dynamic = 'force-dynamic';
@@ -63,6 +66,13 @@ async function act(formData: FormData): Promise<void> {
     );
   } else if (intent === 'cancel') {
     result = cancelPost(db, { postId, actorUserId: session.id, note: String(formData.get('note') ?? '') }, new Date());
+  } else if (intent === 'publish') {
+    result = publishPost(
+      db,
+      { adapter: createSocialAdapter() },
+      { postId, actorUserId: session.id },
+      new Date(),
+    );
   } else if (intent === 'duplicate') {
     const copy = duplicatePost(db, { postId, actorUserId: session.id }, new Date());
     revalidatePath('/content');
@@ -239,6 +249,16 @@ export default async function PostPage({
             </label>
             <button type="submit" className="rounded bg-slate-900 px-3 py-2 text-sm text-white">
               Jadwalkan
+            </button>
+          </form>
+        ) : null}
+
+        {post.status === 'approved' && hasAddon('CT-05') ? (
+          <form action={act}>
+            <input type="hidden" name="postId" value={post.id} />
+            <input type="hidden" name="intent" value="publish" />
+            <button type="submit" className="rounded bg-slate-900 px-3 py-2 text-sm text-white">
+              Publikasikan
             </button>
           </form>
         ) : null}

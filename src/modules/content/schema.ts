@@ -49,6 +49,8 @@ export interface PostRow {
   asset_id: string | null;
   review_note: string | null;
   provider_post_id: string | null;
+  /** Present only when the publish add-on migration has run. */
+  publish_attempts?: number;
   public_url: string | null;
   failure_reason: string | null;
   created_by: string;

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { dashboardCards } from '@/core/dashboard/cards';
@@ -48,7 +48,7 @@ function scheduled(sqlite: ReturnType<typeof contentDb>['sqlite'], at: string): 
 
 test('the manifest declares Core as its only dependency, one nav item, the sweep, and its events', () => {
   assert.equal(manifest.id, 'content');
-  assert.equal(manifest.schemaVersion, 1);
+  assert.equal(manifest.schemaVersion, 2);
   assert.deepEqual(manifest.requires, [{ id: 'core', range: '^0.1' }]);
   assert.deepEqual(manifest.permissions.map((entry) => entry.key), ['content.write']);
   assert.deepEqual(manifest.navItems.map((item) => [item.key, item.href]), [['content.posts', '/content']]);
@@ -61,7 +61,7 @@ test('the manifest declares Core as its only dependency, one nav item, the sweep
   assert.deepEqual(manifest.eventsConsumed, []);
   assert.deepEqual(manifest.portsProvided, []);
   assert.deepEqual(manifest.portsConsumed, ['FilePort', 'NotificationPort', 'AuditPort']);
-  assert.deepEqual(manifest.migrations, [{ file: '0001_init.sql' }]);
+  assert.deepEqual(manifest.migrations, [{ file: '0001_init.sql' }, { file: '0002_publish.sql' }]);
 });
 
 test('the manifest installs on Core alone and its nav follows the permission', () => {
@@ -111,14 +111,11 @@ test('the card counts scheduled posts in the Jakarta week and every draft', () =
   }
 });
 
-test('the base has no publishing route or provider call', () => {
+test('publishing is an add-on path with no base route or provider call', () => {
   const routeDir = join(ROOT, 'src/app/api/content');
   assert.equal(existsSync(routeDir), false);
-  const moduleFiles = readdirSync(join(ROOT, 'src/modules/content'));
-  for (const file of moduleFiles) {
-    const source = readFileSync(join(ROOT, 'src/modules/content', file), 'utf8');
-    assert.equal(/export\s+(async\s+)?function\s+publish/i.test(source), false, `${file} exports a publishing path`);
-    assert.equal(/fetch\(/.test(source), false, `${file} calls a provider`);
-  }
+  const source = readFileSync(join(ROOT, 'src/modules/content/publish.ts'), 'utf8');
+  assert.match(source, /hasAddon\('CT-05'\)/, 'publishing must be gated by the add-on');
+  assert.equal(/fetch\(/.test(source), false, 'the module never calls a provider');
   assert.equal(manifest.eventsProduced.includes('content.post.published'), false);
 });

@@ -31,7 +31,7 @@ export const manifest: ModuleManifest = {
   id: 'content',
   name: 'Konten & Jadwal',
   version: '0.1.0',
-  schemaVersion: 1,
+  schemaVersion: 2,
   builtForCore: '^0.1',
   requires: [{ id: 'core', range: '^0.1' }],
   enhances: ['sales'],
@@ -58,5 +58,5 @@ export const manifest: ModuleManifest = {
   eventsConsumed: [],
   portsProvided: [],
   portsConsumed: ['FilePort', 'NotificationPort', 'AuditPort'],
-  migrations: [{ file: '0001_init.sql' }],
+  migrations: [{ file: '0001_init.sql' }, { file: '0002_publish.sql' }],
 };
