@@ -235,3 +235,25 @@ export function setLastContact(
     input.partyId,
   );
 }
+
+/**
+ * CM-01: a customer party without a profile gets a lead profile the first time
+ * CRM lists customers. This covers a party created in Sales or tagged as a
+ * customer in Core without a runtime import from those modules.
+ */
+export function provisionCustomerProfiles(sqlite: Database.Database, now = new Date()): number {
+  const parties = sqlite
+    .prepare(
+      `SELECT p.id FROM core_parties p
+       LEFT JOIN crm_profiles c ON c.party_id = p.id
+       WHERE p.merged_into_id IS NULL AND p.type IN ('customer', 'both') AND c.id IS NULL
+       ORDER BY p.created_at, p.id`,
+    )
+    .all() as Array<{ id: string }>;
+  let created = 0;
+  for (const party of parties) {
+    const result = ensureProfile(sqlite, { partyId: party.id, source: 'auto', actorUserId: 'system' }, now);
+    if (result.ok && result.data.created) created += 1;
+  }
+  return created;
+}

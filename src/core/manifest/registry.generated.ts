@@ -2,8 +2,9 @@
 // Run `npm run registry` after installing or removing a module.
 
 import { manifest as m0 } from '@/modules/content/manifest';
-import { manifest as m1 } from '@/modules/production/manifest';
-import { manifest as m2 } from '@/modules/sales/manifest';
-import { manifest as m3 } from '@/modules/warehouse/manifest';
+import { manifest as m1 } from '@/modules/crm/manifest';
+import { manifest as m2 } from '@/modules/production/manifest';
+import { manifest as m3 } from '@/modules/sales/manifest';
+import { manifest as m4 } from '@/modules/warehouse/manifest';
 
-export const MODULE_MANIFESTS = [m0, m1, m2, m3] as const;
+export const MODULE_MANIFESTS = [m0, m1, m2, m3, m4] as const;
