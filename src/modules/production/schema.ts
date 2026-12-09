@@ -1,23 +1,58 @@
-import { sqliteTable, text, integer } from 'drizzle-orm/sqlite-core';
+export type Stage = 'queued' | 'in_progress' | 'qc' | 'completed' | 'cancelled';
 
-export const prodBatches = sqliteTable('prod_batches', {
-  id: text('id').primaryKey(),
-  batchCode: text('batch_code').notNull().unique(),
-  outputSku: text('output_sku').notNull(),
-  targetQty: integer('target_qty').notNull(),
-  materialsJson: text('materials_json').notNull().default('[]'), // Array<{ sku, qty }>
-  stage: text('stage').notNull().default('queued'), // 'queued' | 'in_progress' | 'qc' | 'completed'
-  assignee: text('assignee'),
-  createdAt: integer('created_at', { mode: 'timestamp' }).notNull(),
-  completedAt: integer('completed_at', { mode: 'timestamp' }),
-});
+export interface BomRow {
+  id: string;
+  product_id: string;
+  active: number;
+  yield_note: string | null;
+  created_at: string;
+  updated_at: string;
+}
 
-export const prodStageLogs = sqliteTable('prod_stage_logs', {
-  id: text('id').primaryKey(),
-  batchId: text('batch_id').notNull().references(() => prodBatches.id),
-  fromStage: text('from_stage').notNull(),
-  toStage: text('to_stage').notNull(),
-  actorUserId: text('actor_user_id').notNull(),
-  notes: text('notes'),
-  createdAt: integer('created_at', { mode: 'timestamp' }).notNull(),
-});
+export interface BomLineRow {
+  id: string;
+  bom_id: string;
+  component_product_id: string;
+  qty: number;
+  scrap_bp: number;
+  unit: string;
+}
+
+export interface BatchRow {
+  id: string;
+  code: string;
+  product_id: string;
+  bom_id: string;
+  target_qty: number;
+  actual_qty: number | null;
+  stage: Stage;
+  assignee_user_id: string | null;
+  due_date: string | null;
+  note: string | null;
+  created_by: string;
+  created_at: string;
+  updated_at: string;
+  started_at: string | null;
+  completed_at: string | null;
+  cancelled_at: string | null;
+  cancel_reason: string | null;
+}
+
+export interface BatchMaterialRow {
+  id: string;
+  batch_id: string;
+  component_product_id: string;
+  planned_qty: number;
+  reserved_qty: number;
+  consumed_qty: number;
+}
+
+export interface StageLogRow {
+  id: string;
+  batch_id: string;
+  from_stage: Stage | null;
+  to_stage: Stage;
+  actor_user_id: string;
+  note: string | null;
+  created_at: string;
+}
