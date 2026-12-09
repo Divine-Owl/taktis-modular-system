@@ -62,6 +62,9 @@ Core is the platform every other module depends on. It owns identity, shared mas
 | `core_audit_logs` | actor, module, action, entity, before/after hash, ip, time |
 | `core_outbox` | event, target, payload, attempts, status, next attempt, dead letter |
 | `core_jobs` | name, module, schedule, lease, last run, result |
+| `core_job_runs` | job id, started at, finished at, outcome running or ok or failed, error |
+| `core_alert_state` | condition key, last sent at. One row per alert condition |
+| `core_worker_heartbeat` | single row with id `worker`, last seen at |
 | `core_files` | path, mime, size, owner module, checksum |
 | `core_integrations` | provider, credentials encrypted, status, last check |
 | `core_messages` | transport metadata: channel, provider id, status, cost, no body retention beyond policy |

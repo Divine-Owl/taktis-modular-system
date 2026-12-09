@@ -57,18 +57,24 @@ interface StockPort {
   getAvailability(productId: string, locationId: string): Promise<PortResult<{
     onHand: number; reserved: number; available: number;
   }>>;
-  reserve(input: {
-    refType: 'sales_order' | 'production_batch';
-    refId: string; locationId: string;
-    items: Array<{ productId: string; qty: number }>;
-    idempotencyKey: string;
-  }, tx: Tx): Promise<PortResult<{ reservationId: string }>>;
-  release(reservationId: string, tx: Tx): Promise<PortResult<void>>;
-  consume(reservationId: string, tx: Tx): Promise<PortResult<void>>;
-  receive(input: {
-    productId: string; locationId: string; qty: number; reason: string;
-    refType: string; refId: string; idempotencyKey: string;
-  }, tx: Tx): Promise<PortResult<void>>;
+  reserve(
+    input: {
+      refType: 'sales_order' | 'production_batch';
+      refId: string; locationId: string;
+      items: Array<{ productId: string; qty: number }>;
+      idempotencyKey: string;
+    },
+    tx: Tx,
+  ): PortResult<{ reservationId: string }>;
+  release(reservationId: string, tx: Tx): PortResult<void>;
+  consume(reservationId: string, tx: Tx): PortResult<void>;
+  receive(
+    input: {
+      productId: string; locationId: string; qty: number; reason: string;
+      refType: string; refId: string; idempotencyKey: string;
+    },
+    tx: Tx,
+  ): PortResult<void>;
 }
 
 interface LocationPort {
@@ -78,7 +84,7 @@ interface LocationPort {
 
 interface PartyMergePort {
   // Updates only this module's rows. Idempotent: running twice is safe.
-  repoint(fromPartyId: string, toPartyId: string, tx: Tx): Promise<void>;
+  repoint(fromPartyId: string, toPartyId: string, tx: Tx): number;
 }
 
 interface OrderPort {

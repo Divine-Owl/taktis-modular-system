@@ -40,7 +40,7 @@ Turns materials into finished goods. Defines what a product is made of, reserves
 |---|---|
 | `prod_boms` | product id, active, yield note |
 | `prod_bom_lines` | bom id, component product id, qty, scrap percent, unit |
-| `prod_batches` | batch code, output product id, target qty, due date, assignee, stage, timestamps |
+| `prod_batches` | batch code, output product id, target qty, due date, assignee, stage, timestamps. PR-06 adds `cost_idr` and `costed_at` as add-on columns |
 | `prod_batch_materials` | batch id, component product id, planned qty, reserved qty, consumed qty |
 | `prod_stage_logs` | batch id, from stage, to stage, actor, note, time |
 
@@ -48,8 +48,9 @@ Add-on tables, applied only when licensed:
 
 | Table | Arrives with |
 |---|---|
-| `prod_batch_costs` | batch costing add-on |
 | `prod_stage_attachments` | stage attachments later add-on |
+
+PR-06 batch costing is not a separate table. It arrives with the batch costing add-on as two columns on `prod_batches`, from `drizzle/production/0003_costing.sql`: `cost_idr` INTEGER, null or at least 0, and `costed_at` TEXT, both nullable.
 
 ## Features
 

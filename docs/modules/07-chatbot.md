@@ -46,7 +46,16 @@ Answers customer questions on WhatsApp, uses business data through ports, and ha
 | `bot_conversations` | channel id, party id nullable, customer handle, status, assigned user, last message at, service window ends at |
 | `bot_messages` | conversation id, direction, sender type, body, provider message id, status, time |
 | `bot_faqs` | question pattern, variants, answer, tags, active, hit count |
+| `bot_faq_variants` | faq id, pattern. Unique per faq and pattern |
+| `bot_unknown_questions` | conversation id nullable, question, normalized unique, count, status open or converted or dismissed, faq id, first and last seen at |
+| `bot_rate_limits` | one row per conversation: tokens, blocked until, violations, updated at |
 | `bot_canned_replies` | shortcut, body, tags |
+
+Add-on tables, applied only when licensed:
+
+| Table | Arrives with |
+|---|---|
+| `bot_llm_runs` | LLM answer add-on. Conversation id, question, mode answer or handoff, confidence, source, created at |
 
 ## Features
 
@@ -76,7 +85,7 @@ interface ConversationPort {
 }
 
 interface PartyMergePort {
-  repoint(fromPartyId: string, toPartyId: string, tx: Tx): Promise<void>;
+  repoint(fromPartyId: string, toPartyId: string, tx: Tx): number;
 }
 ```
 

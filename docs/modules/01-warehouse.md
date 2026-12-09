@@ -49,6 +49,8 @@ Owns quantity and location. Records every stock movement, keeps on-hand and rese
 | `wh_count_lines` | count id, product id, expected qty, counted qty, variance, reason |
 | `wh_stock_receipts` | supplier party id, reference number, received by, received at, note |
 | `wh_stock_receipt_lines` | receipt id, product id, qty, unit cost |
+| `wh_reservation_lines` | reservation id, product id, location id, qty positive |
+| `wh_opening_imports` | file sha256 unique, imported by, imported rows, skipped rows, created at |
 
 Add-on tables, applied only when licensed:
 
@@ -70,7 +72,7 @@ Add-on tables, applied only when licensed:
 | WH-07 | Availability read | P1 | `StockPort.getAvailability` returns on hand, reserved, available for a product and location |
 | WH-08 | CSV import | P1 | Import opening stock with SKU matching, rejects unknown SKU, reports per-row errors, idempotent by file hash |
 | WH-09 | Supplier stock-in and goods receipt | P1 | One form: supplier, reference number, lines. Writes inbound movements and records supplier history. No PO state machine, no partial receipt |
-| WH-10 | Stock valuation and movement report | P1 | One table with quantity, HPP, value per location, plus movement history per product, CSV export. No charts |
+| WH-10 | Stock valuation and movement report | P1 | One table with quantity, HPP, value per location, plus movement history per product, CSV export. No charts. The API pages the table at `?limit=` (default 200, max 1000) and reports `total` and `truncated`; the CSV export is unbounded |
 | WH-11 | Barcode scan input | P1 | Scanner input accepted as keyboard wedge into search and forms. Label printing is not built |
 | WH-12 | Expiry and batch tracking | P3 | Lot number and expiry per inbound movement, FIFO suggestion, expiry warning job. Add-on only |
 
@@ -86,17 +88,17 @@ interface StockPort {
     refId: string; locationId: string;
     items: Array<{ productId: string; qty: number }>;
     idempotencyKey: string;
-  }, tx: Tx): Promise<PortResult<{ reservationId: string }>>;
-  release(reservationId: string, tx: Tx): Promise<PortResult<void>>;
-  consume(reservationId: string, tx: Tx): Promise<PortResult<void>>;
+  }, tx: Tx): PortResult<{ reservationId: string }>;
+  release(reservationId: string, tx: Tx): PortResult<void>;
+  consume(reservationId: string, tx: Tx): PortResult<void>;
   receive(input: {
     productId: string; locationId: string; qty: number; reason: string;
     refType: string; refId: string; idempotencyKey: string;
-  }, tx: Tx): Promise<PortResult<void>>;
+  }, tx: Tx): PortResult<void>;
 }
 
 interface PartyMergePort {
-  repoint(fromPartyId: string, toPartyId: string, tx: Tx): Promise<void>;
+  repoint(fromPartyId: string, toPartyId: string, tx: Tx): number;
 }
 ```
 

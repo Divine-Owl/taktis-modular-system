@@ -45,11 +45,13 @@ Plans, approves, and schedules public content. Owns campaigns, posts, the calend
 | `cnt_campaigns` | name, objective, start, end, status, optional product link |
 | `cnt_posts` | campaign id, title, caption, platform, scheduled at, status, provider post id, failure reason |
 | `cnt_assets` | file id, kind image or video, tags, alt text |
+| `cnt_post_hashtags` | post id, tag. One row per tag on a post |
 
 Add-on tables, applied only when licensed:
 
 | Table | Arrives with |
 |---|---|
+| `cnt_publish_attempts` | publishing add-on. Attempt number, status success or failed, provider post id, public url, error |
 | `cnt_post_metrics` | post metrics later add-on |
 | `cnt_utm_tags` | UTM tagging later add-on |
 

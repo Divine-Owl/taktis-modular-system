@@ -49,12 +49,15 @@ Owns the commercial record: what was sold, to whom, at what price, with what fee
 | `sales_order_items` | order id, product id, qty, unit price snapshot, unit HPP snapshot, discount |
 | `sales_payments` | order id, method, amount, proof file id, gateway ref, status, paid at |
 | `sales_shipments` | order id, courier, tracking number, shipped at |
+| `sales_invoices` | order id unique, invoice number unique, tax rate bp, tax idr, total idr, issued at |
 
 Add-on tables, applied only when licensed:
 
 | Table | Arrives with |
 |---|---|
 | `sales_returns`, `sales_return_items` | returns add-on |
+| `sales_gateway_charges` | payment gateway add-on |
+| `sales_marketplace_orders` | marketplace ingestion add-on |
 
 ## Features
 
@@ -105,7 +108,7 @@ interface OrderPort {
 }
 
 interface PartyMergePort {
-  repoint(fromPartyId: string, toPartyId: string, tx: Tx): Promise<void>;
+  repoint(fromPartyId: string, toPartyId: string, tx: Tx): number;
 }
 ```
 

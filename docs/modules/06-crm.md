@@ -44,6 +44,7 @@ Owns the relationship state around a customer: pipeline stage, interactions, fol
 | Table | Purpose |
 |---|---|
 | `crm_profiles` | party id, stage, source, notes, birthday, last contact |
+| `crm_stage_moves` | profile id, party id, from stage, to stage, reason, actor, time |
 | `crm_interactions` | party id, channel, direction, summary, source module, source id, actor, time |
 | `crm_merge_candidates` | party a, party b, normalized phone, status, requested by, time |
 | `crm_tasks` | party id, title, due at, assignee, status, source |
@@ -74,7 +75,7 @@ Add-on tables, applied only when licensed:
 
 ```ts
 interface PartyMergePort {
-  repoint(fromPartyId: string, toPartyId: string, tx: Tx): Promise<void>;
+  repoint(fromPartyId: string, toPartyId: string, tx: Tx): number;
 }
 ```
 
