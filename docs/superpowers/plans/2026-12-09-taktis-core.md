@@ -308,9 +308,12 @@ Steps:
    payload; the public key is a build-time constant in `public-key.ts`.
 2. `license-issue.ts` signs with a private key held outside the repository.
 3. Claims list modules, add-ons, a semver range, and an expiry.
-4. An invalid or expired license boots read-only: reads work, every mutating
-   route returns 403 with a license reason.
-5. Only uid 0 may override, and the override is logged.
+4. An invalid or expired license is a soft failure (ADR-015): Core keeps
+   writing, unlicensed modules and add-ons stay disabled, and `/api/health`
+   reports the license state. Read-only is reserved for a failed migration or
+   a schema version mismatch: reads work and every mutating route returns 403
+   with `schema_read_only`.
+5. Only uid 0 may lift read-only, and the override is logged.
 6. Install applies the module's base migrations once and records the license id.
 7. Add-on on applies only its tagged migrations; off means routes 404 and its
    migrations are absent.

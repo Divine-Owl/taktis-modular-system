@@ -538,9 +538,9 @@ Exit: `npm test tests/core/ai.test.ts`.
 
 **IDs:** CR-05
 
-Deliver: Ed25519 verification, read-only boot on invalid or expired license, install and add-on flows, upgrade, generated module registry, null adapter binding.
+Deliver: Ed25519 verification, soft license failure (modules off, Core still writes), read-only boot on a failed migration, install and add-on flows, upgrade, generated module registry, null adapter binding.
 Files: `src/core/license/*.ts`, `src/core/license/public-key.ts`, `src/core/install/*.ts`, `src/core/manifest/registry.generated.ts`, `scripts/generate-registry.ts`, `scripts/license-keygen.ts`, `scripts/license-issue.ts`, `tests/core/license.test.ts`.
-Tests: valid license boots; expired boots read-only and blocks writes; tampered signature fails; a non-root process cannot bypass and uid 0 can; public key is compiled from the build argument, not read at runtime; installing a module applies migrations once; add-on off means routes 404 and migrations absent; add-on on applies only its migrations; upgrade failure rolls back and boots read-only; every null adapter returns its documented reason, including `PaymentPort` returning `manual_only` and `LocationPort` returning `unavailable`.
+Tests: valid license boots; expired disables module surfaces while Core still writes; tampered signature fails; a schema failure boots read-only, a non-root process cannot lift it, and uid 0 can; public key is compiled from the build argument, not read at runtime; installing a module applies migrations once; add-on off means routes 404 and migrations absent; add-on on applies only its migrations; upgrade failure rolls back and boots read-only; every null adapter returns its documented reason, including `PaymentPort` returning `manual_only` and `LocationPort` returning `unavailable`.
 Exit: `npm test tests/core/license.test.ts` plus the null-adapter boundary tests.
 
 #### P1.14 Health and dashboard host

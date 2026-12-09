@@ -12,3 +12,7 @@ coverage/
 .DS_Store
 tsconfig.tsbuildinfo
 next-env.d.ts
+
+# license material, never commit
+.license/
+license.json

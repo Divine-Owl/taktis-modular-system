@@ -3,6 +3,7 @@ import { currentUser } from '@/core/auth/request';
 import { requirePermission } from '@/core/auth/permissions';
 import { getDatabase } from '@/core/db/runtime';
 import { getIntegration, getMaskedCredentials, rotateCredentials, saveCredentials } from '@/core/integrations/credentials';
+import { writeGuard } from '@/core/license/guard';
 
 async function guard(request: Request) {
   const user = currentUser(request);
@@ -12,6 +13,12 @@ async function guard(request: Request) {
     return { error: NextResponse.json({ error: { code: permission.code, message: permission.message } }, { status: permission.status }) };
   }
   return { user };
+}
+
+function writable(): NextResponse | null {
+  const check = writeGuard();
+  if (check.ok) return null;
+  return NextResponse.json({ error: { code: check.code, message: check.message } }, { status: check.status });
 }
 
 export async function GET(
@@ -36,6 +43,8 @@ export async function PUT(
 ): Promise<NextResponse> {
   const checked = await guard(request);
   if (checked.error) return checked.error;
+  const readOnly = writable();
+  if (readOnly) return readOnly;
   const { provider } = await context.params;
   const body = (await request.json().catch(() => null)) as { credentials?: Record<string, string> } | null;
   if (!body?.credentials || Object.keys(body.credentials).length === 0) {
@@ -51,6 +60,8 @@ export async function POST(
 ): Promise<NextResponse> {
   const checked = await guard(request);
   if (checked.error) return checked.error;
+  const readOnly = writable();
+  if (readOnly) return readOnly;
   const { provider } = await context.params;
   const body = (await request.json().catch(() => null)) as { credentials?: Record<string, string> } | null;
   if (!body?.credentials) {

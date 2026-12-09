@@ -12,7 +12,10 @@
     "verify": "tsx scripts/verify.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx scripts/migrate.ts",
-    "deps": "tsx scripts/check-deps.ts"
+    "deps": "tsx scripts/check-deps.ts",
+    "registry": "tsx scripts/generate-registry.ts",
+    "license:keygen": "tsx scripts/license-keygen.ts",
+    "license:issue": "tsx scripts/license-issue.ts"
   },
   "dependencies": {
     "better-sqlite3": "^11.5.0",

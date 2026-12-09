@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { currentUser } from '@/core/auth/request';
 import { requirePermission } from '@/core/auth/permissions';
+import { writeGuard } from '@/core/license/guard';
 import { withTx } from '@/core/db/tx';
 import { getDatabase } from '@/core/db/runtime';
 import { ALLOWED_MIME, DEFAULT_MAX_BYTES, storeFile } from '@/core/files/files';
@@ -13,6 +14,10 @@ export async function POST(request: Request): Promise<NextResponse> {
   const guard = requirePermission(user.role, 'files.write');
   if (!guard.ok) {
     return NextResponse.json({ error: { code: guard.code, message: guard.message } }, { status: guard.status });
+  }
+  const writable = writeGuard();
+  if (!writable.ok) {
+    return NextResponse.json({ error: { code: writable.code, message: writable.message } }, { status: writable.status });
   }
 
   const form = await request.formData().catch(() => null);
