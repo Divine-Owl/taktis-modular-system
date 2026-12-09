@@ -428,11 +428,11 @@
       "notes": "fixed filter fields; 3 tests"
     },
     "P6.5": {
-      "status": "pending",
-      "branch": null,
-      "commit": null,
-      "verifier": null,
-      "notes": ""
+      "status": "merged",
+      "branch": "main",
+      "commit": "PENDING",
+      "verifier": "orchestrator review",
+      "notes": "timeline merge + spend on demand; 3 tests"
     },
     "P6.6": {
       "status": "pending",
