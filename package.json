@@ -19,7 +19,8 @@
     "backup": "TAKTIS_BACKUP_CLI=1 tsx scripts/backup.ts",
     "restore": "TAKTIS_RESTORE_CLI=1 tsx scripts/restore.ts",
     "gate:g1": "tsx scripts/run-tests.ts tests/gates/g1.test.ts",
-    "gate:g2": "tsx scripts/run-tests.ts tests/gates/g2.test.ts"
+    "gate:g2": "tsx scripts/run-tests.ts tests/gates/g2.test.ts",
+    "gate:g3": "tsx scripts/run-tests.ts tests/gates/g3.test.ts"
   },
   "dependencies": {
     "better-sqlite3": "^11.5.0",

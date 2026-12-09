@@ -302,11 +302,11 @@
       "notes": "sales manifest, card, pages, merge port, access; 6 tests"
     },
     "P3.11": {
-      "status": "pending",
-      "branch": null,
-      "commit": null,
-      "verifier": null,
-      "notes": ""
+      "status": "merged",
+      "branch": "main",
+      "commit": "PENDING",
+      "verifier": "orchestrator review",
+      "notes": "gate g3; 5/5"
     },
     "P4.1": {
       "status": "pending",
