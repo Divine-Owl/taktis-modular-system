@@ -295,11 +295,11 @@
       "notes": "sales report totals, product, channel, CSV; 6 tests"
     },
     "P3.10": {
-      "status": "pending",
-      "branch": null,
-      "commit": null,
-      "verifier": null,
-      "notes": ""
+      "status": "merged",
+      "branch": "main",
+      "commit": "PENDING",
+      "verifier": "orchestrator review",
+      "notes": "sales manifest, card, pages, merge port, access; 6 tests"
     },
     "P3.11": {
       "status": "pending",
