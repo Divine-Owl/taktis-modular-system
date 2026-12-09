@@ -386,11 +386,11 @@
       "notes": "reminder sweep job + duplicate post; 5 tests"
     },
     "P5.5": {
-      "status": "pending",
-      "branch": null,
-      "commit": null,
-      "verifier": null,
-      "notes": ""
+      "status": "merged",
+      "branch": "main",
+      "commit": "PENDING",
+      "verifier": "orchestrator review",
+      "notes": "content manifest, card, nav, asset and duplicate UI; 4 tests"
     },
     "P5.6": {
       "status": "pending",

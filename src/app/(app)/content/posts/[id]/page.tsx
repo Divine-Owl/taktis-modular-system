@@ -6,6 +6,7 @@ import { findSession, SESSION_COOKIE } from '@/core/auth/sessions';
 import { getDatabase } from '@/core/db/runtime';
 import { contentAccess } from '@/modules/content/access';
 import { approvePost, cancelPost, rejectPost, schedulePost, submitForReview } from '@/modules/content/approval';
+import { duplicatePost } from '@/modules/content/duplicate';
 import { PLATFORM_LABEL, STATUS_LABEL } from '@/modules/content/labels';
 import { campaignById, postById, postHashtags, updatePost } from '@/modules/content/posts';
 import { PLATFORMS } from '@/modules/content/schema';
@@ -62,6 +63,13 @@ async function act(formData: FormData): Promise<void> {
     );
   } else if (intent === 'cancel') {
     result = cancelPost(db, { postId, actorUserId: session.id, note: String(formData.get('note') ?? '') }, new Date());
+  } else if (intent === 'duplicate') {
+    const copy = duplicatePost(db, { postId, actorUserId: session.id }, new Date());
+    revalidatePath('/content');
+    if (!copy.ok) {
+      redirect(`/content/posts/${postId}?error=${encodeURIComponent(copy.message ?? 'post gagal diduplikasi')}`);
+    }
+    redirect(`/content/posts/${copy.data.post.id}`);
   }
 
   revalidatePath(`/content/posts/${postId}`);
@@ -234,6 +242,14 @@ export default async function PostPage({
             </button>
           </form>
         ) : null}
+
+        <form action={act}>
+          <input type="hidden" name="postId" value={post.id} />
+          <input type="hidden" name="intent" value="duplicate" />
+          <button type="submit" className="rounded border border-slate-300 px-3 py-2 text-sm text-slate-700">
+            Duplikat
+          </button>
+        </form>
 
         {canCancel ? (
           <form action={act} className="flex items-end gap-2">

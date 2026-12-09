@@ -38,6 +38,9 @@ export default async function ContentPage() {
           <Link href="/content/campaigns/new" className="rounded border border-slate-300 px-3 py-2 text-sm text-slate-700">
             Kampanye baru
           </Link>
+          <Link href="/content/assets" className="rounded border border-slate-300 px-3 py-2 text-sm text-slate-700">
+            Aset
+          </Link>
           <Link href="/content/posts/new" className="rounded bg-slate-900 px-3 py-2 text-sm text-white">
             Post baru
           </Link>

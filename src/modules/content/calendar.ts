@@ -15,7 +15,7 @@ export function jakartaDate(iso: string): string {
   return new Date(new Date(iso).getTime() + JAKARTA_OFFSET_MS).toISOString().slice(0, 10);
 }
 
-function addDays(date: string, days: number): string {
+export function addDays(date: string, days: number): string {
   const base = Date.parse(`${date}T00:00:00Z`);
   return new Date(base + days * 86_400_000).toISOString().slice(0, 10);
 }
