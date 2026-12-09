@@ -129,7 +129,9 @@ Files: `src/modules/warehouse/import.ts`, `src/app/(app)/warehouse/**`, `tests/w
 
 Steps:
 
-1. CSV columns: SKU, quantity, optional location name, optional note.
+1. CSV columns: SKU, quantity, optional location name, optional note. Row
+   errors are collected and the valid rows still commit; the import header row
+   records the file hash in `wh_opening_imports`.
 2. Unknown SKU is reported per row and skipped; valid rows commit.
 3. The import is keyed by file SHA-256 and cannot run twice.
 4. Barcode input is a keyboard-wedge field that resolves an exact barcode and
