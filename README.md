@@ -23,6 +23,15 @@ Self-hosted, client-VPS-ready operational suite for Indonesian UMKM and solopren
    docker compose up -d --build
    ```
 
+## Backup and restore
+`npm run backup` runs `VACUUM INTO` and writes `backups/taktis-<timestamp>.db` plus a `.manifest.json` with the size and SHA-256 of the database and every stored file. A failure alerts the owner through the notification port and exits non-zero.
+
+```bash
+npm run restore -- backups/taktis-2026-12-10T00-00-00-000Z.db /fresh/path/taktis.db
+```
+
+Restore refuses an existing target, checks the manifest checksum, and opens the copy to report health before you swap it in.
+
 ## Enabling Additional Modules
 Update `TAKTIS_MODULES` in `.env` (for example, `TAKTIS_MODULES=warehouse,production,sales,content,crm,chatbot`) and restart:
 ```bash

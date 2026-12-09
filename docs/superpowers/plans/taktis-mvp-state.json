@@ -148,11 +148,11 @@
       "notes": "health + dashboard host; 6/6"
     },
     "P1.15": {
-      "status": "pending",
-      "branch": null,
-      "commit": null,
-      "verifier": null,
-      "notes": ""
+      "status": "merged",
+      "branch": "main",
+      "commit": "PENDING",
+      "verifier": "orchestrator review",
+      "notes": "backup, restore, api keys, base export; 10/10"
     },
     "P1.16": {
       "status": "pending",

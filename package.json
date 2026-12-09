@@ -15,7 +15,9 @@
     "deps": "tsx scripts/check-deps.ts",
     "registry": "tsx scripts/generate-registry.ts",
     "license:keygen": "tsx scripts/license-keygen.ts",
-    "license:issue": "tsx scripts/license-issue.ts"
+    "license:issue": "tsx scripts/license-issue.ts",
+    "backup": "TAKTIS_BACKUP_CLI=1 tsx scripts/backup.ts",
+    "restore": "TAKTIS_RESTORE_CLI=1 tsx scripts/restore.ts"
   },
   "dependencies": {
     "better-sqlite3": "^11.5.0",

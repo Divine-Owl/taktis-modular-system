@@ -349,7 +349,7 @@ Exit: `npm test tests/core/health.test.ts`.
 
 Spec: `docs/modules/03-core.md` CR-17, CR-18, CR-20 base.
 
-Files: `scripts/backup.ts`, `scripts/restore.ts`, `src/core/api-keys/*.ts`, `src/core/export/*.ts`, `tests/core/backup.test.ts`.
+Files: `scripts/backup.ts`, `scripts/restore.ts`, `src/core/backup/*.ts`, `src/core/api-keys/*.ts`, `src/core/export/*.ts`, `tests/core/backup.test.ts`. The backup and restore logic sits in `src/core/backup` so tests can import it; the scripts are thin CLI wrappers behind `TAKTIS_BACKUP_CLI` and `TAKTIS_RESTORE_CLI`.
 
 Steps:
 
