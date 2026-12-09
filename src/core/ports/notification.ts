@@ -6,6 +6,7 @@ export type NotificationCondition =
   | 'task_due'
   | 'backup_failed'
   | 'handoff'
+  | 'post_due'
   | 'post_failed'
   | 'integration_degraded';
 

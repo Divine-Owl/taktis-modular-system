@@ -5,6 +5,7 @@ import { withTx } from '../../core/db/tx';
 import { makeEnvelope } from '../../core/events/bus';
 import { enqueueOutbox } from '../../core/outbox/outbox';
 import { fail, ok, type PortResult } from '../../core/ports/result';
+import { ensurePostReminderJob } from './jobs';
 import { postById } from './posts';
 import type { PostRow, PostStatus } from './schema';
 
@@ -87,6 +88,7 @@ function transition(
         'bus',
         now,
       );
+      ensurePostReminderJob(tx, now);
     }
 
     const updated = postById(tx.sqlite, post.id);
