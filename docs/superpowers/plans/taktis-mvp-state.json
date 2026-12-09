@@ -92,11 +92,11 @@
       "notes": "party merge; 5/5"
     },
     "P1.7": {
-      "status": "pending",
-      "branch": null,
-      "commit": null,
-      "verifier": null,
-      "notes": ""
+      "status": "merged",
+      "branch": "main",
+      "commit": "PENDING",
+      "verifier": "orchestrator review",
+      "notes": "money, tax, numbering; 8/8"
     },
     "P1.8": {
       "status": "pending",
