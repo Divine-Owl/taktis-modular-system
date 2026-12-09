@@ -15,6 +15,16 @@ export interface AiConfig {
   maxTokens?: number;
 }
 
+/** AI is off unless AI_ENABLED=true. No config row, no default key. */
+export function aiConfigFromEnv(env: Record<string, string | undefined> = process.env): AiConfig {
+  return {
+    enabled: env.AI_ENABLED === 'true',
+    model: env.AI_MODEL,
+    baseUrl: env.AI_BASE_URL,
+    timeoutMs: env.AI_TIMEOUT_MS ? Number(env.AI_TIMEOUT_MS) : undefined,
+  };
+}
+
 export interface AiDeps {
   fetchImpl?: typeof fetch;
   now?: () => Date;

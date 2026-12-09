@@ -554,11 +554,11 @@
       "notes": "publish add-on with provider id, retry limit, dead alert; 4 tests"
     },
     "P8.6": {
-      "status": "pending",
-      "branch": null,
-      "commit": null,
-      "verifier": null,
-      "notes": ""
+      "status": "merged",
+      "branch": "main",
+      "commit": "PENDING",
+      "verifier": "orchestrator review",
+      "notes": "AI caption drafts add-on (CT-08 + CR-14 activation); 3 tests"
     },
     "P8.7": {
       "status": "pending",

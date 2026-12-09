@@ -2,9 +2,12 @@ import Link from 'next/link';
 import { revalidatePath } from 'next/cache';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
+import { aiConfigFromEnv, createAiPort } from '@/core/ai/ai';
 import { findSession, SESSION_COOKIE } from '@/core/auth/sessions';
 import { getDatabase } from '@/core/db/runtime';
+import { hasAddon } from '@/core/license/license';
 import { contentAccess } from '@/modules/content/access';
+import { captionsAvailable, generateCaptions } from '@/modules/content/captions';
 import { PLATFORMS } from '@/modules/content/schema';
 import { createPost, listCampaigns } from '@/modules/content/posts';
 
@@ -44,6 +47,30 @@ async function submit(formData: FormData): Promise<void> {
   redirect(`/content/posts/${result.data.post.id}`);
 }
 
+async function generate(formData: FormData): Promise<void> {
+  'use server';
+  const db = getDatabase();
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
+  const session = token ? findSession(db, token) : null;
+  if (!session) redirect('/content/posts/new?error=login%20required');
+
+  const result = await generateCaptions(
+    db,
+    { ai: createAiPort(db, aiConfigFromEnv()) },
+    {
+      brief: String(formData.get('brief') ?? ''),
+      platform: String(formData.get('platform') ?? ''),
+      actorUserId: session.id,
+    },
+    new Date(),
+  );
+  if (!result.ok) {
+    redirect(`/content/posts/new?error=${encodeURIComponent(result.message ?? 'caption gagal dibuat')}`);
+  }
+  revalidatePath('/content');
+  redirect('/content?captions=3');
+}
+
 export default async function NewPostPage({
   searchParams,
 }: {
@@ -78,6 +105,30 @@ export default async function NewPostPage({
 
       {params.error ? (
         <p className="rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700">{params.error}</p>
+      ) : null}
+
+      {captionsAvailable(hasAddon('CT-08')) ? (
+        <form action={generate} className="space-y-3 rounded border border-slate-200 bg-white p-4">
+          <h2 className="text-sm font-medium text-slate-900">Buat 3 caption dengan AI</h2>
+          <p className="text-xs text-slate-500">Hasil selalu berupa draft dan tetap butuh persetujuan.</p>
+          <label className="block text-sm">
+            <span className="text-slate-700">Brief singkat</span>
+            <input name="brief" required placeholder="Promo diskon akhir tahun untuk kain" className="mt-1 w-full rounded border border-slate-300 px-3 py-2" />
+          </label>
+          <label className="block text-sm">
+            <span className="text-slate-700">Platform</span>
+            <select name="platform" required className="mt-1 w-full rounded border border-slate-300 px-3 py-2">
+              {PLATFORMS.map((platform) => (
+                <option key={platform} value={platform}>
+                  {platform}
+                </option>
+              ))}
+            </select>
+          </label>
+          <button type="submit" className="rounded bg-slate-900 px-3 py-2 text-sm text-white">
+            Buat caption
+          </button>
+        </form>
       ) : null}
 
       <form action={submit} className="space-y-4 rounded border border-slate-200 bg-white p-4">
