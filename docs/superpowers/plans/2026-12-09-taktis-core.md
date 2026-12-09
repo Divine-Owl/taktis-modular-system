@@ -241,8 +241,10 @@ Files: `src/core/jobs/*.ts`, `src/core/notifications/*.ts`, `src/app/(app)/jobs/
 Steps:
 
 1. Job rows have `run_at`, `leased_until`, `attempts`, `status`.
-2. The worker claims with a lease shorter than the run budget and renews
-   nothing; a crashed lease expires and the job reruns.
+2. The worker claims with a lease longer than the run budget and renews
+   nothing; a crashed lease expires and the job reruns. The lease must outlive
+   a normal run, otherwise a second worker can start the same job while the
+   first still runs.
 3. Run history records start, end, outcome, and error text.
 4. `NotificationPort.alert` dedupes on `condition_key` plus a re-arm window; the
    same condition does not alert twice.
