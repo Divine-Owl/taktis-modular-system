@@ -1,0 +1,1 @@
+ALTER TABLE bot_rate_limits ADD COLUMN violations INTEGER NOT NULL DEFAULT 0;
