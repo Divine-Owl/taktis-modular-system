@@ -1,0 +1,647 @@
+{
+  "packages": {
+    "P0.1": {
+      "status": "merged",
+      "branch": null,
+      "commit": "97d9271",
+      "verifier": null,
+      "notes": "baseline.md written; commit 97d9271 fixed the compile error recorded by the audit"
+    },
+    "P0.2": {
+      "status": "merged",
+      "branch": null,
+      "commit": "e185a3f",
+      "verifier": null,
+      "notes": "e185a3f; db:migrate deferred to P0.4 because the file did not exist yet"
+    },
+    "P0.3": {
+      "status": "merged",
+      "branch": null,
+      "commit": "da2a03d",
+      "verifier": null,
+      "notes": "da2a03d; built together with P0.4 (mutual dependency)"
+    },
+    "P0.4": {
+      "status": "merged",
+      "branch": null,
+      "commit": "da2a03d",
+      "verifier": null,
+      "notes": "da2a03d; see P0.3"
+    },
+    "P0.5": {
+      "status": "merged",
+      "branch": null,
+      "commit": "a6b1c2c",
+      "verifier": null,
+      "notes": "a6b1c2c"
+    },
+    "P0.6": {
+      "status": "merged",
+      "branch": null,
+      "commit": "73e4273",
+      "verifier": null,
+      "notes": "73e4273"
+    },
+    "P0.7": {
+      "status": "merged",
+      "branch": "main",
+      "commit": "HEAD",
+      "verifier": "orchestrator review",
+      "notes": "core 16/16, warehouse 10/10, no TBD"
+    },
+    "P1.1": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P1.2": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P1.3": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P1.4": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P1.5": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P1.6": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P1.7": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P1.8": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P1.9": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P1.10": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P1.11": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P1.12": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P1.13": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P1.14": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P1.15": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P1.16": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P2.1": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P2.2": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P2.3": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P2.4": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P2.5": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P2.6": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P2.7": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P2.8": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P2.9": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P2.10": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P3.1": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P3.2": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P3.3": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P3.4": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P3.5": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P3.6": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P3.7": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P3.8": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P3.9": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P3.10": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P3.11": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P4.1": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P4.2": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P4.3": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P4.4": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P4.5": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P4.6": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P4.7": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P5.1": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P5.2": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P5.3": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P5.4": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P5.5": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P5.6": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P6.1": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P6.2": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P6.3": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P6.4": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P6.5": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P6.6": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P6.7": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P6.8": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P6.9": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P7.1": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P7.2": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P7.3": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P7.4": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P7.5": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P7.6": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P7.7": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P7.8": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P8.1": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P8.2": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P8.3": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P8.4": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P8.5": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P8.6": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P8.7": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P8.8": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P8.9": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P8.10": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P9.1": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P9.2": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P9.3": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P9.4": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P9.5": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P9.6": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    },
+    "P9.7": {
+      "status": "pending",
+      "branch": null,
+      "commit": null,
+      "verifier": null,
+      "notes": ""
+    }
+  },
+  "gates": {
+    "G0": {
+      "status": "passed",
+      "report": "docs/superpowers/plans/gates/g0.md"
+    }
+  }
+}
