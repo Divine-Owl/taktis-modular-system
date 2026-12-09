@@ -50,16 +50,16 @@
       "notes": "core 16/16, warehouse 10/10, no TBD"
     },
     "P1.1": {
-      "status": "pending",
-      "branch": null,
-      "commit": null,
+      "status": "built",
+      "branch": "main",
+      "commit": "d565674",
       "verifier": null,
       "notes": ""
     },
     "P1.2": {
-      "status": "pending",
-      "branch": null,
-      "commit": null,
+      "status": "built",
+      "branch": "main",
+      "commit": "PENDING",
       "verifier": null,
       "notes": ""
     },

@@ -64,8 +64,11 @@ Steps:
    settings, audit, files, outbox, jobs, licenses, api keys, numbering.
 2. `core_parties.merged_into_id` is a self-FK with `ON DELETE RESTRICT`.
 3. Unique indexes on `core_products.sku`, `core_products.barcode` (partial,
-   `WHERE barcode IS NOT NULL`), `core_parties.phone`, and user email.
-4. `core_settings` enforces one row with `CHECK (id = 1)`.
+   `WHERE barcode IS NOT NULL`), and user email. `core_parties.phone` is indexed
+   but not unique: a duplicate warns at the service layer and does not block.
+4. `core_businesses` is the settings row and enforces one row with
+   `CHECK (id = 'business')`. The module spec names it, so there is no separate
+   `core_settings` table.
 5. `drizzle/core/0001_init.sql` is generated once and never edited after merge.
 
 Tests: every table exists; constraints reject duplicates; party delete with
