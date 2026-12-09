@@ -50,46 +50,46 @@
       "notes": "core 16/16, warehouse 10/10, no TBD"
     },
     "P1.1": {
-      "status": "built",
+      "status": "merged",
       "branch": "main",
-      "commit": "d565674",
-      "verifier": null,
-      "notes": ""
+      "commit": "f0e3f6a",
+      "verifier": "orchestrator review",
+      "notes": "db client + withTx; 5/5"
     },
     "P1.2": {
-      "status": "built",
+      "status": "merged",
       "branch": "main",
-      "commit": "PENDING",
-      "verifier": null,
-      "notes": ""
+      "commit": "6cdaf0e",
+      "verifier": "orchestrator review",
+      "notes": "20 core tables; 8/8"
     },
     "P1.3": {
-      "status": "pending",
-      "branch": null,
-      "commit": null,
-      "verifier": null,
-      "notes": ""
+      "status": "merged",
+      "branch": "main",
+      "commit": "c2dce7a",
+      "verifier": "orchestrator review",
+      "notes": "auth, sessions, lockout; 8/8"
     },
     "P1.4": {
-      "status": "pending",
-      "branch": null,
-      "commit": null,
-      "verifier": null,
-      "notes": ""
+      "status": "merged",
+      "branch": "main",
+      "commit": "bc23e70",
+      "verifier": "orchestrator review",
+      "notes": "shell, nav, settings; 5/5"
     },
     "P1.5": {
-      "status": "pending",
-      "branch": null,
-      "commit": null,
-      "verifier": null,
-      "notes": ""
+      "status": "merged",
+      "branch": "main",
+      "commit": "a474d66",
+      "verifier": "orchestrator review",
+      "notes": "catalog, parties, CSV; 9/9"
     },
     "P1.6": {
-      "status": "pending",
-      "branch": null,
-      "commit": null,
-      "verifier": null,
-      "notes": ""
+      "status": "merged",
+      "branch": "main",
+      "commit": "PENDING",
+      "verifier": "orchestrator review",
+      "notes": "party merge; 5/5"
     },
     "P1.7": {
       "status": "pending",

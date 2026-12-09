@@ -5,5 +5,5 @@ export interface ExportPort {
   exportZip(
     input: { moduleIds: string[] },
     tx: Tx,
-  ): Promise<PortResult<{ bytes: Uint8Array; checksum: string }>>;
+  ): PortResult<{ bytes: Uint8Array; checksum: string }>;
 }

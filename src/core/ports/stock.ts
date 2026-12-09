@@ -18,9 +18,9 @@ export interface StockPort {
       idempotencyKey: string;
     },
     tx: Tx,
-  ): Promise<PortResult<{ reservationId: string }>>;
-  release(reservationId: string, tx: Tx): Promise<PortResult<void>>;
-  consume(reservationId: string, tx: Tx): Promise<PortResult<void>>;
+  ): PortResult<{ reservationId: string }>;
+  release(reservationId: string, tx: Tx): PortResult<void>;
+  consume(reservationId: string, tx: Tx): PortResult<void>;
   receive(
     input: {
       productId: string;
@@ -32,5 +32,5 @@ export interface StockPort {
       idempotencyKey: string;
     },
     tx: Tx,
-  ): Promise<PortResult<void>>;
+  ): PortResult<void>;
 }

@@ -19,5 +19,5 @@ export interface NotificationPort {
       body: string;
     },
     tx: Tx,
-  ): Promise<PortResult<{ sent: boolean }>>;
+  ): PortResult<{ sent: boolean }>;
 }

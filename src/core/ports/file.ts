@@ -18,7 +18,7 @@ export interface FilePort {
   store(
     input: { moduleId: string; filename: string; mimeType: string; bytes: Uint8Array },
     tx: Tx,
-  ): Promise<PortResult<StoredFile>>;
+  ): PortResult<StoredFile>;
   read(fileId: string): Promise<PortResult<FileBytes>>;
   signAccess(fileId: string, ttlSeconds: number): Promise<PortResult<{ url: string; expiresAt: string }>>;
 }

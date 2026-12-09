@@ -68,7 +68,7 @@ export function createPartyPort(sqlite: Database.Database): PartyPort {
       }
       return ok(null);
     },
-    async create(input, tx: Tx) {
+    create(input, tx: Tx) {
       if (tx.depth > 0 && tx.sqlite !== sqlite) {
         return fail('unavailable', 'tx belongs to another connection');
       }

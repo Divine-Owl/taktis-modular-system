@@ -19,7 +19,7 @@ export interface SchedulerPort {
       idempotencyKey?: string;
     },
     tx: Tx,
-  ): Promise<PortResult<{ jobId: string }>>;
-  cancel(jobId: string, tx: Tx): Promise<PortResult<void>>;
+  ): PortResult<{ jobId: string }>;
+  cancel(jobId: string, tx: Tx): PortResult<void>;
   list(moduleId: string): Promise<PortResult<ScheduledJob[]>>;
 }

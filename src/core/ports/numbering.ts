@@ -5,5 +5,5 @@ export interface NumberingPort {
   next(
     input: { documentType: string; scope?: string },
     tx: Tx,
-  ): Promise<PortResult<{ value: string; sequence: number }>>;
+  ): PortResult<{ value: string; sequence: number }>;
 }

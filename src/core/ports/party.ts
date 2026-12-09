@@ -29,6 +29,6 @@ export interface PartyPort {
       source?: string;
     },
     tx: Tx,
-  ): Promise<PortResult<Party>>;
+  ): PortResult<Party>;
   normalizePhone(raw: string): string;
 }

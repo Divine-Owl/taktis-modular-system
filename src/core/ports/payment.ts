@@ -5,7 +5,7 @@ export interface PaymentPort {
   createCharge(
     input: { orderId: string; amountIdr: number; idempotencyKey: string },
     tx: Tx,
-  ): Promise<PortResult<{ chargeId: string; redirectUrl: string }>>;
+  ): PortResult<{ chargeId: string; redirectUrl: string }>;
   verifyCallback(input: {
     headers: Record<string, string>;
     rawBody: string;
@@ -13,5 +13,5 @@ export interface PaymentPort {
   refund(
     input: { chargeId: string; amountIdr: number; idempotencyKey: string },
     tx: Tx,
-  ): Promise<PortResult<{ refundId: string }>>;
+  ): PortResult<{ refundId: string }>;
 }

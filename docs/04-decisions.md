@@ -259,3 +259,15 @@ Two flows are part of this decision:
 **Consequences:** The baseline's `crm_customers` table is dropped when CRM becomes party-aware. Timestamp ids and integer epoch columns are rewritten by the kernel and module schema packages, not patched in place. The plan's 67 package-day estimate is optimistic because P1 is construction rather than extension.
 
 **Rejected:** Keeping integer epoch timestamps (loses sub-second ordering, contradicts the storage rule); extending the baseline's schema incrementally (inherits the mutations the spec forbids); renaming `src/core` to `src/kernel` (import churn with no functional gain).
+
+## ADR-021: Tx-scoped port methods are synchronous
+
+**Status:** Accepted. Supersedes the return type, not the shape, of the P0.5 port contracts.
+
+**Context:** `withTx` is synchronous because a `better-sqlite3` connection is shared and a transaction must not span an `await`. P0.5 declared every mutating port as `Promise<PortResult<T>>`, which makes it impossible to call a port inside one transaction: the merge in P1.6 must repoint several modules and roll every one of them back if one fails, and a promise cannot be awaited inside `withTx`.
+
+**Decision:** A port method that takes `tx: Tx` returns its `PortResult` synchronously. No such method awaits. Read-only port methods keep the promise, because a consumer may not know whether the provider is local. `PartyMergePort.repoint` returns `number`, the count of repointed rows, so the merge log can record it.
+
+**Consequences:** Any port call that needs the network or the filesystem outside a short local write belongs in the outbox, not in the transaction. Messaging, payment, and file ports therefore record a pending row inside `tx` and do the slow work after commit. This matches the standing rule in the phase plans.
+
+**Rejected:** Making `withTx` async (loses transactionality on a shared connection); letting the merge run outside one transaction (a half-merged customer is worse than a failed merge).

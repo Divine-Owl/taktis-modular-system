@@ -10,5 +10,5 @@ export interface AuditEntry {
 }
 
 export interface AuditPort {
-  append(entry: AuditEntry, tx: Tx): Promise<void>;
+  append(entry: AuditEntry, tx: Tx): void;
 }
