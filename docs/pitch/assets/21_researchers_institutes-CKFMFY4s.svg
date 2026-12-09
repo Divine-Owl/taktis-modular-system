@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 48 160 164" width="240" height="240" fill="none">
+  <defs>
+    <linearGradient id="sheen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.54"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+    </linearGradient>
+    <linearGradient id="m21_teal_top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.48"/>
+      <stop offset="28%" stop-color="#5EEAD4" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#5EEAD4" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="m21_teal_left" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#0D9488" stop-opacity="0.70"/>
+    </linearGradient>
+    <linearGradient id="m21_teal_right" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D9488" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#0F766E" stop-opacity="0.80"/>
+    </linearGradient>
+    <linearGradient id="m21_teal_back" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0D9488" stop-opacity="0.16"/>
+    </linearGradient>
+    <radialGradient id="m21_teal_shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0F766E" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#0F766E" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0F766E" stop-opacity="0.0"/>
+    </radialGradient>
+    <linearGradient id="m21_sky_top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.48"/>
+      <stop offset="28%" stop-color="#7DD3FC" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#7DD3FC" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="m21_sky_left" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0.70"/>
+    </linearGradient>
+    <linearGradient id="m21_sky_right" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#0369A1" stop-opacity="0.80"/>
+    </linearGradient>
+    <linearGradient id="m21_sky_back" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0.16"/>
+    </linearGradient>
+    <radialGradient id="m21_sky_shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0369A1" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#0369A1" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0369A1" stop-opacity="0.0"/>
+    </radialGradient>
+    <linearGradient id="m21_navy_top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.48"/>
+      <stop offset="28%" stop-color="#1E4E79" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#1E4E79" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="m21_navy_left" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#133C61" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#0C2C49" stop-opacity="0.70"/>
+    </linearGradient>
+    <linearGradient id="m21_navy_right" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0C2C49" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#092136" stop-opacity="0.80"/>
+    </linearGradient>
+    <linearGradient id="m21_navy_back" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E4E79" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0C2C49" stop-opacity="0.16"/>
+    </linearGradient>
+    <radialGradient id="m21_navy_shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#092136" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#092136" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#092136" stop-opacity="0.0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="120" cy="176" rx="72" ry="32" fill="url(#m21_teal_shadow)"/>
+<g>
+  <polygon points="50.72,140.0 130.39,186.0 130.39,196.0 50.72,150.0" fill="url(#m21_navy_left)" stroke="#092136" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="130.39,186.0 189.28,152.0 189.28,162.0 130.39,196.0" fill="url(#m21_navy_right)" stroke="#092136" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="109.61,106.0 189.28,152.0 130.39,186.0 50.72,140.0" fill="url(#m21_navy_top)" stroke="#092136" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="60.28,146.32 87.37,161.96 68.25,159.32 54.7,149.8" fill="url(#sheen)"/>
+  <polyline points="50.72,140.0 130.39,186.0 189.28,152.0" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.72" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g>
+  <ellipse cx="114.8" cy="125.0" rx="6.74" ry="3.89" fill="url(#m21_teal_back)" stroke="#0F766E" stroke-width="0.8" stroke-opacity="0.25" stroke-dasharray="2.5 2.5"/>
+  <path d="M 108.06 93.0 L 108.06 125.0 A 6.74 3.89 0 0 0 121.54 125.0 L 121.54 93.0 A 6.74 3.89 0 0 1 108.06 93.0 Z" fill="url(#m21_teal_left)" stroke="#0F766E" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M 114.8 96.89 L 114.8 128.89 A 6.74 3.89 0 0 0 121.54 125.0 L 121.54 93.0 A 6.74 3.89 0 0 1 114.8 96.89 Z" fill="url(#m21_teal_right)" opacity="0.65"/>
+  <ellipse cx="114.8" cy="93.0" rx="6.74" ry="3.89" fill="url(#m21_teal_top)" stroke="#0F766E" stroke-width="1.2"/>
+  <path d="M 110.06 94.0 A 4.74 2.89 0 0 0 119.54 94.0" stroke="#FFFFFF" stroke-width="1.1" stroke-opacity="0.72" stroke-linecap="round"/>
+</g>
+<g>
+  <ellipse cx="83.63" cy="143.0" rx="6.74" ry="3.89" fill="url(#m21_teal_back)" stroke="#0F766E" stroke-width="0.8" stroke-opacity="0.25" stroke-dasharray="2.5 2.5"/>
+  <path d="M 76.89 111.0 L 76.89 143.0 A 6.74 3.89 0 0 0 90.37 143.0 L 90.37 111.0 A 6.74 3.89 0 0 1 76.89 111.0 Z" fill="url(#m21_teal_left)" stroke="#0F766E" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M 83.63 114.89 L 83.63 146.89 A 6.74 3.89 0 0 0 90.37 143.0 L 90.37 111.0 A 6.74 3.89 0 0 1 83.63 114.89 Z" fill="url(#m21_teal_right)" opacity="0.65"/>
+  <ellipse cx="83.63" cy="111.0" rx="6.74" ry="3.89" fill="url(#m21_teal_top)" stroke="#0F766E" stroke-width="1.2"/>
+  <path d="M 78.89 112.0 A 4.74 2.89 0 0 0 88.37 112.0" stroke="#FFFFFF" stroke-width="1.1" stroke-opacity="0.72" stroke-linecap="round"/>
+</g>
+<g>
+  <ellipse cx="156.37" cy="149.0" rx="6.74" ry="3.89" fill="url(#m21_teal_back)" stroke="#0F766E" stroke-width="0.8" stroke-opacity="0.25" stroke-dasharray="2.5 2.5"/>
+  <path d="M 149.63 117.0 L 149.63 149.0 A 6.74 3.89 0 0 0 163.11 149.0 L 163.11 117.0 A 6.74 3.89 0 0 1 149.63 117.0 Z" fill="url(#m21_teal_left)" stroke="#0F766E" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M 156.37 120.89 L 156.37 152.89 A 6.74 3.89 0 0 0 163.11 149.0 L 163.11 117.0 A 6.74 3.89 0 0 1 156.37 120.89 Z" fill="url(#m21_teal_right)" opacity="0.65"/>
+  <ellipse cx="156.37" cy="117.0" rx="6.74" ry="3.89" fill="url(#m21_teal_top)" stroke="#0F766E" stroke-width="1.2"/>
+  <path d="M 151.63 118.0 A 4.74 2.89 0 0 0 161.11 118.0" stroke="#FFFFFF" stroke-width="1.1" stroke-opacity="0.72" stroke-linecap="round"/>
+</g>
+<g>
+  <ellipse cx="120.0" cy="146.0" rx="15.92" ry="9.19" fill="url(#m21_sky_back)" stroke="#0369A1" stroke-width="0.8" stroke-opacity="0.25" stroke-dasharray="2.5 2.5"/>
+  <path d="M 104.08 122.0 L 104.08 146.0 A 15.92 9.19 0 0 0 135.92 146.0 L 135.92 122.0 A 15.92 9.19 0 0 1 104.08 122.0 Z" fill="url(#m21_sky_left)" stroke="#0369A1" stroke-width="1.35" stroke-linejoin="round"/>
+  <path d="M 120.0 131.19 L 120.0 155.19 A 15.92 9.19 0 0 0 135.92 146.0 L 135.92 122.0 A 15.92 9.19 0 0 1 120.0 131.19 Z" fill="url(#m21_sky_right)" opacity="0.65"/>
+  <ellipse cx="120.0" cy="122.0" rx="15.92" ry="9.19" fill="url(#m21_sky_top)" stroke="#0369A1" stroke-width="1.35"/>
+  <path d="M 106.08 123.0 A 13.92 8.19 0 0 0 133.92 123.0" stroke="#FFFFFF" stroke-width="1.1" stroke-opacity="0.72" stroke-linecap="round"/>
+</g>
+<g>
+  <ellipse cx="125.2" cy="167.0" rx="6.74" ry="3.89" fill="url(#m21_teal_back)" stroke="#0F766E" stroke-width="0.8" stroke-opacity="0.25" stroke-dasharray="2.5 2.5"/>
+  <path d="M 118.46 135.0 L 118.46 167.0 A 6.74 3.89 0 0 0 131.94 167.0 L 131.94 135.0 A 6.74 3.89 0 0 1 118.46 135.0 Z" fill="url(#m21_teal_left)" stroke="#0F766E" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M 125.2 138.89 L 125.2 170.89 A 6.74 3.89 0 0 0 131.94 167.0 L 131.94 135.0 A 6.74 3.89 0 0 1 125.2 138.89 Z" fill="url(#m21_teal_right)" opacity="0.65"/>
+  <ellipse cx="125.2" cy="135.0" rx="6.74" ry="3.89" fill="url(#m21_teal_top)" stroke="#0F766E" stroke-width="1.2"/>
+  <path d="M 120.46 136.0 A 4.74 2.89 0 0 0 129.94 136.0" stroke="#FFFFFF" stroke-width="1.1" stroke-opacity="0.72" stroke-linecap="round"/>
+</g>
+<g>
+  <polygon points="68.04,104.0 126.93,138.0 126.93,144.0 68.04,110.0" fill="url(#m21_teal_left)" stroke="#0F766E" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="126.93,138.0 171.96,112.0 171.96,118.0 126.93,144.0" fill="url(#m21_teal_right)" stroke="#0F766E" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="113.07,78.0 171.96,112.0 126.93,138.0 68.04,104.0" fill="url(#m21_teal_top)" stroke="#0F766E" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="75.11,108.56 95.13,120.12 80.99,117.0 70.98,110.2" fill="url(#sheen)"/>
+  <polyline points="68.04,104.0 126.93,138.0 171.96,112.0" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.72" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g>
+  <ellipse cx="120.0" cy="108.0" rx="24.49" ry="14.14" fill="url(#m21_sky_back)" stroke="#0369A1" stroke-width="0.8" stroke-opacity="0.25" stroke-dasharray="2.5 2.5"/>
+  <path d="M 95.51 94.0 L 95.51 108.0 A 24.49 14.14 0 0 0 144.49 108.0 L 144.49 94.0 A 24.49 14.14 0 0 1 95.51 94.0 Z" fill="url(#m21_sky_left)" stroke="#0369A1" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M 120.0 108.14 L 120.0 122.14 A 24.49 14.14 0 0 0 144.49 108.0 L 144.49 94.0 A 24.49 14.14 0 0 1 120.0 108.14 Z" fill="url(#m21_sky_right)" opacity="0.65"/>
+  <ellipse cx="120.0" cy="94.0" rx="24.49" ry="14.14" fill="url(#m21_sky_top)" stroke="#0369A1" stroke-width="1.4"/>
+  <path d="M 97.51 95.0 A 22.49 13.14 0 0 0 142.49 95.0" stroke="#FFFFFF" stroke-width="1.1" stroke-opacity="0.72" stroke-linecap="round"/>
+</g>
+  <ellipse cx="120.0" cy="100.0" rx="36" ry="12" transform="rotate(-18 120.0 100.0)" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="4 3"/>
+</svg>

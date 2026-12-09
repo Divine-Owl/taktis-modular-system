@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 48 160 164" width="240" height="240" fill="none">
+  <defs>
+    <linearGradient id="sheen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.54"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+    </linearGradient>
+    <linearGradient id="m20_violet_top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.48"/>
+      <stop offset="28%" stop-color="#C4B5FD" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#C4B5FD" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="m20_violet_left" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0.70"/>
+    </linearGradient>
+    <linearGradient id="m20_violet_right" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#6D28D9" stop-opacity="0.80"/>
+    </linearGradient>
+    <linearGradient id="m20_violet_back" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C4B5FD" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0.16"/>
+    </linearGradient>
+    <radialGradient id="m20_violet_shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#6D28D9" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#6D28D9" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#6D28D9" stop-opacity="0.0"/>
+    </radialGradient>
+    <linearGradient id="m20_navy_top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.48"/>
+      <stop offset="28%" stop-color="#1E4E79" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#1E4E79" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="m20_navy_left" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#133C61" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#0C2C49" stop-opacity="0.70"/>
+    </linearGradient>
+    <linearGradient id="m20_navy_right" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0C2C49" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#092136" stop-opacity="0.80"/>
+    </linearGradient>
+    <linearGradient id="m20_navy_back" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E4E79" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0C2C49" stop-opacity="0.16"/>
+    </linearGradient>
+    <radialGradient id="m20_navy_shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#092136" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#092136" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#092136" stop-opacity="0.0"/>
+    </radialGradient>
+    <linearGradient id="m20_amber_top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.48"/>
+      <stop offset="28%" stop-color="#FCD34D" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#FCD34D" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="m20_amber_left" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#D97706" stop-opacity="0.70"/>
+    </linearGradient>
+    <linearGradient id="m20_amber_right" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D97706" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#B45309" stop-opacity="0.80"/>
+    </linearGradient>
+    <linearGradient id="m20_amber_back" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCD34D" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#D97706" stop-opacity="0.16"/>
+    </linearGradient>
+    <radialGradient id="m20_amber_shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#B45309" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#B45309" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#B45309" stop-opacity="0.0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="120" cy="176" rx="70" ry="32" fill="url(#m20_violet_shadow)"/>
+<g>
+  <path d="M 111.34 119.0 L 184.09 161.0 M 111.34 119.0 L 55.91 151.0 M 111.34 119.0 L 111.34 107.0" stroke="#6D28D9" stroke-width="0.85" stroke-opacity="0.24" stroke-dasharray="2.5 2.5"/>
+  <polygon points="55.91,139.0 128.66,181.0 128.66,193.0 55.91,151.0" fill="url(#m20_violet_left)" stroke="#6D28D9" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="128.66,181.0 184.09,149.0 184.09,161.0 128.66,193.0" fill="url(#m20_violet_right)" stroke="#6D28D9" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="111.34,107.0 184.09,149.0 128.66,181.0 55.91,139.0" fill="url(#m20_violet_top)" stroke="#6D28D9" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="64.64,145.0 89.38,159.28 71.92,159.28 59.55,150.1" fill="url(#sheen)"/>
+  <polyline points="55.91,139.0 128.66,181.0 184.09,149.0" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.72" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g>
+  <path d="M 111.34 111.0 L 177.16 149.0 M 111.34 111.0 L 62.84 139.0 M 111.34 111.0 L 111.34 99.0" stroke="#6D28D9" stroke-width="0.85" stroke-opacity="0.24" stroke-dasharray="2.5 2.5"/>
+  <polygon points="62.84,127.0 128.66,165.0 128.66,177.0 62.84,139.0" fill="url(#m20_violet_left)" stroke="#6D28D9" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="128.66,165.0 177.16,137.0 177.16,149.0 128.66,177.0" fill="url(#m20_violet_right)" stroke="#6D28D9" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="111.34,99.0 177.16,137.0 128.66,165.0 62.84,127.0" fill="url(#m20_violet_top)" stroke="#6D28D9" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="70.74,132.52 93.12,145.44 77.32,146.4 66.13,137.9" fill="url(#sheen)"/>
+  <polyline points="62.84,127.0 128.66,165.0 177.16,137.0" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.72" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g>
+  <ellipse cx="120.0" cy="132.0" rx="24.49" ry="14.14" fill="url(#m20_navy_back)" stroke="#092136" stroke-width="0.8" stroke-opacity="0.25" stroke-dasharray="2.5 2.5"/>
+  <path d="M 95.51 116.0 L 95.51 132.0 A 24.49 14.14 0 0 0 144.49 132.0 L 144.49 116.0 A 24.49 14.14 0 0 1 95.51 116.0 Z" fill="url(#m20_navy_left)" stroke="#092136" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M 120.0 130.14 L 120.0 146.14 A 24.49 14.14 0 0 0 144.49 132.0 L 144.49 116.0 A 24.49 14.14 0 0 1 120.0 130.14 Z" fill="url(#m20_navy_right)" opacity="0.65"/>
+  <ellipse cx="120.0" cy="116.0" rx="24.49" ry="14.14" fill="url(#m20_navy_top)" stroke="#092136" stroke-width="1.4"/>
+  <path d="M 97.51 117.0 A 22.49 13.14 0 0 0 142.49 117.0" stroke="#FFFFFF" stroke-width="1.1" stroke-opacity="0.72" stroke-linecap="round"/>
+</g>
+<g>
+  <polygon points="61.11,111.0 120.0,145.0 120.0,150.0 61.11,116.0" fill="url(#m20_navy_left)" stroke="#092136" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="120.0,145.0 178.89,111.0 178.89,116.0 120.0,150.0" fill="url(#m20_navy_right)" stroke="#092136" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="120.0,77.0 178.89,111.0 120.0,145.0 61.11,111.0" fill="url(#m20_navy_top)" stroke="#092136" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="68.18,115.48 88.2,127.04 74.07,123.08 64.05,116.45" fill="url(#sheen)"/>
+  <polyline points="61.11,111.0 120.0,145.0 178.89,111.0" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.72" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+  <polyline points="120.0,110.6 90.56,127.6 88.82,148.0" stroke="#FBBF24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="120.0" cy="110.6" r="3.8" fill="#FCD34D" stroke="#B45309" stroke-width="1.1"/>
+  <circle cx="88.82" cy="148.0" r="3.5" fill="#FCD34D" stroke="#B45309" stroke-width="1.1"/>
+</svg>

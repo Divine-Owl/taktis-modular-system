@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 48 160 164" width="240" height="240" fill="none">
+  <defs>
+    <linearGradient id="sheen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.54"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+    </linearGradient>
+    <linearGradient id="m15_indigo_top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.48"/>
+      <stop offset="28%" stop-color="#A5B4FC" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#A5B4FC" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="m15_indigo_left" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#4F46E5" stop-opacity="0.70"/>
+    </linearGradient>
+    <linearGradient id="m15_indigo_right" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4F46E5" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#4338CA" stop-opacity="0.80"/>
+    </linearGradient>
+    <linearGradient id="m15_indigo_back" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A5B4FC" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#4F46E5" stop-opacity="0.16"/>
+    </linearGradient>
+    <radialGradient id="m15_indigo_shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4338CA" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#4338CA" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#4338CA" stop-opacity="0.0"/>
+    </radialGradient>
+    <linearGradient id="m15_navy_top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.48"/>
+      <stop offset="28%" stop-color="#1E4E79" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#1E4E79" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="m15_navy_left" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#133C61" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#0C2C49" stop-opacity="0.70"/>
+    </linearGradient>
+    <linearGradient id="m15_navy_right" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0C2C49" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#092136" stop-opacity="0.80"/>
+    </linearGradient>
+    <linearGradient id="m15_navy_back" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E4E79" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0C2C49" stop-opacity="0.16"/>
+    </linearGradient>
+    <radialGradient id="m15_navy_shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#092136" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#092136" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#092136" stop-opacity="0.0"/>
+    </radialGradient>
+    <linearGradient id="m15_amber_top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.48"/>
+      <stop offset="28%" stop-color="#FCD34D" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#FCD34D" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="m15_amber_left" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#D97706" stop-opacity="0.70"/>
+    </linearGradient>
+    <linearGradient id="m15_amber_right" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D97706" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#B45309" stop-opacity="0.80"/>
+    </linearGradient>
+    <linearGradient id="m15_amber_back" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCD34D" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#D97706" stop-opacity="0.16"/>
+    </linearGradient>
+    <radialGradient id="m15_amber_shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#B45309" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#B45309" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#B45309" stop-opacity="0.0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="120" cy="176" rx="70" ry="32" fill="url(#m15_indigo_shadow)"/>
+<g>
+  <polygon points="102.68,110.0 111.34,115.0 111.34,133.0 102.68,128.0" fill="url(#m15_navy_left)" stroke="#092136" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="111.34,115.0 120.0,110.0 120.0,128.0 111.34,133.0" fill="url(#m15_navy_right)" stroke="#092136" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="111.34,105.0 120.0,110.0 111.34,115.0 102.68,110.0" fill="url(#m15_navy_top)" stroke="#092136" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+<g>
+  <polygon points="61.11,134.0 69.77,139.0 69.77,157.0 61.11,152.0" fill="url(#m15_navy_left)" stroke="#092136" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="69.77,139.0 78.43,134.0 78.43,152.0 69.77,157.0" fill="url(#m15_navy_right)" stroke="#092136" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="69.77,129.0 78.43,134.0 69.77,139.0 61.11,134.0" fill="url(#m15_navy_top)" stroke="#092136" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+<g>
+  <polygon points="159.84,143.0 168.5,148.0 168.5,166.0 159.84,161.0" fill="url(#m15_navy_left)" stroke="#092136" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="168.5,148.0 177.16,143.0 177.16,161.0 168.5,166.0" fill="url(#m15_navy_right)" stroke="#092136" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="168.5,138.0 177.16,143.0 168.5,148.0 159.84,143.0" fill="url(#m15_navy_top)" stroke="#092136" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+<g>
+  <polygon points="118.27,167.0 126.93,172.0 126.93,190.0 118.27,185.0" fill="url(#m15_navy_left)" stroke="#092136" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="126.93,172.0 135.59,167.0 135.59,185.0 126.93,190.0" fill="url(#m15_navy_right)" stroke="#092136" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="126.93,162.0 135.59,167.0 126.93,172.0 118.27,167.0" fill="url(#m15_navy_top)" stroke="#092136" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+<g>
+  <path d="M 111.34 101.0 L 184.09 143.0 M 111.34 101.0 L 55.91 133.0 M 111.34 101.0 L 111.34 91.0" stroke="#4338CA" stroke-width="0.85" stroke-opacity="0.24" stroke-dasharray="2.5 2.5"/>
+  <polygon points="55.91,123.0 128.66,165.0 128.66,175.0 55.91,133.0" fill="url(#m15_indigo_left)" stroke="#4338CA" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="128.66,165.0 184.09,133.0 184.09,143.0 128.66,175.0" fill="url(#m15_indigo_right)" stroke="#4338CA" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="111.34,91.0 184.09,133.0 128.66,165.0 55.91,123.0" fill="url(#m15_indigo_top)" stroke="#4338CA" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="64.64,128.84 89.38,143.12 71.92,141.44 59.55,132.6" fill="url(#sheen)"/>
+  <polyline points="55.91,123.0 128.66,165.0 184.09,133.0" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.72" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g>
+  <polygon points="104.41,67.0 118.27,75.0 118.27,111.0 104.41,103.0" fill="url(#m15_indigo_left)" stroke="#4338CA" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="118.27,75.0 126.93,70.0 126.93,106.0 118.27,111.0" fill="url(#m15_indigo_right)" stroke="#4338CA" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="113.07,62.0 126.93,70.0 118.27,75.0 104.41,67.0" fill="url(#m15_indigo_top)" stroke="#4338CA" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="106.07,70.84 110.79,73.56 107.46,101.88 105.1,94.4" fill="url(#sheen)"/>
+  <polyline points="104.41,67.0 118.27,75.0 126.93,70.0" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.72" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g>
+  <polygon points="68.04,88.0 81.89,96.0 81.89,132.0 68.04,124.0" fill="url(#m15_indigo_left)" stroke="#4338CA" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="81.89,96.0 90.56,91.0 90.56,127.0 81.89,132.0" fill="url(#m15_indigo_right)" stroke="#4338CA" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="76.7,83.0 90.56,91.0 81.89,96.0 68.04,88.0" fill="url(#m15_indigo_top)" stroke="#4338CA" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="69.7,91.84 74.41,94.56 71.09,122.88 68.73,115.4" fill="url(#sheen)"/>
+  <polyline points="68.04,88.0 81.89,96.0 90.56,91.0" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.72" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g>
+  <polygon points="64.57,80.0 81.89,90.0 81.89,98.0 64.57,88.0" fill="url(#m15_navy_left)" stroke="#092136" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="81.89,90.0 130.39,62.0 130.39,70.0 81.89,98.0" fill="url(#m15_navy_right)" stroke="#092136" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="113.07,52.0 130.39,62.0 81.89,90.0 64.57,80.0" fill="url(#m15_navy_top)" stroke="#092136" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="66.65,81.84 72.54,85.24 68.38,89.56 65.44,86.5" fill="url(#sheen)"/>
+  <polyline points="64.57,80.0 81.89,90.0 130.39,62.0" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.72" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g>
+  <ellipse cx="130.39" cy="134.0" rx="19.6" ry="11.31" fill="url(#m15_amber_back)" stroke="#B45309" stroke-width="0.8" stroke-opacity="0.25" stroke-dasharray="2.5 2.5"/>
+  <path d="M 110.79 124.0 L 110.79 134.0 A 19.6 11.31 0 0 0 149.99 134.0 L 149.99 124.0 A 19.6 11.31 0 0 1 110.79 124.0 Z" fill="url(#m15_amber_left)" stroke="#B45309" stroke-width="1.35" stroke-linejoin="round"/>
+  <path d="M 130.39 135.31 L 130.39 145.31 A 19.6 11.31 0 0 0 149.99 134.0 L 149.99 124.0 A 19.6 11.31 0 0 1 130.39 135.31 Z" fill="url(#m15_amber_right)" opacity="0.65"/>
+  <ellipse cx="130.39" cy="124.0" rx="19.6" ry="11.31" fill="url(#m15_amber_top)" stroke="#B45309" stroke-width="1.35"/>
+  <path d="M 112.79 125.0 A 17.6 10.31 0 0 0 147.99 125.0" stroke="#FFFFFF" stroke-width="1.1" stroke-opacity="0.72" stroke-linecap="round"/>
+</g>
+<g>
+  <ellipse cx="130.39" cy="124.0" rx="7.35" ry="4.24" fill="url(#m15_navy_back)" stroke="#092136" stroke-width="0.8" stroke-opacity="0.25" stroke-dasharray="2.5 2.5"/>
+  <path d="M 123.04 119.0 L 123.04 124.0 A 7.35 4.24 0 0 0 137.74 124.0 L 137.74 119.0 A 7.35 4.24 0 0 1 123.04 119.0 Z" fill="url(#m15_navy_left)" stroke="#092136" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M 130.39 123.24 L 130.39 128.24 A 7.35 4.24 0 0 0 137.74 124.0 L 137.74 119.0 A 7.35 4.24 0 0 1 130.39 123.24 Z" fill="url(#m15_navy_right)" opacity="0.65"/>
+  <ellipse cx="130.39" cy="119.0" rx="7.35" ry="4.24" fill="url(#m15_navy_top)" stroke="#092136" stroke-width="1.2"/>
+  <path d="M 125.04 120.0 A 5.35 3.24 0 0 0 135.74 120.0" stroke="#FFFFFF" stroke-width="1.1" stroke-opacity="0.72" stroke-linecap="round"/>
+</g>
+</svg>

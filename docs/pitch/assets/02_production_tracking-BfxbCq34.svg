@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" fill="none">
+  <defs>
+    <linearGradient id="m02_top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.45"/>
+      <stop offset="28%" stop-color="#A5B4FC" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#A5B4FC" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="m02_left" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#4F46E5" stop-opacity="0.68"/>
+    </linearGradient>
+    <linearGradient id="m02_right" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4F46E5" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#4338CA" stop-opacity="0.78"/>
+    </linearGradient>
+    <linearGradient id="m02_sheen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.52"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+    </linearGradient>
+    <linearGradient id="m02_back" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A5B4FC" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#4F46E5" stop-opacity="0.16"/>
+    </linearGradient>
+    <radialGradient id="m02_shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4338CA" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#4338CA" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#4338CA" stop-opacity="0.0"/>
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="120" cy="176" rx="74" ry="32" fill="url(#m02_shadow)"/>
+<g opacity="1.0">
+  <polygon points="99.48,127.72 104.68,130.72 104.68,142.0 99.48,139.0" fill="url(#m02_left)" stroke="#4338CA" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="104.68,130.72 109.88,127.72 109.88,139.0 104.68,142.0" fill="url(#m02_right)" stroke="#4338CA" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="104.68,124.72 109.88,127.72 104.68,130.72 99.48,127.72" fill="url(#m02_top)" stroke="#4338CA" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+<g opacity="1.0">
+  <polygon points="165.3,115.56 170.5,118.56 170.5,180.0 165.3,177.0" fill="url(#m02_left)" stroke="#4338CA" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="170.5,118.56 175.69,115.56 175.69,177.0 170.5,180.0" fill="url(#m02_right)" stroke="#4338CA" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="170.5,112.56 175.69,115.56 170.5,118.56 165.3,115.56" fill="url(#m02_top)" stroke="#4338CA" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+<g opacity="1.0">
+  <polygon points="66.57,146.72 71.77,149.72 71.77,161.0 66.57,158.0" fill="url(#m02_left)" stroke="#4338CA" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="71.77,149.72 76.97,146.72 76.97,158.0 71.77,161.0" fill="url(#m02_right)" stroke="#4338CA" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="71.77,143.72 76.97,146.72 71.77,149.72 66.57,146.72" fill="url(#m02_top)" stroke="#4338CA" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+<g opacity="1.0">
+  <polygon points="132.39,134.56 137.59,137.56 137.59,199.0 132.39,196.0" fill="url(#m02_left)" stroke="#4338CA" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="137.59,137.56 142.78,134.56 142.78,196.0 137.59,199.0" fill="url(#m02_right)" stroke="#4338CA" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="137.59,131.56 142.78,134.56 137.59,137.56 132.39,134.56" fill="url(#m02_top)" stroke="#4338CA" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
+  <polygon points="97.75,114.32 187.82,97.68 187.82,102.68 97.75,119.32" fill="url(#m02_left)" stroke="#4338CA" stroke-width="1.3" stroke-linejoin="round"/>
+  <polygon points="56.18,143.32 146.25,126.68 146.25,136.68 56.18,153.32" fill="url(#m02_left)" stroke="#4338CA" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="146.25,126.68 187.82,102.68 187.82,112.68 146.25,136.68" fill="url(#m02_right)" stroke="#4338CA" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="97.75,119.32 187.82,102.68 146.25,126.68 56.18,143.32" fill="url(#m02_top)" stroke="#4338CA" stroke-width="1.6" stroke-linejoin="round"/>
+  <line x1="102.95" y1="119.52" x2="68.31" y2="139.52" stroke="#4338CA" stroke-width="1.1" stroke-opacity="0.45"/>
+  <line x1="113.34" y1="117.6" x2="78.7" y2="137.6" stroke="#4338CA" stroke-width="1.1" stroke-opacity="0.45"/>
+  <line x1="123.73" y1="115.68" x2="89.09" y2="135.68" stroke="#4338CA" stroke-width="1.1" stroke-opacity="0.45"/>
+  <line x1="134.12" y1="113.76" x2="99.48" y2="133.76" stroke="#4338CA" stroke-width="1.1" stroke-opacity="0.45"/>
+  <line x1="144.52" y1="111.84" x2="109.88" y2="131.84" stroke="#4338CA" stroke-width="1.1" stroke-opacity="0.45"/>
+  <line x1="154.91" y1="109.92" x2="120.27" y2="129.92" stroke="#4338CA" stroke-width="1.1" stroke-opacity="0.45"/>
+  <line x1="165.3" y1="108.0" x2="130.66" y2="128.0" stroke="#4338CA" stroke-width="1.1" stroke-opacity="0.45"/>
+  <line x1="175.69" y1="106.08" x2="141.05" y2="126.08" stroke="#4338CA" stroke-width="1.1" stroke-opacity="0.45"/>
+  <polyline points="93.42,122.86 93.42,127.88 81.3,129.86" stroke="#FFFFFF" stroke-width="2.0" stroke-opacity="0.88" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="103.81,120.94 103.81,125.96 91.69,127.94" stroke="#FFFFFF" stroke-width="2.0" stroke-opacity="0.88" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 134.99 116.18 L 134.99 92.18 M 134.99 116.18 L 159.24 111.7 M 134.99 116.18 L 112.47 129.18" stroke="#4338CA" stroke-width="0.9" stroke-opacity="0.28" stroke-dasharray="2.5 2.5"/>
+  <polygon points="112.47,105.18 136.72,100.7 136.72,124.7 112.47,129.18" fill="url(#m02_left)" stroke="#4338CA" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="136.72,100.7 159.24,87.7 159.24,111.7 136.72,124.7" fill="url(#m02_right)" stroke="#4338CA" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="134.99,92.18 159.24,87.7 136.72,100.7 112.47,105.18" fill="url(#m02_top)" stroke="#4338CA" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="112.47,105.18 136.72,100.7 159.24,87.7" stroke="#FFFFFF" stroke-width="1.3" stroke-opacity="0.82" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="56.18" y1="143.32" x2="146.25" y2="126.68" stroke="#FFFFFF" stroke-width="1.15" stroke-opacity="0.65" stroke-linecap="round"/>
+</svg>

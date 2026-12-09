@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAKTIS Modular System · Product Proposal</title>
+<link rel="icon" href="assets/logo-mark.svg">
+<style>
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/PJS-700.ttf') format('truetype');font-weight:700;font-style:normal;font-display:block}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/PJS-800.ttf') format('truetype');font-weight:800;font-style:normal;font-display:block}
+@font-face{font-family:'InterVar';src:url('assets/Inter-400.ttf') format('truetype');font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:'InterVar';src:url('assets/Inter-500.ttf') format('truetype');font-weight:500;font-style:normal;font-display:block}
+@font-face{font-family:'InterVar';src:url('assets/Inter-600.ttf') format('truetype');font-weight:600;font-style:normal;font-display:block}
+@font-face{font-family:'InterVar';src:url('assets/Inter-700.ttf') format('truetype');font-weight:700;font-style:normal;font-display:block}
+@font-face{font-family:'JetBrains Mono';src:url('assets/JBM-400.ttf') format('truetype');font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:'JetBrains Mono';src:url('assets/JBM-500.ttf') format('truetype');font-weight:500;font-style:normal;font-display:block}
+@font-face{font-family:'JetBrains Mono';src:url('assets/JBM-600.ttf') format('truetype');font-weight:600;font-style:normal;font-display:block}
+@font-face{font-family:'JetBrains Mono';src:url('assets/JBM-700.ttf') format('truetype');font-weight:700;font-style:normal;font-display:block}
+
+:root{
+  --navy:#0C2C49; --navy2:#133C61; --teal:#1C737F; --accent:#0D9488; --bright:#14B8A6;
+  --canvas:#F8FAFC; --white:#FFFFFF; --tint:#F1F5F9; --border:#CBD5E1; --body:#475569;
+  --m1:#38BDF8; --m1d:#0369A1; --m2:#818CF8; --m2d:#4338CA; --m3:#14B8A6; --m3d:#0F766E;
+  --m4:#FBBF24; --m4d:#B45309; --m5:#34D399; --m5d:#047857; --m6:#A78BFA; --m6d:#6D28D9;
+  --m7:#FB7185; --m7d:#BE123C;
+  --glyph:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%3Ctext%20x%3D%2216%22%20y%3D%2220%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.69%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E%26lt%3B%3C%2Ftext%3E%3Ctext%20x%3D%2248%22%20y%3D%2220%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.76%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E7%3C%2Ftext%3E%3Ctext%20x%3D%2280%22%20y%3D%2220%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.74%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3EB%3C%2Ftext%3E%3Ctext%20x%3D%22112%22%20y%3D%2220%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.68%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E0%3C%2Ftext%3E%3Ctext%20x%3D%22144%22%20y%3D%2220%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.60%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E%7D%3C%2Ftext%3E%3Ctext%20x%3D%22176%22%20y%3D%2220%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.37%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E%2B%3C%2Ftext%3E%3Ctext%20x%3D%22208%22%20y%3D%2220%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.42%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3EG%3C%2Ftext%3E%3Ctext%20x%3D%22240%22%20y%3D%2220%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.61%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E7%3C%2Ftext%3E%3Ctext%20x%3D%22272%22%20y%3D%2220%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.49%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E(%3C%2Ftext%3E%3Ctext%20x%3D%22304%22%20y%3D%2220%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.45%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E-%3C%2Ftext%3E%3Ctext%20x%3D%2216%22%20y%3D%2252%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.54%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E%2B%3C%2Ftext%3E%3Ctext%20x%3D%2248%22%20y%3D%2252%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.42%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3EQ%3C%2Ftext%3E%3Ctext%20x%3D%2280%22%20y%3D%2252%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.73%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3EW%3C%2Ftext%3E%3Ctext%20x%3D%22112%22%20y%3D%2252%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.58%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E6%3C%2Ftext%3E%3Ctext%20x%3D%22144%22%20y%3D%2252%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.83%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3EB%3C%2Ftext%3E%3Ctext%20x%3D%22176%22%20y%3D%2252%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.49%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E%5D%3C%2Ftext%3E%3Ctext%20x%3D%22208%22%20y%3D%2252%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.83%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3ET%3C%2Ftext%3E%3Ctext%20x%3D%22240%22%20y%3D%2252%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.47%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3EQ%3C%2Ftext%3E%3Ctext%20x%3D%22272%22%20y%3D%2252%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.40%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E%7C%3C%2Ftext%3E%3Ctext%20x%3D%22304%22%20y%3D%2252%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.64%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3EC%3C%2Ftext%3E%3Ctext%20x%3D%2216%22%20y%3D%2284%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.46%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E_%3C%2Ftext%3E%3Ctext%20x%3D%2248%22%20y%3D%2284%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.63%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3EC%3C%2Ftext%3E%3Ctext%20x%3D%2280%22%20y%3D%2284%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.54%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3EO%3C%2Ftext%3E%3Ctext%20x%3D%22112%22%20y%3D%2284%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.71%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E-%3C%2Ftext%3E%3Ctext%20x%3D%22144%22%20y%3D%2284%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.53%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3ET%3C%2Ftext%3E%3Ctext%20x%3D%22176%22%20y%3D%2284%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.55%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E%7C%3C%2Ftext%3E%3Ctext%20x%3D%22208%22%20y%3D%2284%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.71%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E%7D%3C%2Ftext%3E%3Ctext%20x%3D%22240%22%20y%3D%2284%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.40%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3EW%3C%2Ftext%3E%3Ctext%20x%3D%22272%22%20y%3D%2284%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.82%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3EG%3C%2Ftext%3E%3Ctext%20x%3D%22304%22%20y%3D%2284%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.52%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3EA%3C%2Ftext%3E%3Ctext%20x%3D%2216%22%20y%3D%22116%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.54%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E)%3C%2Ftext%3E%3Ctext%20x%3D%2248%22%20y%3D%22116%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.58%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E)%3C%2Ftext%3E%3Ctext%20x%3D%2280%22%20y%3D%22116%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.54%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E8%3C%2Ftext%3E%3Ctext%20x%3D%22112%22%20y%3D%22116%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.38%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3EW%3C%2Ftext%3E%3Ctext%20x%3D%22144%22%20y%3D%22116%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.49%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E%5D%3C%2Ftext%3E%3Ctext%20x%3D%22176%22%20y%3D%22116%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.81%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E%7B%3C%2Ftext%3E%3Ctext%20x%3D%22208%22%20y%3D%22116%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.71%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3EW%3C%2Ftext%3E%3Ctext%20x%3D%22240%22%20y%3D%22116%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.82%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E8%3C%2Ftext%3E%3Ctext%20x%3D%22272%22%20y%3D%22116%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.63%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3EK%3C%2Ftext%3E%3Ctext%20x%3D%22304%22%20y%3D%22116%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.85%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E0%3C%2Ftext%3E%3Ctext%20x%3D%2216%22%20y%3D%22148%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.71%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E%3A%3C%2Ftext%3E%3Ctext%20x%3D%2248%22%20y%3D%22148%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.52%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E(%3C%2Ftext%3E%3Ctext%20x%3D%2280%22%20y%3D%22148%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.60%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E(%3C%2Ftext%3E%3Ctext%20x%3D%22112%22%20y%3D%22148%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.45%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E%3D%3C%2Ftext%3E%3Ctext%20x%3D%22144%22%20y%3D%22148%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.71%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3EK%3C%2Ftext%3E%3Ctext%20x%3D%22176%22%20y%3D%22148%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.55%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E5%3C%2Ftext%3E%3Ctext%20x%3D%22208%22%20y%3D%22148%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.55%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3EK%3C%2Ftext%3E%3Ctext%20x%3D%22240%22%20y%3D%22148%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.70%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3ER%3C%2Ftext%3E%3Ctext%20x%3D%22272%22%20y%3D%22148%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.73%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E9%3C%2Ftext%3E%3Ctext%20x%3D%22304%22%20y%3D%22148%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.67%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E%3D%3C%2Ftext%3E%3Ctext%20x%3D%2216%22%20y%3D%22180%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.40%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3EY%3C%2Ftext%3E%3Ctext%20x%3D%2248%22%20y%3D%22180%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.84%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3EZ%3C%2Ftext%3E%3Ctext%20x%3D%2280%22%20y%3D%22180%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.60%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E%3B%3C%2Ftext%3E%3Ctext%20x%3D%22112%22%20y%3D%22180%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.81%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E0%3C%2Ftext%3E%3Ctext%20x%3D%22144%22%20y%3D%22180%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.48%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3EF%3C%2Ftext%3E%3Ctext%20x%3D%22176%22%20y%3D%22180%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.82%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E(%3C%2Ftext%3E%3Ctext%20x%3D%22208%22%20y%3D%22180%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.57%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3EK%3C%2Ftext%3E%3Ctext%20x%3D%22240%22%20y%3D%22180%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.41%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3EQ%3C%2Ftext%3E%3Ctext%20x%3D%22272%22%20y%3D%22180%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.50%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E%3A%3C%2Ftext%3E%3Ctext%20x%3D%22304%22%20y%3D%22180%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.36%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E%3B%3C%2Ftext%3E%3Ctext%20x%3D%2216%22%20y%3D%22212%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.46%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E3%3C%2Ftext%3E%3Ctext%20x%3D%2248%22%20y%3D%22212%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.40%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3EY%3C%2Ftext%3E%3Ctext%20x%3D%2280%22%20y%3D%22212%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.57%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3EU%3C%2Ftext%3E%3Ctext%20x%3D%22112%22%20y%3D%22212%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.63%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E7%3C%2Ftext%3E%3Ctext%20x%3D%22144%22%20y%3D%22212%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.64%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E%5B%3C%2Ftext%3E%3Ctext%20x%3D%22176%22%20y%3D%22212%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.39%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E3%3C%2Ftext%3E%3Ctext%20x%3D%22208%22%20y%3D%22212%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.70%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3EM%3C%2Ftext%3E%3Ctext%20x%3D%22240%22%20y%3D%22212%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.79%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3EH%3C%2Ftext%3E%3Ctext%20x%3D%22272%22%20y%3D%22212%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.63%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E*%3C%2Ftext%3E%3Ctext%20x%3D%22304%22%20y%3D%22212%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.70%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E(%3C%2Ftext%3E%3Ctext%20x%3D%2216%22%20y%3D%22244%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.63%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E%7D%3C%2Ftext%3E%3Ctext%20x%3D%2248%22%20y%3D%22244%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.40%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3EK%3C%2Ftext%3E%3Ctext%20x%3D%2280%22%20y%3D%22244%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.67%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3ET%3C%2Ftext%3E%3Ctext%20x%3D%22112%22%20y%3D%22244%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.63%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3EN%3C%2Ftext%3E%3Ctext%20x%3D%22144%22%20y%3D%22244%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.41%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E%2B%3C%2Ftext%3E%3Ctext%20x%3D%22176%22%20y%3D%22244%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.55%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E%7B%3C%2Ftext%3E%3Ctext%20x%3D%22208%22%20y%3D%22244%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.47%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E%7C%3C%2Ftext%3E%3Ctext%20x%3D%22240%22%20y%3D%22244%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.79%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E.%3C%2Ftext%3E%3Ctext%20x%3D%22272%22%20y%3D%22244%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.76%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3EL%3C%2Ftext%3E%3Ctext%20x%3D%22304%22%20y%3D%22244%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.67%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E0%3C%2Ftext%3E%3Ctext%20x%3D%2216%22%20y%3D%22276%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.50%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3ET%3C%2Ftext%3E%3Ctext%20x%3D%2248%22%20y%3D%22276%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.65%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3EE%3C%2Ftext%3E%3Ctext%20x%3D%2280%22%20y%3D%22276%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.80%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3EW%3C%2Ftext%3E%3Ctext%20x%3D%22112%22%20y%3D%22276%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.44%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E2%3C%2Ftext%3E%3Ctext%20x%3D%22144%22%20y%3D%22276%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.59%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E3%3C%2Ftext%3E%3Ctext%20x%3D%22176%22%20y%3D%22276%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.82%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3EJ%3C%2Ftext%3E%3Ctext%20x%3D%22208%22%20y%3D%22276%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.50%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E5%3C%2Ftext%3E%3Ctext%20x%3D%22240%22%20y%3D%22276%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.83%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3EF%3C%2Ftext%3E%3Ctext%20x%3D%22272%22%20y%3D%22276%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.50%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E2%3C%2Ftext%3E%3Ctext%20x%3D%22304%22%20y%3D%22276%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.38%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3EA%3C%2Ftext%3E%3Ctext%20x%3D%2216%22%20y%3D%22308%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.78%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3EF%3C%2Ftext%3E%3Ctext%20x%3D%2248%22%20y%3D%22308%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.55%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E4%3C%2Ftext%3E%3Ctext%20x%3D%2280%22%20y%3D%22308%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.64%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E7%3C%2Ftext%3E%3Ctext%20x%3D%22112%22%20y%3D%22308%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.61%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3EA%3C%2Ftext%3E%3Ctext%20x%3D%22144%22%20y%3D%22308%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.84%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E%26lt%3B%3C%2Ftext%3E%3Ctext%20x%3D%22176%22%20y%3D%22308%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.44%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3ET%3C%2Ftext%3E%3Ctext%20x%3D%22208%22%20y%3D%22308%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.51%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E%2B%3C%2Ftext%3E%3Ctext%20x%3D%22240%22%20y%3D%22308%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.40%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3EN%3C%2Ftext%3E%3Ctext%20x%3D%22272%22%20y%3D%22308%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.82%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3E2%3C%2Ftext%3E%3Ctext%20x%3D%22304%22%20y%3D%22308%22%20font-size%3D%2211%22%20fill%3D%22%230C2C49%22%20fill-opacity%3D%220.45%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-weight%3D%22600%22%3EZ%3C%2Ftext%3E%3C%2Fsvg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#081C2E}
+body{font-family:'InterVar',system-ui,sans-serif;color:var(--body);-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+#deck{width:1920px}
+.slide{position:relative;width:1920px;height:1080px;background:var(--canvas);overflow:hidden;break-after:page;color:var(--body)}
+.slide:last-child{break-after:auto}
+.slide::before{content:'';position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(920px 620px at 80% 6%,rgba(20,184,166,.10),transparent 62%),
+    radial-gradient(760px 560px at 8% 96%,rgba(56,189,248,.09),transparent 62%),
+    radial-gradient(820px 620px at 98% 92%,rgba(99,102,241,.07),transparent 62%);}
+.slide::after{content:'';position:absolute;inset:0;z-index:0;background-image:var(--glyph);background-size:320px 320px;opacity:.07}
+.frame{position:absolute;inset:28px;border:1px solid rgba(203,213,225,.65);border-radius:24px;pointer-events:none;z-index:2}
+.rail{position:absolute;left:28px;top:28px;bottom:28px;width:64px;border-right:1px solid rgba(203,213,225,.5);display:flex;align-items:center;justify-content:center;z-index:3}
+.rail span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:'JetBrains Mono';font-weight:600;font-size:11px;letter-spacing:.3em;color:#94A3B8;text-transform:uppercase}
+.content{position:absolute;left:132px;right:96px;top:92px;bottom:76px;display:flex;flex-direction:column;z-index:3}
+.topline{display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono';font-weight:600;font-size:12px;letter-spacing:.22em;color:#94A3B8;text-transform:uppercase;margin-bottom:34px;flex:none}
+h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif;color:var(--navy);letter-spacing:-.02em}
+h2.title{font-weight:800;font-size:54px;line-height:1.08;max-width:1180px}
+h2.title .accent{color:var(--accent)}
+.lede{font-size:20px;line-height:1.5;max-width:820px;margin-top:18px}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0;padding-top:34px}
+.footer{position:absolute;left:132px;right:96px;bottom:42px;display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono';font-weight:500;font-size:11px;letter-spacing:.2em;color:#94A3B8;text-transform:uppercase;z-index:3}
+.mono{font-family:'JetBrains Mono'}
+.tnum{font-variant-numeric:tabular-nums}
+.card{background:var(--white);border:1px solid rgba(203,213,225,.85);border-radius:18px}
+.h3{font-family:'Plus Jakarta Sans';font-weight:700;font-size:25px;line-height:1.22;color:var(--navy);letter-spacing:-.01em}
+.p{font-size:18px;line-height:1.52}
+.small{font-size:14px;line-height:1.45;color:#64748B}
+.eyebrow{font-family:'JetBrains Mono';font-weight:600;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+
+/* cover */
+#s1 .content{top:96px;bottom:96px}
+#s1 .brand{width:430px;height:auto;display:block}
+#s1 .eyebrow{margin-top:74px}
+#s1 h1{font-weight:800;font-size:96px;line-height:1.02;letter-spacing:-.035em;margin-top:22px;max-width:1080px}
+#s1 h1 em{font-style:normal;color:var(--accent)}
+#s1 .lede{font-size:22px;max-width:760px;margin-top:30px}
+#s1 .meta{display:flex;gap:64px;margin-top:auto;padding-top:40px}
+#s1 .meta div{display:flex;flex-direction:column;gap:6px}
+#s1 .meta b{font-family:'JetBrains Mono';font-weight:700;font-size:30px;color:var(--navy);letter-spacing:-.02em}
+#s1 .meta span{font-family:'JetBrains Mono';font-weight:500;font-size:11px;letter-spacing:.18em;color:#94A3B8;text-transform:uppercase}
+#s1 .hero{position:absolute;right:0;top:150px;width:800px;opacity:.95;z-index:1}
+#s1 .badge{position:absolute;right:96px;bottom:96px;font-family:'JetBrains Mono';font-size:11px;letter-spacing:.2em;color:#94A3B8;text-transform:uppercase;z-index:3}
+
+/* s2 */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--border);margin-top:52px}
+.stats div{padding:26px 0 0 0}
+.stats b{display:block;font-family:'JetBrains Mono';font-weight:700;font-size:44px;color:var(--navy);letter-spacing:-.03em;line-height:1}
+.stats span{display:block;margin-top:10px;font-family:'JetBrains Mono';font-size:11px;letter-spacing:.18em;color:#94A3B8;text-transform:uppercase}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:44px}
+.cols3 .col{padding-top:26px;border-top:2px solid var(--navy)}
+.cols3 .col:nth-child(2){border-top-color:var(--accent)}
+.cols3 .col:nth-child(3){border-top-color:var(--m4)}
+.cols3 h3{font-size:26px;margin-bottom:14px}
+
+/* s3 */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.pain{padding:30px;display:flex;flex-direction:column;gap:14px;min-height:340px}
+.pain .idx{font-family:'JetBrains Mono';font-weight:700;font-size:13px;color:var(--accent);letter-spacing:.14em}
+.pain h3{font-size:23px;line-height:1.2}
+.pain p{font-size:16px;line-height:1.5;color:#475569}
+.quote{margin-top:44px;padding:28px 36px;border-left:3px solid var(--accent);background:rgba(241,245,249,.7);border-radius:0 18px 18px 0;font-family:'Plus Jakarta Sans';font-weight:700;font-size:30px;color:var(--navy);letter-spacing:-.02em}
+.quote span{color:var(--accent)}
+
+/* s4 */
+.grid8{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.seg{padding:24px 22px;display:flex;align-items:center;gap:16px;min-height:150px}
+.seg img{width:76px;height:76px;flex:none}
+.seg b{font-family:'Plus Jakarta Sans';font-weight:700;font-size:18px;line-height:1.25;color:var(--navy);display:block}
+.seg span{display:block;margin-top:4px;font-family:'JetBrains Mono';font-size:10px;letter-spacing:.12em;color:#94A3B8;text-transform:uppercase}
+
+/* s5 */
+.split{display:grid;grid-template-columns:1.05fr 1.25fr;gap:60px;align-items:center;flex:1;min-height:0}
+.point{display:flex;gap:22px;padding:24px 0;border-top:1px solid var(--border)}
+.point:last-child{border-bottom:1px solid var(--border)}
+.point .n{font-family:'JetBrains Mono';font-weight:700;font-size:13px;color:var(--accent);padding-top:6px;letter-spacing:.1em}
+.point h3{font-size:24px;margin-bottom:8px}
+.point p{font-size:17px;line-height:1.5}
+#s5 .diagram{width:100%;height:auto}
+
+/* s6 */
+.gridmods{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.mod{padding:22px;display:flex;flex-direction:column;gap:0;min-height:326px;position:relative;overflow:hidden}
+.mod img{width:88px;height:88px;margin:-6px 0 4px -6px}
+.mod .code{font-family:'JetBrains Mono';font-weight:700;font-size:12px;letter-spacing:.16em}
+.mod h3{font-size:22px;line-height:1.15;margin-top:8px}
+.mod .id{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.1em;color:#94A3B8;text-transform:uppercase;margin-top:4px}
+.mod p{font-size:14px;line-height:1.45;margin-top:10px;color:#475569}
+.mod.core{background:var(--navy);border-color:var(--navy);color:#CBD5E1}
+.mod.core h3{color:#fff}
+.mod.core .code{color:var(--bright)}
+.mod.core p{color:#CBD5E1}
+.mod.core img{width:64px;height:64px;margin:4px 0 6px 0}
+.mod::after{content:'';position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:currentColor;opacity:.05}
+
+/* s7 */
+table.cmp{width:100%;border-collapse:collapse;font-size:17px}
+table.cmp th,table.cmp td{text-align:left;padding:20px 22px;border-bottom:1px solid var(--border);vertical-align:top}
+table.cmp thead th{font-family:'JetBrains Mono';font-weight:600;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#94A3B8;border-bottom:1px solid var(--navy);padding-bottom:14px}
+table.cmp td:first-child{font-family:'Plus Jakarta Sans';font-weight:700;color:var(--navy);font-size:17px;width:250px}
+table.cmp .win{background:rgba(20,184,166,.07);border-left:2px solid var(--accent);border-right:2px solid var(--accent)}
+table.cmp thead .win{color:var(--accent);border-top:2px solid var(--accent);border-radius:12px 12px 0 0}
+table.cmp tbody tr:last-child .win{border-bottom:2px solid var(--accent);border-radius:0 0 12px 12px}
+
+/* s8 */
+.chips{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.chip{background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px 6px;text-align:center}
+.chip b{display:block;font-family:'JetBrains Mono';font-weight:700;font-size:11px;letter-spacing:.1em}
+.chip span{display:block;font-family:'Plus Jakarta Sans';font-weight:700;font-size:12px;color:var(--navy);margin-top:4px;line-height:1.15}
+.ports{margin:16px 0;padding:13px 10px;border-top:1px dashed #94A3B8;border-bottom:1px dashed #94A3B8;font-family:'JetBrains Mono';font-size:10.5px;letter-spacing:.1em;color:#64748B;text-align:center;text-transform:uppercase}
+.corebar{background:var(--navy);border-radius:18px;padding:24px 30px;color:#fff;display:flex;align-items:center;gap:28px}
+.corebar .mark{width:52px;height:52px;flex:none}
+.corebar h3{color:#fff;font-size:24px;line-height:1.1}
+.corebar .k{font-family:'JetBrains Mono';font-size:9.5px;letter-spacing:.14em;color:var(--bright);text-transform:uppercase;margin-bottom:6px}
+.corebar p{font-family:'JetBrains Mono';font-size:10.5px;letter-spacing:.06em;color:#CBD5E1;margin-top:6px}
+.rule{display:flex;gap:18px;padding:22px 0;border-top:1px solid var(--border)}
+.rule:last-child{border-bottom:1px solid var(--border)}
+.rule .n{font-family:'JetBrains Mono';font-weight:700;font-size:12px;color:var(--accent);padding-top:4px}
+.rule h3{font-size:20px;margin-bottom:6px}
+.rule p{font-size:15.5px;line-height:1.45}
+
+/* s9 */
+.bignums{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:2px solid var(--navy);margin-top:8px}
+.bignums div{padding:26px 20px 24px 0}
+.bignums b{display:block;font-family:'JetBrains Mono';font-weight:700;font-size:58px;line-height:1;color:var(--navy);letter-spacing:-.04em}
+.bignums div:nth-child(2) b{color:var(--accent)}
+.bignums span{display:block;margin-top:10px;font-family:'JetBrains Mono';font-size:10.5px;letter-spacing:.16em;color:#94A3B8;text-transform:uppercase}
+.bar{display:flex;height:64px;border-radius:12px;overflow:hidden;margin-top:34px}
+.bar div{display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono';font-weight:700;font-size:13px;color:#fff;letter-spacing:.04em}
+.legend{display:flex;gap:30px;margin-top:14px;font-family:'JetBrains Mono';font-size:10.5px;letter-spacing:.12em;color:#64748B;text-transform:uppercase}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
+.cuts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+.cut{padding:24px;border-left:3px solid var(--m4)}
+.cut .tag{font-family:'JetBrains Mono';font-weight:700;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--m4d)}
+.cut s{display:block;font-family:'Plus Jakarta Sans';font-weight:700;font-size:19px;color:#64748B;margin-top:10px;text-decoration-thickness:2px}
+.cut p{font-size:14px;line-height:1.45;margin-top:10px}
+
+/* s10 */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1;min-height:0}
+.pane{padding:34px 36px;display:flex;flex-direction:column}
+.pane .head{display:flex;align-items:baseline;justify-content:space-between;padding-bottom:18px;border-bottom:2px solid var(--navy)}
+.pane.add .head{border-bottom-color:var(--m4)}
+.pane .head h3{font-size:28px}
+.pane .head span{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.14em;color:#94A3B8;text-transform:uppercase}
+.pane ul{list-style:none;margin-top:8px}
+.pane li{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid rgba(203,213,225,.6);font-size:16.5px;line-height:1.4}
+.pane li:last-child{border-bottom:none}
+.pane li b{font-family:'JetBrains Mono';font-weight:600;font-size:11px;color:#94A3B8;padding-top:4px;min-width:24px}
+.pane.add li b{color:var(--m4d)}
+.note{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.06em;color:#94A3B8;margin-top:18px}
+
+/* s11 */
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.price{padding:34px;display:flex;flex-direction:column;min-height:430px}
+.price .tier{font-family:'JetBrains Mono';font-weight:700;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.price .amount{font-family:'Plus Jakarta Sans';font-weight:800;font-size:56px;letter-spacing:-.04em;color:var(--navy);margin-top:14px;line-height:1}
+.price .amount small{font-family:'JetBrains Mono';font-weight:500;font-size:12px;letter-spacing:.08em;color:#94A3B8;display:block;margin-top:8px}
+.price ul{list-style:none;margin-top:24px;display:flex;flex-direction:column;gap:11px}
+.price li{font-size:15px;line-height:1.4;display:flex;gap:10px}
+.price li::before{content:'·';color:var(--accent);font-weight:700}
+.price.feat{background:var(--navy);border-color:var(--navy);color:#CBD5E1}
+.price.feat .amount{color:#fff}
+.price.feat .tier{color:var(--bright)}
+.price.feat li::before{color:var(--bright)}
+.price.feat li{color:#CBD5E1}
+.price.feat .amount small{color:#94A3B8}
+.addons{display:grid;grid-template-columns:repeat(4,1fr);gap:0 40px;margin-top:34px;border-top:1px solid var(--border);padding-top:18px}
+.addons div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(203,213,225,.55);font-size:14.5px}
+.addons b{font-family:'JetBrains Mono';font-weight:700;font-size:13px;color:var(--navy);white-space:nowrap}
+
+/* s12 */
+.phases{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:12px}
+.phase{padding-top:0}
+.phase .line{height:2px;background:var(--border);position:relative;margin-bottom:26px}
+.phase .line::before{content:'';position:absolute;left:0;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.phase .wk{font-family:'JetBrains Mono';font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.phase h3{font-size:24px;margin-top:10px;line-height:1.15}
+.phase ul{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:10px}
+.phase li{font-size:15px;line-height:1.42;padding-left:16px;position:relative}
+.phase li::before{content:'';position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--border)}
+.team{margin-top:40px;padding:24px 30px;background:rgba(241,245,249,.8);border:1px solid var(--border);border-radius:18px;display:flex;justify-content:space-between;gap:40px}
+.team div b{display:block;font-family:'JetBrains Mono';font-size:10.5px;letter-spacing:.16em;color:#94A3B8;text-transform:uppercase;margin-bottom:6px}
+.team div span{font-size:15px}
+
+/* s13 */
+.trust{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;flex:1;align-items:center;min-height:0}
+.trust .big{font-family:'Plus Jakarta Sans';font-weight:800;font-size:58px;line-height:1.05;letter-spacing:-.03em;color:var(--navy)}
+.trust .big span{color:var(--accent)}
+.trust .sub{font-size:18px;line-height:1.5;margin-top:20px;max-width:520px}
+.trow{display:flex;gap:22px;padding:20px 0;border-top:1px solid var(--border)}
+.trow:last-child{border-bottom:1px solid var(--border)}
+.trow .n{font-family:'JetBrains Mono';font-weight:700;font-size:11px;color:var(--accent);padding-top:5px;letter-spacing:.1em}
+.trow h3{font-size:21px;margin-bottom:5px}
+.trow p{font-size:15.5px;line-height:1.45}
+
+/* s14 */
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.fact{padding:28px 30px;display:flex;flex-direction:column;gap:8px}
+.fact b{font-family:'JetBrains Mono';font-weight:700;font-size:40px;letter-spacing:-.03em;color:var(--navy);line-height:1}
+.fact .lb{font-family:'JetBrains Mono';font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#94A3B8}
+.fact p{font-size:15px;line-height:1.45;margin-top:6px}
+.fact.warn b{color:var(--m7d)}
+
+/* s15 */
+table.risk{width:100%;border-collapse:collapse}
+table.risk th{font-family:'JetBrains Mono';font-weight:600;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#94A3B8;text-align:left;padding:0 18px 14px 0;border-bottom:1px solid var(--navy)}
+table.risk td{padding:18px 18px 18px 0;border-bottom:1px solid var(--border);font-size:15.5px;line-height:1.42;vertical-align:top}
+table.risk td:first-child{font-family:'Plus Jakarta Sans';font-weight:700;color:var(--navy);font-size:16px;width:330px}
+table.risk td:nth-child(2){width:220px}
+.pill{display:inline-block;font-family:'JetBrains Mono';font-weight:600;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;border-radius:6px;background:var(--tint);color:#475569;border:1px solid var(--border)}
+
+/* s16 */
+.next{display:grid;grid-template-columns:1fr 1fr;gap:56px;flex:1;min-height:0;align-items:center}
+.dec{display:flex;gap:20px;padding:22px 0;border-top:1px solid var(--border)}
+.dec:last-child{border-bottom:1px solid var(--border)}
+.dec .n{font-family:'JetBrains Mono';font-weight:700;font-size:12px;color:var(--accent);padding-top:4px}
+.dec h3{font-size:21px;margin-bottom:5px}
+.dec p{font-size:15px;line-height:1.45}
+.horizon{display:flex;flex-direction:column;gap:0}
+.hz{display:grid;grid-template-columns:110px 1fr;gap:22px;padding:24px 0;border-top:1px solid var(--border)}
+.hz:last-child{border-bottom:1px solid var(--border)}
+.hz b{font-family:'JetBrains Mono';font-weight:700;font-size:26px;color:var(--navy);letter-spacing:-.02em}
+.hz b span{display:block;font-size:9.5px;letter-spacing:.16em;color:#94A3B8;margin-top:4px;font-weight:500}
+.hz p{font-size:16px;line-height:1.45;padding-top:3px}
+
+/* s17 */
+#s17 .content{align-items:center;justify-content:center;text-align:center}
+#s17 .logo{width:300px;height:auto;margin-bottom:44px}
+#s17 h2{font-size:64px;line-height:1.08;max-width:1100px}
+#s17 h2 span{color:var(--accent)}
+#s17 .sub{font-size:21px;line-height:1.5;margin-top:24px;max-width:720px}
+#s17 .cta{margin-top:52px;display:flex;gap:18px;align-items:center}
+#s17 .btn{background:var(--navy);color:#fff;font-family:'InterVar';font-weight:700;font-size:17px;padding:16px 28px;border-radius:12px}
+#s17 .wa{font-family:'JetBrains Mono';font-size:15px;color:var(--navy);letter-spacing:.02em}
+#s17 .tag{position:absolute;bottom:96px;left:0;right:0;text-align:center;font-family:'JetBrains Mono';font-size:11px;letter-spacing:.28em;color:#94A3B8;text-transform:uppercase}
+
+
+.invlegend{display:flex;gap:22px;flex-wrap:wrap;margin-top:9px;font-family:'InterVar';font-size:12.5px;color:#64748B;align-items:center}
+.invlegend span{display:inline-flex;align-items:center;gap:7px}
+.invlegend .v{font-size:8.5px;padding:3px 6px;letter-spacing:.1em}
+/* appendix inventory */
+.invsum{display:flex;gap:28px;align-items:baseline;margin-top:12px;font-family:'JetBrains Mono';font-weight:500;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#94A3B8}
+.invsum b{font-size:19px;color:var(--navy);letter-spacing:-.02em;margin-right:5px;font-weight:700}
+table.inv{width:100%;border-collapse:collapse}
+table.inv thead th{font-family:'JetBrains Mono';font-weight:600;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#94A3B8;text-align:left;padding:0 16px 9px 0;border-bottom:1px solid var(--navy)}
+table.inv td{padding:4.6px 16px 4.6px 0;border-bottom:1px solid rgba(203,213,225,.5);vertical-align:middle;font-size:14.5px;line-height:1.28;color:#475569}
+table.inv td.c-id{font-family:'JetBrains Mono';font-weight:500;font-size:11.5px;color:#94A3B8;width:76px;letter-spacing:.03em;white-space:nowrap}
+table.inv td.c-feat{font-family:'Plus Jakarta Sans';font-weight:700;color:var(--navy);width:378px;font-size:15.5px;letter-spacing:-.005em}
+table.inv td.c-ver{width:122px}
+table.inv tr.later td.c-feat{color:#64748B}
+table.inv tr.later td.c-note{color:#94A3B8}
+.v{display:inline-block;font-family:'JetBrains Mono';font-weight:700;font-size:9px;letter-spacing:.12em;padding:4px 8px;border-radius:5px;white-space:nowrap}
+.v.keep{background:rgba(13,148,136,.10);color:#0F766E;border:1px solid rgba(13,148,136,.28)}
+.v.simp{background:rgba(180,83,9,.09);color:#B45309;border:1px solid rgba(180,83,9,.25)}
+.v.add{background:rgba(3,105,161,.09);color:#0369A1;border:1px solid rgba(3,105,161,.25)}
+.v.cut{background:rgba(190,18,60,.08);color:#BE123C;border:1px solid rgba(190,18,60,.22)}
+.v.later{background:rgba(100,116,139,.10);color:#475569;border:1px solid rgba(100,116,139,.26)}
+
+/* ---------- page rhythm fixes ---------- */
+#s4 .body{justify-content:center;padding-top:0}
+#s4 .seg{min-height:240px}
+.pain{min-height:250px}
+.pane ul{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.price{min-height:360px}
+.def{font-size:14px;line-height:1.5;color:#64748B;margin-top:10px;max-width:1180px}
+
+/* ================= presentation shell ================= */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1);--s:1}
+html{height:100%}
+body{height:100vh;overflow:hidden;display:grid;place-items:center;background:#081C2E;margin:0}
+#deck{position:relative;width:1920px;height:1080px;zoom:var(--s,1);flex:none}
+
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;pointer-events:none;z-index:1;
+  transform:translate3d(var(--tx,0px),0,0);
+  transition:transform .42s var(--ease-out)}
+.slide.is-active{opacity:1;visibility:visible;pointer-events:auto;z-index:2;transform:none;
+  transition:transform .38s var(--ease-out)}
+
+/* ---------- hud ---------- */
+#ui{position:fixed;left:0;right:0;bottom:0;z-index:50;pointer-events:none}
+#bar{height:2px;background:rgba(148,163,184,.18);position:relative}
+#bar i{display:block;height:100%;width:0;background:var(--bright);transition:width .45s var(--ease-out)}
+#hud{display:flex;justify-content:center;align-items:flex-end;padding:0 0 20px;opacity:0;pointer-events:none;transition:opacity .22s var(--ease-out)}
+body.hud #hud{opacity:1;pointer-events:auto}
+.hudpill{display:flex;align-items:center;gap:2px;background:rgba(8,28,46,.88);border:1px solid rgba(148,163,184,.22);border-radius:999px;padding:6px 8px;box-shadow:0 12px 34px rgba(2,12,22,.42);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.hudpill .meta{display:flex;align-items:center;gap:12px;padding:0 14px 0 10px;border-right:1px solid rgba(148,163,184,.2);margin-right:6px}
+#sec{font-family:'JetBrains Mono';font-weight:600;font-size:10px;letter-spacing:.16em;color:#94A3B8;text-transform:uppercase;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cnt{font-family:'JetBrains Mono';font-weight:700;font-size:11px;letter-spacing:.08em;color:#E2E8F0;font-variant-numeric:tabular-nums}
+.hbtn{width:34px;height:34px;border-radius:50%;border:0;background:transparent;color:#CBD5E1;display:grid;place-items:center;cursor:pointer;transition:background .16s var(--ease-out),color .16s var(--ease-out)}
+.hbtn:hover{background:rgba(255,255,255,.10);color:#fff}
+.hbtn:focus-visible{outline:2px solid var(--bright);outline-offset:2px}
+.hbtn svg{width:16px;height:16px;display:block}
+
+/* ---------- overview ---------- */
+#overview{position:fixed;inset:0;z-index:60;background:rgba(6,20,33,.96);backdrop-filter:blur(8px);display:none;overflow:auto;padding:56px 48px 48px}
+#overview.on{display:block}
+.ovhead{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:26px;gap:24px}
+.ovhead h2{font-family:'Plus Jakarta Sans';font-weight:800;font-size:28px;color:#F1F5F9;letter-spacing:-.02em}
+.ovhead p{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.14em;color:#64748B;text-transform:uppercase}
+.ovgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:14px}
+.ovcard{text-align:left;background:rgba(255,255,255,.04);border:1px solid rgba(148,163,184,.16);border-radius:14px;padding:16px 16px 18px;cursor:pointer;display:flex;flex-direction:column;gap:7px;min-height:116px;transition:background .18s var(--ease-out),border-color .18s var(--ease-out),transform .18s var(--ease-out)}
+.ovcard:hover{background:rgba(20,184,166,.10);border-color:rgba(20,184,166,.45);transform:translateY(-2px)}
+.ovcard.cur{border-color:var(--bright);background:rgba(20,184,166,.14)}
+.ovcard:focus-visible{outline:2px solid var(--bright);outline-offset:2px}
+.ovnum{font-family:'JetBrains Mono';font-weight:700;font-size:10px;letter-spacing:.14em;color:var(--bright)}
+.ovsec{font-family:'JetBrains Mono';font-size:9px;letter-spacing:.16em;color:#64748B;text-transform:uppercase}
+.ovtitle{font-family:'Plus Jakarta Sans';font-weight:700;font-size:15px;line-height:1.25;color:#E2E8F0;letter-spacing:-.01em}
+
+/* ---------- help ---------- */
+#help{position:fixed;inset:0;z-index:70;display:none;place-items:center;background:rgba(6,20,33,.9);backdrop-filter:blur(8px)}
+#help.on{display:grid}
+.helpbox{background:#0B2437;border:1px solid rgba(148,163,184,.2);border-radius:20px;padding:32px 36px;min-width:440px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.helpbox h3{font-family:'Plus Jakarta Sans';font-weight:800;font-size:20px;color:#F1F5F9;margin-bottom:20px}
+.helpbox dl{display:grid;grid-template-columns:auto 1fr;gap:11px 22px;align-items:center}
+.helpbox dt{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.1em;color:#94A3B8;text-transform:uppercase;text-align:right;white-space:nowrap}
+.helpbox dd{font-size:14px;color:#CBD5E1}
+kbd{font-family:'JetBrains Mono';font-weight:600;font-size:10px;background:rgba(255,255,255,.08);border:1px solid rgba(148,163,184,.25);border-bottom-width:2px;border-radius:5px;padding:3px 6px;color:#E2E8F0}
+
+/* ---------- pointer affordances ---------- */
+@media (hover:hover) and (pointer:fine){
+  .card,.mod,.price,.pane,.fact,.seg,.chip{transition:transform .22s var(--ease-out),box-shadow .22s var(--ease-out),border-color .22s var(--ease-out)}
+  .card:hover,.fact:hover,.pane:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(12,44,73,.10)}
+  .mod:hover,.price:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(12,44,73,.16)}
+  .seg:hover,.chip:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(12,44,73,.10)}
+  table.cmp tbody tr:hover td{background:rgba(20,184,166,.06)}
+  table.inv tbody tr:hover td{background:rgba(20,184,166,.07)}
+}
+
+/* ---------- appendix filter ---------- */
+table.inv tbody tr.miss{opacity:.2;transition:opacity .18s var(--ease-out)}
+.invlegend span{cursor:pointer;user-select:none;padding:4px 6px;border-radius:8px;transition:background .16s var(--ease-out)}
+.invlegend span:hover{background:rgba(148,163,184,.14)}
+.invlegend span[aria-pressed="true"]{background:rgba(13,148,136,.14);outline:1px solid rgba(13,148,136,.4)}
+.invlegend span:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce){
+  .slide{transition:none;transform:none!important}
+  #bar i{transition:none}
+  .card,.mod,.price,.pane,.fact,.seg,.chip,.ovcard{transition:none}
+}
+
+/* ---------- audit mode ---------- */
+html.audit body{display:block;overflow:visible;height:auto}
+html.audit #deck{zoom:1!important;height:auto}
+html.audit .slide{position:relative;inset:auto;opacity:1;visibility:visible;transform:none!important;transition:none}
+html.audit #ui,html.audit #overview,html.audit #help{display:none!important}
+
+/* ---------- print ---------- */
+@page{size:1920px 1080px;margin:0}
+@media print{
+  html,body{background:#fff;display:block;height:auto;overflow:visible}
+  #deck{zoom:1!important;width:1920px;height:auto;position:static}
+  .slide{position:relative;inset:auto;opacity:1!important;visibility:visible!important;transform:none!important;transition:none!important;pointer-events:auto;break-after:page;break-inside:avoid}
+  .slide:last-child{break-after:auto}
+  #ui,#overview,#help{display:none!important}
+  .slide *{animation:none!important;transition:none!important}
+}
+</style>
+<script>document.documentElement.style.setProperty('--s',Math.max(0.15,Math.min(innerWidth/1920,innerHeight/1080)).toFixed(4))</script>
+</head>
+<body>
+<main id="deck">
+
+<!-- 01 COVER -->
+<section class="slide" id="s1">
+  <img class="hero" src="assets/iso-hero-home-B_eUEMRN.svg" alt="">
+  <div class="frame"></div>
+  <div class="content">
+    <img class="brand" src="assets/Logo_Title_Tagline-CpyfREaQ.svg" alt="TAKTIS">
+    <div class="eyebrow">Product proposal · December 2026</div>
+    <h1>One system.<br>Six modules.<br><em>Only pay for<br>what you run.</em></h1>
+    <p class="lede">A self-hosted operations platform for Indonesian small businesses. Warehouse, production, sales, CRM, content, and customer service share one data model, and the client owns all of it.</p>
+    <div class="meta">
+      <div><b>06</b><span>Modules</span></div>
+      <div><b>92</b><span>Features mapped</span></div>
+      <div><b>72</b><span>In the base release</span></div>
+      <div><b>01</b><span>Server per client</span></div>
+    </div>
+  </div>
+  <div class="badge">Prepared for the TAKTIS product review</div>
+  <div class="footer"><span>TAKTIS Modular System</span><span>01 / 24</span></div>
+</section>
+
+<!-- 02 SUMMARY -->
+<section class="slide" id="s2">
+  <div class="frame"></div><div class="rail"><span>Summary</span></div>
+  <div class="content">
+    <div class="topline"><span>TAKTIS Modular System</span><span>Section 02 · Summary</span></div>
+    <h2 class="title">The proposal in one page.</h2>
+    <div class="body">
+      <div class="cols3">
+        <div class="col">
+          <h3>What it is</h3>
+          <p class="p">A modular operations system installed on the client's own server. TAKTIS Core is in every install. Six business modules are bought only when the business needs them, and they share one database.</p>
+        </div>
+        <div class="col">
+          <h3>Why it sells</h3>
+          <p class="p">Custom builds are quoted per project and take months. Subscriptions charge per seat and keep the data. This is fixed scope, fixed price, and the client owns the database file.</p>
+        </div>
+        <div class="col">
+          <h3>What we need</h3>
+          <p class="p">Confirm the single-tenant model, choose the first segment, and approve the base price. Then eight weeks of foundation, with the first install live by week ten.</p>
+        </div>
+      </div>
+      <div class="stats">
+        <div><b>06</b><span>Modules, one core</span></div>
+        <div><b>92</b><span>Features catalogued</span></div>
+        <div><b>72</b><span>Features in MVP</span></div>
+        <div><b>1</b><span>VPS, no per-seat fee</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Proposal · 2026</span><span>02 / 24</span></div>
+</section>
+
+<!-- 03 PROBLEM -->
+<section class="slide" id="s3">
+  <div class="frame"></div><div class="rail"><span>Problem</span></div>
+  <div class="content">
+    <div class="topline"><span>TAKTIS Modular System</span><span>Section 03 · Problem</span></div>
+    <h2 class="title">The business runs. <span class="accent">The record does not.</span></h2>
+    <div class="body">
+      <div class="grid4">
+        <div class="card pain">
+          <div class="idx">01</div>
+          <h3>Orders arrive in WhatsApp</h3>
+          <p>Typed into a notebook, then a spreadsheet, then the marketplace app. Three entries, three chances to be wrong.</p>
+        </div>
+        <div class="card pain">
+          <div class="idx">02</div>
+          <h3>Stock lives in memory</h3>
+          <p>The count is right on Monday and wrong by Friday. Nobody can say which sale took the last unit.</p>
+        </div>
+        <div class="card pain">
+          <div class="idx">03</div>
+          <h3>Margin is discovered late</h3>
+          <p>Price is known. Cost is roughly known. The platform fee is a surprise at payout. The month closes on an estimate.</p>
+        </div>
+        <div class="card pain">
+          <div class="idx">04</div>
+          <h3>Every tool is a silo</h3>
+          <p>The marketplace does not know the warehouse. The chatbot does not know the order. The customer repeats themselves.</p>
+        </div>
+      </div>
+      <div class="quote">The cost is not the software. It is <span>the re-entry.</span></div>
+    </div>
+  </div>
+  <div class="footer"><span>Proposal · 2026</span><span>03 / 24</span></div>
+</section>
+
+<!-- 04 MARKET -->
+<section class="slide" id="s4">
+  <div class="frame"></div><div class="rail"><span>Market</span></div>
+  <div class="content">
+    <div class="topline"><span>TAKTIS Modular System</span><span>Section 04 · Market</span></div>
+    <h2 class="title">Eight kinds of business.<br><span class="accent">One operating problem.</span></h2>
+    <p class="lede">They differ in product and channel. They share the same failure: the record is spread across people, paper, and apps that do not talk.</p>
+    <div class="body">
+      <div class="grid8">
+        <div class="card seg"><img src="assets/14_food_beverages_retail-m8tX38Uh.svg" alt=""><div><b>F&amp;B and retail</b><span>Segment 01</span></div></div>
+        <div class="card seg"><img src="assets/15_small_manufacturing_workshop-CPHljTSS.svg" alt=""><div><b>Small manufacturing</b><span>Segment 02</span></div></div>
+        <div class="card seg"><img src="assets/16_distribution_logistics-D00BTqhl.svg" alt=""><div><b>Distribution and logistics</b><span>Segment 03</span></div></div>
+        <div class="card seg"><img src="assets/17_creators_and_media-DzviU4wM.svg" alt=""><div><b>Creators and media</b><span>Segment 04</span></div></div>
+        <div class="card seg"><img src="assets/18_exporters-BtbFWu3h.svg" alt=""><div><b>Exporters</b><span>Segment 05</span></div></div>
+        <div class="card seg"><img src="assets/19_events_and_communities-Bnu4_TM3.svg" alt=""><div><b>Events and communities</b><span>Segment 06</span></div></div>
+        <div class="card seg"><img src="assets/20_schools_training_centres-BocjGL42.svg" alt=""><div><b>Schools and training</b><span>Segment 07</span></div></div>
+        <div class="card seg"><img src="assets/21_researchers_institutes-CKFMFY4s.svg" alt=""><div><b>Researchers and institutes</b><span>Segment 08</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Proposal · 2026</span><span>04 / 24</span></div>
+</section>
+
+<!-- 05 PRODUCT -->
+<section class="slide" id="s5">
+  <div class="frame"></div><div class="rail"><span>Product</span></div>
+  <div class="content">
+    <div class="topline"><span>TAKTIS Modular System</span><span>Section 05 · Product</span></div>
+    <h2 class="title">A system, <span class="accent">not a folder of apps.</span></h2>
+    <div class="body">
+      <div class="split">
+        <div>
+          <div class="point">
+            <div class="n">01</div>
+            <div><h3>Core is the floor</h3><p>Auth, users, product catalog, customers and suppliers, files, audit, backup, scheduling, and messaging. Every install has it.</p></div>
+          </div>
+          <div class="point">
+            <div class="n">02</div>
+            <div><h3>Modules are the rooms</h3><p>Warehouse, production, integration, sales, content, CRM, and chatbot. Installed from a package, not by forking the codebase.</p></div>
+          </div>
+          <div class="point">
+            <div class="n">03</div>
+            <div><h3>One database, one truth</h3><p>A sale writes the order, the stock movement, and the customer history in one transaction. No copy, no reconciliation, no re-entry.</p></div>
+          </div>
+        </div>
+        <img class="diagram" src="assets/iso-hero-home-B_eUEMRN.svg" alt="TAKTIS system flow">
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Proposal · 2026</span><span>05 / 24</span></div>
+</section>
+
+<!-- 06 MODULES -->
+<section class="slide" id="s6">
+  <div class="frame"></div><div class="rail"><span>Modules</span></div>
+  <div class="content">
+    <div class="topline"><span>TAKTIS Modular System</span><span>Section 06 · Modules</span></div>
+    <h2 class="title">Six modules. <span class="accent">Buy the ones you need.</span></h2>
+    <div class="body">
+      <div class="gridmods">
+        <div class="card mod" style="color:var(--m1)">
+          <img src="assets/01_warehouse_stock-CSwtGrVB.svg" alt="">
+          <div class="code" style="color:var(--m1d)">01</div>
+          <h3>Warehouse &amp; Stock</h3>
+          <div class="id">Gudang &amp; Stok</div>
+          <p>On-hand, reserved, and every movement, with a ledger you can audit.</p>
+        </div>
+        <div class="card mod" style="color:var(--m2)">
+          <img src="assets/02_production_tracking-BfxbCq34.svg" alt="">
+          <div class="code" style="color:var(--m2d)">02</div>
+          <h3>Production &amp; Assembly</h3>
+          <div class="id">Produksi &amp; Perakitan</div>
+          <p>BOM, batch stages, materials out, finished goods in.</p>
+        </div>
+        <div class="card mod core">
+          <img src="assets/03_web_api_taktis_core-BEbgDo3u.svg" alt="">
+          <div class="code" style="color:var(--m3d)">CORE</div>
+          <h3>TAKTIS Core</h3>
+          <div class="id" style="color:#94A3B8">Included in every install</div>
+          <p>Auth, catalog, parties, audit, backup, scheduler, and the API and webhook contract every module runs inside.</p>
+        </div>
+        <div class="card mod" style="color:var(--m4)">
+          <img src="assets/04_sales_orders-BLuzdqdU.svg" alt="">
+          <div class="code" style="color:var(--m4d)">04</div>
+          <h3>Sales &amp; Orders</h3>
+          <div class="id">Penjualan &amp; Pesanan</div>
+          <p>Order, payment, invoice, and the real margin after fee and cost.</p>
+        </div>
+        <div class="card mod" style="color:var(--m5)">
+          <img src="assets/05_content_automation-CjkOkCMO.svg" alt="">
+          <div class="code" style="color:var(--m5d)">05</div>
+          <h3>Content Automation</h3>
+          <div class="id">Otomatisasi Konten</div>
+          <p>Plan, approve, and schedule public posts so presence does not stall.</p>
+        </div>
+        <div class="card mod" style="color:var(--m6)">
+          <img src="assets/06_crm_database-CBccptU3.svg" alt="">
+          <div class="code" style="color:var(--m6d)">06</div>
+          <h3>CRM &amp; Database</h3>
+          <div class="id">CRM &amp; Database</div>
+          <p>Customer history, pipeline, follow-up reminders, and lifetime value.</p>
+        </div>
+        <div class="card mod" style="color:var(--m7)">
+          <img src="assets/07_ai_chatbot_service-DbY7ZkWx.svg" alt="">
+          <div class="code" style="color:var(--m7d)">07</div>
+          <h3>AI Chatbot &amp; Service</h3>
+          <div class="id">Chatbot AI &amp; Layanan</div>
+          <p>Answer repeat questions on WhatsApp, hand off the rest to a human.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Proposal · 2026</span><span>06 / 24</span></div>
+</section>
+
+<!-- 07 COMPARISON -->
+<section class="slide" id="s7">
+  <div class="frame"></div><div class="rail"><span>Comparison</span></div>
+  <div class="content">
+    <div class="topline"><span>TAKTIS Modular System</span><span>Section 07 · Comparison</span></div>
+    <h2 class="title">The middle ground <span class="accent">is the product.</span></h2>
+    <div class="body">
+      <table class="cmp">
+        <thead>
+          <tr><th></th><th>Custom build</th><th>SaaS subscription</th><th class="win">TAKTIS modular</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Time to first value</td><td>Three to six months</td><td>Days, but generic</td><td class="win">Two to six weeks, fitted</td></tr>
+          <tr><td>Price model</td><td>Quoted per project</td><td>Per seat, forever</td><td class="win">Fixed per module, one-time</td></tr>
+          <tr><td>Data ownership</td><td>Theirs, in their codebase</td><td>Theirs, in their cloud</td><td class="win">Yours, on your server</td></tr>
+          <tr><td>Fit to process</td><td>Exact, expensive</td><td>Whatever the product does</td><td class="win">The modules you need</td></tr>
+          <tr><td>Upgrades</td><td>A new project</td><td>Automatic, forced</td><td class="win">Opt-in, versioned</td></tr>
+          <tr><td>Exit</td><td>Depends on the vendor</td><td>Export, if allowed</td><td class="win">Database file plus CSV</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="footer"><span>Proposal · 2026</span><span>07 / 24</span></div>
+</section>
+
+<!-- 08 ARCHITECTURE -->
+<section class="slide" id="s8">
+  <div class="frame"></div><div class="rail"><span>Integration</span></div>
+  <div class="content">
+    <div class="topline"><span>TAKTIS Modular System</span><span>Section 08 · Integration</span></div>
+    <h2 class="title">Compatible by design, <span class="accent">not by promise.</span></h2>
+    <div class="body">
+      <div class="split">
+        <div class="diagram">
+          <div class="chips">
+            <div class="chip" style="border-color:var(--m1)"><b style="color:var(--m1d)">01</b><span>Warehouse</span></div>
+            <div class="chip" style="border-color:var(--m2)"><b style="color:var(--m2d)">02</b><span>Production</span></div>
+            <div class="chip" style="border-color:var(--m4)"><b style="color:var(--m4d)">04</b><span>Sales</span></div>
+            <div class="chip" style="border-color:var(--m5)"><b style="color:var(--m5d)">05</b><span>Content</span></div>
+            <div class="chip" style="border-color:var(--m6)"><b style="color:var(--m6d)">06</b><span>CRM</span></div>
+            <div class="chip" style="border-color:var(--m7)"><b style="color:var(--m7d)">07</b><span>Chatbot</span></div>
+          </div>
+          <div class="ports">CatalogPort · PartyPort · PartyMergePort · StockPort · OrderPort · MessagingPort · AiPort</div>
+          <div class="corebar">
+            <img class="mark" src="assets/logo-mark.svg" alt="">
+            <div>
+              <div class="k">Always installed</div>
+              <h3>TAKTIS Core</h3>
+              <p>auth · catalog · parties · merge · licensing · numbering · audit · backup · scheduler · files · transport</p>
+            </div>
+          </div>
+          <div class="note" style="margin-top:18px">A missing module binds a null adapter. The screen says the data is unavailable instead of crashing.</div>
+        </div>
+        <div>
+          <div class="rule"><div class="n">01</div><div><h3>One writer per feature</h3><p>Stock changes only in Warehouse. Orders only in Sales. Two writers is how a system starts lying.</p></div></div>
+          <div class="rule"><div class="n">02</div><div><h3>Reads go through a port</h3><p>No module copies another module's table. It asks, or it subscribes. Master data lives once, in Core.</p></div></div>
+          <div class="rule"><div class="n">03</div><div><h3>External effects use an outbox</h3><p>A webhook is written in the same transaction as the business fact. A crash does not lose it.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Proposal · 2026</span><span>08 / 24</span></div>
+</section>
+
+<!-- 09 SCOPE -->
+<section class="slide" id="s9">
+  <div class="frame"></div><div class="rail"><span>Scope</span></div>
+  <div class="content">
+    <div class="topline"><span>TAKTIS Modular System</span><span>Section 09 · Scope discipline · Full inventory p18-24</span></div>
+    <h2 class="title">Affordable is a scope decision, <span class="accent">not a discount.</span></h2>
+    <div class="body">
+      <div class="bignums">
+        <div><b>92</b><span>Features catalogued</span></div>
+        <div><b>72</b><span>Ship in the base</span></div>
+        <div><b>34</b><span>Simplified, still shipping</span></div>
+        <div><b>11</b><span>Moved to add-ons</span></div>
+        <div><b>09</b><span>Later add-ons</span></div>
+      </div>
+      <div class="bar">
+        <div style="width:41.3%;background:var(--accent)">38 KEEP</div>
+        <div style="width:37%;background:#5EEAD4;color:#0F766E">34 SIMPLIFY</div>
+        <div style="width:12%;background:var(--m1);color:#075985">11 ADD-ON</div>
+        <div style="width:9.7%;background:#94A3B8">9 LATER</div>
+      </div>
+      <div class="legend">
+        <span><i style="background:var(--accent)"></i>Kept as specified</span>
+        <span><i style="background:#5EEAD4"></i>Simplified build</span>
+        <span><i style="background:var(--m1)"></i>Add-on, priced separately</span>
+        <span><i style="background:#94A3B8"></i>Later add-on, not in this release</span>
+      </div>
+      <p class="def">Simplified means fewer fields, fewer states, or fewer integrations than the full spec. The workflow still runs end to end, and every simplified row is listed with its exact reduction in the appendix.</p>
+      <div class="cuts">
+        <div class="cut">
+          <div class="tag">Add-on · 4 weeks saved</div>
+          <s>Shopee and TikTok order ingestion</s>
+          <p>Manual entry and CSV import still get the order into the system.</p>
+        </div>
+        <div class="cut">
+          <div class="tag">Add-on · 3 weeks saved</div>
+          <s>LLM-written chatbot answers</s>
+          <p>Keyword FAQ plus human handoff already covers the repeat questions.</p>
+        </div>
+        <div class="cut">
+          <div class="tag">Later · 2 weeks saved</div>
+          <s>Production calendar and capacity</s>
+          <p>Batch due dates already show the load. A calendar is a second product.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Proposal · 2026</span><span>09 / 24</span></div>
+</section>
+
+<!-- 10 PACKAGING -->
+<section class="slide" id="s10">
+  <div class="frame"></div><div class="rail"><span>Packaging</span></div>
+  <div class="content">
+    <div class="topline"><span>TAKTIS Modular System</span><span>Section 10 · Packaging</span></div>
+    <h2 class="title">What ships in the base. <span class="accent">What is priced apart.</span></h2>
+    <div class="body">
+      <div class="two">
+        <div class="card pane">
+          <div class="head"><h3>Base install</h3><span>Every client</span></div>
+          <ul>
+            <li><b>01</b>Core: auth, catalog, parties, audit, backup</li>
+            <li><b>02</b>One to six business modules</li>
+            <li><b>03</b>Manual payment with proof upload</li>
+            <li><b>04</b>Invoice with a stable number sequence</li>
+            <li><b>05</b>CSV import for stock and customers</li>
+            <li><b>06</b>WhatsApp channel with FAQ and handoff</li>
+            <li><b>07</b>Single location, one warehouse</li>
+            <li><b>08</b>Daily backup and an audit trail</li>
+          </ul>
+        </div>
+        <div class="card pane add">
+          <div class="head"><h3>Add-ons</h3><span>Priced by support load</span></div>
+          <ul>
+            <li><b>01</b>Payment gateway and reconciliation</li>
+            <li><b>02</b>Marketplace order sync</li>
+            <li><b>03</b>Social auto-publish</li>
+            <li><b>04</b>Segmented broadcast</li>
+            <li><b>05</b>LLM answers and AI captions</li>
+            <li><b>06</b>Returns and refunds</li>
+            <li><b>07</b>Batch costing</li>
+            <li><b>08</b>Full data export</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">Rule: an add-on exists where a third party can change the contract without warning. Later, when a client asks: extra locations, expiry tracking, subcontracting, quotations, post metrics, bulk scheduling, UTM tagging, extra channels.</div>
+    </div>
+  </div>
+  <div class="footer"><span>Proposal · 2026</span><span>10 / 24</span></div>
+</section>
+
+<!-- 11 PRICING -->
+<section class="slide" id="s11">
+  <div class="frame"></div><div class="rail"><span>Pricing</span></div>
+  <div class="content">
+    <div class="topline"><span>TAKTIS Modular System</span><span>Section 11 · Pricing</span></div>
+    <h2 class="title">One-time licence. <span class="accent">No per-seat meter.</span></h2>
+    <div class="body">
+      <div class="prices">
+        <div class="card price">
+          <div class="tier">Starter</div>
+          <div class="amount">Rp 4,9jt<small>Core + 1 module · install included</small></div>
+          <ul>
+            <li>One module, your choice</li>
+            <li>Catalog and party import</li>
+            <li>One training session</li>
+            <li>30 days of support</li>
+          </ul>
+        </div>
+        <div class="card price feat">
+          <div class="tier">Operations · recommended</div>
+          <div class="amount">Rp 9,9jt<small>Core + 3 modules · install included</small></div>
+          <ul>
+            <li>Warehouse, sales, plus one</li>
+            <li>Stock and customer import</li>
+            <li>Two training sessions</li>
+            <li>60 days of support</li>
+          </ul>
+        </div>
+        <div class="card price">
+          <div class="tier">Complete</div>
+          <div class="amount">Rp 16,9jt<small>Core + all 6 modules · install included</small></div>
+          <ul>
+            <li>All six business modules</li>
+            <li>Full data migration</li>
+            <li>Three training sessions</li>
+            <li>90 days of support</li>
+          </ul>
+        </div>
+      </div>
+      <div class="addons">
+        <div><span>Payment gateway</span><b>Rp 3,5jt</b></div>
+        <div><span>Marketplace sync</span><b>Rp 4,5jt</b></div>
+        <div><span>Social auto-publish</span><b>Rp 2,5jt</b></div>
+        <div><span>Segmented broadcast</span><b>Rp 2,5jt</b></div>
+        <div><span>LLM answer mode</span><b>Rp 3,5jt</b></div>
+        <div><span>Returns and refunds</span><b>Rp 2,5jt</b></div>
+        <div><span>Batch costing</span><b>Rp 2jt</b></div>
+        <div><span>Care plan</span><b>Rp 350rb/bln</b></div>
+      </div>
+      <div class="note">Indicative pricing for this proposal, consistent with the published "mulai dari" packages. Final numbers follow the mapping session and are agreed before work starts.</div>
+    </div>
+  </div>
+  <div class="footer"><span>Proposal · 2026</span><span>11 / 24</span></div>
+</section>
+
+<!-- 12 DELIVERY -->
+<section class="slide" id="s12">
+  <div class="frame"></div><div class="rail"><span>Delivery</span></div>
+  <div class="content">
+    <div class="topline"><span>TAKTIS Modular System</span><span>Section 12 · Delivery</span></div>
+    <h2 class="title">Ten weeks from mapping <span class="accent">to a working install.</span></h2>
+    <div class="body">
+      <div class="phases">
+        <div class="phase">
+          <div class="line"></div>
+          <div class="wk">Week 0 · 2 days</div>
+          <h3>Map</h3>
+          <ul>
+            <li>Walk the current process</li>
+            <li>Pick the modules that pay for themselves</li>
+            <li>Fixed quote, signed scope</li>
+          </ul>
+        </div>
+        <div class="phase">
+          <div class="line"></div>
+          <div class="wk">Weeks 1–4</div>
+          <h3>Foundation</h3>
+          <ul>
+            <li>Core: auth, catalog, parties</li>
+            <li>Backup, audit, shell</li>
+            <li>First module live in staging</li>
+          </ul>
+        </div>
+        <div class="phase">
+          <div class="line"></div>
+          <div class="wk">Weeks 5–8</div>
+          <h3>Operations</h3>
+          <ul>
+            <li>Second and third module</li>
+            <li>Stock and customer import</li>
+            <li>Invoice, payment proof, go live</li>
+          </ul>
+        </div>
+        <div class="phase">
+          <div class="line"></div>
+          <div class="wk">Weeks 9–10</div>
+          <h3>Handover</h3>
+          <ul>
+            <li>Training and written SOP</li>
+            <li>Backup drill with the owner</li>
+            <li>30-day support, care plan offer</li>
+          </ul>
+        </div>
+      </div>
+      <div class="team">
+        <div><b>Team</b><span>1 product lead · 1 full-stack engineer · 1 implementer and trainer, part-time</span></div>
+        <div><b>Cadence</b><span>Weekly demo on Friday. Scope changes quoted, never absorbed.</span></div>
+        <div><b>Definition of done</b><span>The owner runs a real order without help.</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Proposal · 2026</span><span>12 / 24</span></div>
+</section>
+
+<!-- 13 TRUST -->
+<section class="slide" id="s13">
+  <div class="frame"></div><div class="rail"><span>Trust</span></div>
+  <div class="content">
+    <div class="topline"><span>TAKTIS Modular System</span><span>Section 13 · Trust</span></div>
+    <div class="body">
+      <div class="trust">
+        <div>
+          <h2 class="big">The client keeps <span>the database.</span></h2>
+          <p class="sub">That sentence is the whole sales argument. Everything below is how we make it true and keep it true.</p>
+        </div>
+        <div>
+          <div class="trow"><div class="n">01</div><div><h3>Self-hosted</h3><p>Runs on the client's VPS. No shared tenancy, no cross-client data, no vendor cloud to trust.</p></div></div>
+          <div class="trow"><div class="n">02</div><div><h3>One database</h3><p>SQLite in WAL mode. One file to copy, one file to restore, no cluster to operate.</p></div></div>
+          <div class="trow"><div class="n">03</div><div><h3>Backups that restore</h3><p>Scheduled snapshot, retention, and a restore drill done with the owner before handover.</p></div></div>
+          <div class="trow"><div class="n">04</div><div><h3>An audit trail</h3><p>Who changed what, when, in every module. Disputes get a record, not a memory contest.</p></div></div>
+          <div class="trow"><div class="n">05</div><div><h3>Exit is a file</h3><p>Per-module CSV plus the raw SQLite database in the base; the full export is an add-on. Leaving costs an afternoon, not a migration project.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Proposal · 2026</span><span>13 / 24</span></div>
+</section>
+
+<!-- 14 STATUS -->
+<section class="slide" id="s14">
+  <div class="frame"></div><div class="rail"><span>Status</span></div>
+  <div class="content">
+    <div class="topline"><span>TAKTIS Modular System</span><span>Section 14 · Current state</span></div>
+    <h2 class="title">The architecture is validated.<br><span class="accent">The product is not built.</span></h2>
+    <p class="lede">This is what the repository contains today, checked at commit c2f2fc1. It is the reason the proposal asks for eight weeks of foundation, not a launch date.</p>
+    <div class="body">
+      <div class="split" style="grid-template-columns:1fr 1fr;gap:52px">
+        <div class="facts">
+          <div class="card fact"><b>1.597</b><div class="lb">Lines of TypeScript</div><p>Core plus six module packages scaffolded, event bus, module registry, and a working health route.</p></div>
+          <div class="card fact warn"><b>0</b><div class="lb">Migrations and auth</div><p>Nothing can be installed for a client yet. There is no login and no schema history.</p></div>
+          <div class="card fact warn"><b>1</b><div class="lb">Blocking build error</div><p>Sales emits an event without grossTotal, so the production image does not build.</p></div>
+          <div class="card fact"><b>0</b><div class="lb">Write paths</div><p>Every module page is read-only. Only /api/health exists.</p></div>
+        </div>
+        <div>
+          <div class="rule" style="border-top:none;padding-top:0"><div class="n">→</div><div><h3>What this means</h3><p>The hard decisions are done: ownership, ports, schema moves, module boundaries. What remains is execution against a known map.</p></div></div>
+          <div class="rule"><div class="n">→</div><div><h3>What it costs to close</h3><p>Roughly eight weeks for Core P0 plus Warehouse and Sales. That work is what the base packages fund.</p></div></div>
+          <div class="rule"><div class="n">→</div><div><h3>What we do not claim</h3><p>No client installs today, no uptime history, no marketplace certification. The deck sells a plan, not a track record.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Proposal · 2026</span><span>14 / 24</span></div>
+</section>
+
+<!-- 15 RISKS -->
+<section class="slide" id="s15">
+  <div class="frame"></div><div class="rail"><span>Risks</span></div>
+  <div class="content">
+    <div class="topline"><span>TAKTIS Modular System</span><span>Section 15 · Risks</span></div>
+    <h2 class="title">Where this breaks, <span class="accent">and what stops it.</span></h2>
+    <div class="body">
+      <table class="risk">
+        <thead><tr><th>Risk</th><th>Impact</th><th>Mitigation</th></tr></thead>
+        <tbody>
+          <tr><td>Module sold without its dependency</td><td><span class="pill">High</span> failed install, refund</td><td>Manifest declares requires. Production refuses to install without Warehouse, with a plain-language message.</td></tr>
+          <tr><td>A provider changes its API</td><td><span class="pill">High</span> broken integration</td><td>Every provider sits behind a Core adapter with a health check. Add-on pricing funds the maintenance.</td></tr>
+          <tr><td>Client server failure or data loss</td><td><span class="pill">High</span> reputation</td><td>Nightly snapshot, retention, and a restore drill before handover. Care plan monitors the backup job.</td></tr>
+          <tr><td>Scope creep per client</td><td><span class="pill">Medium</span> margin collapse</td><td>Fixed feature catalog. Anything outside it becomes a quoted change request, not a favour.</td></tr>
+          <tr><td>WhatsApp policy change</td><td><span class="pill">Medium</span> channel blocked</td><td>Template compliance enforced in Core. Email fallback exists. The client is warned before it happens.</td></tr>
+          <tr><td>Support load outgrows the price</td><td><span class="pill">Medium</span> unprofitable install</td><td>Care plan with capped hours. Add-ons priced by the support they create, not the code they contain.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="footer"><span>Proposal · 2026</span><span>15 / 24</span></div>
+</section>
+
+<!-- 16 NEXT -->
+<section class="slide" id="s16">
+  <div class="frame"></div><div class="rail"><span>Next</span></div>
+  <div class="content">
+    <div class="topline"><span>TAKTIS Modular System</span><span>Section 16 · Next steps</span></div>
+    <h2 class="title">Three decisions, <span class="accent">then we build.</span></h2>
+    <div class="body">
+      <div class="next">
+        <div>
+          <div class="dec"><div class="n">01</div><div><h3>Confirm one business per install</h3><p>Single tenant keeps the schema and the backup simple. It has to be a deliberate decision now, because every table depends on it.</p></div></div>
+          <div class="dec"><div class="n">02</div><div><h3>Choose the first segment</h3><p>F&amp;B retail or small manufacturing. One segment for the first two installs, so the module set and the import format stay stable.</p></div></div>
+          <div class="dec"><div class="n">03</div><div><h3>Approve the price list</h3><p>Base packages, add-ons, and the care plan. Published prices are a promise, so they need your sign-off before the first quote.</p></div></div>
+        </div>
+        <div class="horizon">
+          <div class="hz"><b>30<span>days</span></b><p>Core P0, Warehouse, and a demo the owner can click through with real stock data.</p></div>
+          <div class="hz"><b>60<span>days</span></b><p>Sales, invoice, stock import, and the first end-to-end order from WhatsApp to receipt.</p></div>
+          <div class="hz"><b>90<span>days</span></b><p>First paid install, handover drill, and the care plan live. First case study, live.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Proposal · 2026</span><span>16 / 24</span></div>
+</section>
+
+<!-- 17 CLOSE -->
+<section class="slide" id="s17">
+  <div class="frame"></div><div class="rail"><span>Close</span></div>
+  <div class="content">
+    <img class="logo" src="assets/Logo_Title_Tagline-CpyfREaQ.svg" alt="TAKTIS">
+    <h2>Start with the process<br><span>that hurts most.</span></h2>
+    <p class="sub">One module, one server, one honest price. The rest can wait until the business asks for it.</p>
+    <div class="cta">
+      <span class="btn">Chat via WhatsApp</span>
+      <span class="wa">+62 878 7085 1641</span>
+    </div>
+  </div>
+  <div class="tag">Solusi Operasional Bisnis · taktis.pages.dev</div>
+  <div class="footer"><span>Proposal · December 2026</span><span>17 / 24</span></div>
+</section>
+
+
+<!-- APPENDIX 1 -->
+<section class="slide" id="a1">
+  <div class="frame"></div><div class="rail"><span>Appendix</span></div>
+  <div class="content">
+    <div class="topline"><span>Appendix · Feature inventory</span><span>A1 / 7</span></div>
+    <h2 class="title" style="font-size:46px"><span style="color:#0F766E">CORE</span><span style="color:#CBD5E1"> · </span>Kernel and shell</h2>
+    <div class="invsum"><span><b>20</b> features</span><span><b>4</b> keep</span><span><b>14</b> simplify</span><span><b>2</b> add-on</span><span><b>0</b> later</span></div>
+    <div class="invlegend"><span><b class="v keep">KEEP</b> ships as specified</span><span><b class="v simp">SIMPLIFY</b> narrower build, still usable</span><span><b class="v add">ADD-ON</b> priced separately</span><span><b class="v later">LATER</b> later add-on</span></div>
+    <div class="body" style="padding-top:14px;justify-content:flex-start">
+      <table class="inv">
+        <thead><tr><th>ID</th><th>Feature</th><th>Verdict</th><th>Scope in the base release</th></tr></thead>
+        <tbody>
+          <tr><td class="c-id">CR-01</td><td class="c-feat">Health endpoint</td><td class="c-ver"><span class="v keep">KEEP</span></td><td class="c-note">DB, migration version, modules, worker, integration status</td></tr>
+          <tr><td class="c-id">CR-02</td><td class="c-feat">Authentication</td><td class="c-ver"><span class="v simp">SIMPLIFY</span></td><td class="c-note">No email reset; owner resets via CLI or admin screen</td></tr>
+          <tr><td class="c-id">CR-03</td><td class="c-feat">Users and permissions</td><td class="c-ver"><span class="v simp">SIMPLIFY</span></td><td class="c-note">Two fixed roles, owner and staff; no custom roles</td></tr>
+          <tr><td class="c-id">CR-04</td><td class="c-feat">Business settings</td><td class="c-ver"><span class="v keep">KEEP</span></td><td class="c-note">Identity, currency, tax, timezone, receipt header</td></tr>
+          <tr><td class="c-id">CR-05</td><td class="c-feat">Module install</td><td class="c-ver"><span class="v simp">SIMPLIFY</span></td><td class="c-note">CLI install applies migrations; no installer UI or license server</td></tr>
+          <tr><td class="c-id">CR-06</td><td class="c-feat">Product catalog</td><td class="c-ver"><span class="v simp">SIMPLIFY</span></td><td class="c-note">Drop unit conversions; one base unit per product</td></tr>
+          <tr><td class="c-id">CR-07</td><td class="c-feat">Party directory</td><td class="c-ver"><span class="v simp">SIMPLIFY</span></td><td class="c-note">One free-text address; tags as a text column</td></tr>
+          <tr><td class="c-id">CR-08</td><td class="c-feat">Audit log</td><td class="c-ver"><span class="v simp">SIMPLIFY</span></td><td class="c-note">Append-only entries with filter; no before/after diff</td></tr>
+          <tr><td class="c-id">CR-09</td><td class="c-feat">Outbox</td><td class="c-ver"><span class="v simp">SIMPLIFY</span></td><td class="c-note">CLI replay and dead-letter view; no admin UI</td></tr>
+          <tr><td class="c-id">CR-10</td><td class="c-feat">Scheduler</td><td class="c-ver"><span class="v keep">KEEP</span></td><td class="c-note">Module jobs, lease, run history</td></tr>
+          <tr><td class="c-id">CR-11</td><td class="c-feat">File storage</td><td class="c-ver"><span class="v simp">SIMPLIFY</span></td><td class="c-note">Local volume only; no signed URLs</td></tr>
+          <tr><td class="c-id">CR-12</td><td class="c-feat">Integration credentials</td><td class="c-ver"><span class="v simp">SIMPLIFY</span></td><td class="c-note">Only providers actually sold; one config screen</td></tr>
+          <tr><td class="c-id">CR-13</td><td class="c-feat">Messaging transport</td><td class="c-ver"><span class="v simp">SIMPLIFY</span></td><td class="c-note">WhatsApp only; email and Telegram later</td></tr>
+          <tr><td class="c-id">CR-14</td><td class="c-feat">AI gateway</td><td class="c-ver"><span class="v add">ADD-ON</span></td><td class="c-note">Ships with the LLM add-on; no base feature needs it</td></tr>
+          <tr><td class="c-id">CR-15</td><td class="c-feat">UI shell</td><td class="c-ver"><span class="v keep">KEEP</span></td><td class="c-note">Nav from installed modules, permissions, mobile</td></tr>
+          <tr><td class="c-id">CR-16</td><td class="c-feat">Dashboard</td><td class="c-ver"><span class="v simp">SIMPLIFY</span></td><td class="c-note">Fixed cards per module; no widget registry</td></tr>
+          <tr><td class="c-id">CR-17</td><td class="c-feat">Backup</td><td class="c-ver"><span class="v simp">SIMPLIFY</span></td><td class="c-note">One command plus cron; no UI or retention automation</td></tr>
+          <tr><td class="c-id">CR-18</td><td class="c-feat">Inbound API keys</td><td class="c-ver"><span class="v simp">SIMPLIFY</span></td><td class="c-note">One key per install; module scope checked by path</td></tr>
+          <tr><td class="c-id">CR-19</td><td class="c-feat">Notification center</td><td class="c-ver"><span class="v simp">SIMPLIFY</span></td><td class="c-note">Owner WhatsApp alerts only; no in-app inbox</td></tr>
+          <tr><td class="c-id">CR-20</td><td class="c-feat">Data export</td><td class="c-ver"><span class="v add">ADD-ON</span></td><td class="c-note">SQLite copy plus CSV in MVP; full export later</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="footer"><span>Proposal · 2026</span><span>18 / 24</span></div>
+</section>
+
+<!-- APPENDIX 2 -->
+<section class="slide" id="a2">
+  <div class="frame"></div><div class="rail"><span>Appendix</span></div>
+  <div class="content">
+    <div class="topline"><span>Appendix · Feature inventory</span><span>A2 / 7</span></div>
+    <h2 class="title" style="font-size:46px"><span style="color:#0369A1">01</span><span style="color:#CBD5E1"> · </span>Warehouse & Stock</h2>
+    <div class="invsum"><span><b>12</b> features</span><span><b>6</b> keep</span><span><b>5</b> simplify</span><span><b>0</b> add-on</span><span><b>1</b> later</span></div>
+    <div class="invlegend"><span><b class="v keep">KEEP</b> ships as specified</span><span><b class="v simp">SIMPLIFY</b> narrower build, still usable</span><span><b class="v add">ADD-ON</b> priced separately</span><span><b class="v later">LATER</b> later add-on</span></div>
+    <div class="body" style="padding-top:14px;justify-content:flex-start">
+      <table class="inv">
+        <thead><tr><th>ID</th><th>Feature</th><th>Verdict</th><th>Scope in the base release</th></tr></thead>
+        <tbody>
+          <tr><td class="c-id">WH-01</td><td class="c-feat">Stock level</td><td class="c-ver"><span class="v keep">KEEP</span></td><td class="c-note">On hand, reserved, and available per product and location</td></tr>
+          <tr><td class="c-id">WH-02</td><td class="c-feat">Movement ledger</td><td class="c-ver"><span class="v keep">KEEP</span></td><td class="c-note">Append-only; every change has a source and actor</td></tr>
+          <tr><td class="c-id">WH-03</td><td class="c-feat">Manual adjustment</td><td class="c-ver"><span class="v keep">KEEP</span></td><td class="c-note">Reason code required; writes a movement</td></tr>
+          <tr><td class="c-id">WH-04</td><td class="c-feat">Stock opname</td><td class="c-ver"><span class="v simp">SIMPLIFY</span></td><td class="c-note">CSV count and variance; no session workflow or approvals</td></tr>
+          <tr><td class="c-id">WH-05</td><td class="c-feat">Low-stock alert</td><td class="c-ver"><span class="v keep">KEEP</span></td><td class="c-note">Fires once on crossing; re-arms after restock</td></tr>
+          <tr><td class="c-id">WH-06</td><td class="c-feat">Reservation</td><td class="c-ver"><span class="v simp">SIMPLIFY</span></td><td class="c-note">Manual release only; no expiry job</td></tr>
+          <tr><td class="c-id">WH-07</td><td class="c-feat">Availability read</td><td class="c-ver"><span class="v keep">KEEP</span></td><td class="c-note">StockPort returns on hand, reserved, available</td></tr>
+          <tr><td class="c-id">WH-08</td><td class="c-feat">CSV import</td><td class="c-ver"><span class="v keep">KEEP</span></td><td class="c-note">Opening stock by SKU; per-row errors; idempotent</td></tr>
+          <tr><td class="c-id">WH-09</td><td class="c-feat">Supplier stock-in</td><td class="c-ver"><span class="v simp">SIMPLIFY</span></td><td class="c-note">Stock-in form with supplier and reference; no PO lifecycle</td></tr>
+          <tr><td class="c-id">WH-10</td><td class="c-feat">Valuation report</td><td class="c-ver"><span class="v simp">SIMPLIFY</span></td><td class="c-note">Quantity, HPP, value, CSV; no charts</td></tr>
+          <tr><td class="c-id">WH-11</td><td class="c-feat">Barcode labels</td><td class="c-ver"><span class="v simp">SIMPLIFY</span></td><td class="c-note">Scan input stays; label printing removed</td></tr>
+          <tr class="later"><td class="c-id">WH-12</td><td class="c-feat">Expiry tracking</td><td class="c-ver"><span class="v later">LATER</span></td><td class="c-note">Later add-on; standard stock works for non-perishables</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="footer"><span>Proposal · 2026</span><span>19 / 24</span></div>
+</section>
+
+<!-- APPENDIX 3 -->
+<section class="slide" id="a3">
+  <div class="frame"></div><div class="rail"><span>Appendix</span></div>
+  <div class="content">
+    <div class="topline"><span>Appendix · Feature inventory</span><span>A3 / 7</span></div>
+    <h2 class="title" style="font-size:46px"><span style="color:#4338CA">02</span><span style="color:#CBD5E1"> · </span>Production & Assembly</h2>
+    <div class="invsum"><span><b>11</b> features</span><span><b>4</b> keep</span><span><b>3</b> simplify</span><span><b>1</b> add-on</span><span><b>3</b> later</span></div>
+    <div class="invlegend"><span><b class="v keep">KEEP</b> ships as specified</span><span><b class="v simp">SIMPLIFY</b> narrower build, still usable</span><span><b class="v add">ADD-ON</b> priced separately</span><span><b class="v later">LATER</b> later add-on</span></div>
+    <div class="body" style="padding-top:14px;justify-content:flex-start">
+      <table class="inv">
+        <thead><tr><th>ID</th><th>Feature</th><th>Verdict</th><th>Scope in the base release</th></tr></thead>
+        <tbody>
+          <tr><td class="c-id">PR-01</td><td class="c-feat">Batch creation</td><td class="c-ver"><span class="v keep">KEEP</span></td><td class="c-note">Batch code, output, target qty, due date, assignee</td></tr>
+          <tr><td class="c-id">PR-02</td><td class="c-feat">BOM</td><td class="c-ver"><span class="v simp">SIMPLIFY</span></td><td class="c-note">One active BOM per product; no versions</td></tr>
+          <tr><td class="c-id">PR-03</td><td class="c-feat">Material reservation</td><td class="c-ver"><span class="v keep">KEEP</span></td><td class="c-note">Reserve planned materials in the start transaction</td></tr>
+          <tr><td class="c-id">PR-04</td><td class="c-feat">Stage pipeline</td><td class="c-ver"><span class="v keep">KEEP</span></td><td class="c-note">Five stages; every transition logged</td></tr>
+          <tr><td class="c-id">PR-05</td><td class="c-feat">Output intake</td><td class="c-ver"><span class="v keep">KEEP</span></td><td class="c-note">Consume materials and receive output exactly once</td></tr>
+          <tr><td class="c-id">PR-06</td><td class="c-feat">Batch costing</td><td class="c-ver"><span class="v add">ADD-ON</span></td><td class="c-note">Margin already comes from Sales; costing later</td></tr>
+          <tr><td class="c-id">PR-07</td><td class="c-feat">Kanban board</td><td class="c-ver"><span class="v simp">SIMPLIFY</span></td><td class="c-note">List grouped by stage with buttons; no drag board</td></tr>
+          <tr><td class="c-id">PR-08</td><td class="c-feat">Yield and scrap</td><td class="c-ver"><span class="v simp">SIMPLIFY</span></td><td class="c-note">One actual output field; no variance analytics</td></tr>
+          <tr class="later"><td class="c-id">PR-09</td><td class="c-feat">Stage attachments</td><td class="c-ver"><span class="v later">LATER</span></td><td class="c-note">Notes cover instructions; no attachments</td></tr>
+          <tr class="later"><td class="c-id">PR-10</td><td class="c-feat">Production calendar</td><td class="c-ver"><span class="v later">LATER</span></td><td class="c-note">Due dates show load; no capacity view</td></tr>
+          <tr class="later"><td class="c-id">PR-11</td><td class="c-feat">Subcontract</td><td class="c-ver"><span class="v later">LATER</span></td><td class="c-note">In-house production is the target client</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="footer"><span>Proposal · 2026</span><span>20 / 24</span></div>
+</section>
+
+<!-- APPENDIX 4 -->
+<section class="slide" id="a4">
+  <div class="frame"></div><div class="rail"><span>Appendix</span></div>
+  <div class="content">
+    <div class="topline"><span>Appendix · Feature inventory</span><span>A4 / 7</span></div>
+    <h2 class="title" style="font-size:46px"><span style="color:#B45309">04</span><span style="color:#CBD5E1"> · </span>Sales & Orders</h2>
+    <div class="invsum"><span><b>14</b> features</span><span><b>6</b> keep</span><span><b>4</b> simplify</span><span><b>3</b> add-on</span><span><b>1</b> later</span></div>
+    <div class="invlegend"><span><b class="v keep">KEEP</b> ships as specified</span><span><b class="v simp">SIMPLIFY</b> narrower build, still usable</span><span><b class="v add">ADD-ON</b> priced separately</span><span><b class="v later">LATER</b> later add-on</span></div>
+    <div class="body" style="padding-top:14px;justify-content:flex-start">
+      <table class="inv">
+        <thead><tr><th>ID</th><th>Feature</th><th>Verdict</th><th>Scope in the base release</th></tr></thead>
+        <tbody>
+          <tr><td class="c-id">SL-01</td><td class="c-feat">Order creation</td><td class="c-ver"><span class="v keep">KEEP</span></td><td class="c-note">Party, products, qty, price override, discount, draft</td></tr>
+          <tr><td class="c-id">SL-02</td><td class="c-feat">Order status</td><td class="c-ver"><span class="v simp">SIMPLIFY</span></td><td class="c-note">draft, confirmed, paid, fulfilled, cancelled; no returned state</td></tr>
+          <tr><td class="c-id">SL-03</td><td class="c-feat">Stock check and reservation</td><td class="c-ver"><span class="v keep">KEEP</span></td><td class="c-note">Reserve on confirm in one transaction; typed conflict</td></tr>
+          <tr><td class="c-id">SL-04</td><td class="c-feat">HPP and margin snapshot</td><td class="c-ver"><span class="v keep">KEEP</span></td><td class="c-note">Price and HPP snapshot; historical margin never changes</td></tr>
+          <tr><td class="c-id">SL-05</td><td class="c-feat">Channel and fee</td><td class="c-ver"><span class="v keep">KEEP</span></td><td class="c-note">Fee stored as an amount, not only a percent</td></tr>
+          <tr><td class="c-id">SL-06</td><td class="c-feat">Payment records</td><td class="c-ver"><span class="v keep">KEEP</span></td><td class="c-note">Manual transfer, proof upload, amount, date, status</td></tr>
+          <tr><td class="c-id">SL-07</td><td class="c-feat">Payment gateway</td><td class="c-ver"><span class="v add">ADD-ON</span></td><td class="c-note">Manual transfer is the default; gateway priced separately</td></tr>
+          <tr><td class="c-id">SL-08</td><td class="c-feat">Invoice</td><td class="c-ver"><span class="v simp">SIMPLIFY</span></td><td class="c-note">Print CSS only; no PDF service</td></tr>
+          <tr><td class="c-id">SL-09</td><td class="c-feat">Returns</td><td class="c-ver"><span class="v add">ADD-ON</span></td><td class="c-note">Cancel plus a manual stock adjustment covers the case</td></tr>
+          <tr><td class="c-id">SL-10</td><td class="c-feat">Reports</td><td class="c-ver"><span class="v simp">SIMPLIFY</span></td><td class="c-note">One list with totals and CSV; no charts</td></tr>
+          <tr><td class="c-id">SL-11</td><td class="c-feat">Marketplace ingestion</td><td class="c-ver"><span class="v add">ADD-ON</span></td><td class="c-note">Manual entry or CSV import in the base</td></tr>
+          <tr><td class="c-id">SL-12</td><td class="c-feat">Order read port</td><td class="c-ver"><span class="v keep">KEEP</span></td><td class="c-note">Status, paid flag, total, timestamps for chatbot and CRM</td></tr>
+          <tr class="later"><td class="c-id">SL-13</td><td class="c-feat">Quotations</td><td class="c-ver"><span class="v later">LATER</span></td><td class="c-note">Direct orders cover the target client</td></tr>
+          <tr><td class="c-id">SL-14</td><td class="c-feat">Shipments</td><td class="c-ver"><span class="v simp">SIMPLIFY</span></td><td class="c-note">One tracking number field; no courier API</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="footer"><span>Proposal · 2026</span><span>21 / 24</span></div>
+</section>
+
+<!-- APPENDIX 5 -->
+<section class="slide" id="a5">
+  <div class="frame"></div><div class="rail"><span>Appendix</span></div>
+  <div class="content">
+    <div class="topline"><span>Appendix · Feature inventory</span><span>A5 / 7</span></div>
+    <h2 class="title" style="font-size:46px"><span style="color:#047857">05</span><span style="color:#CBD5E1"> · </span>Content Automation</h2>
+    <div class="invsum"><span><b>12</b> features</span><span><b>5</b> keep</span><span><b>1</b> simplify</span><span><b>3</b> add-on</span><span><b>3</b> later</span></div>
+    <div class="invlegend"><span><b class="v keep">KEEP</b> ships as specified</span><span><b class="v simp">SIMPLIFY</b> narrower build, still usable</span><span><b class="v add">ADD-ON</b> priced separately</span><span><b class="v later">LATER</b> later add-on</span></div>
+    <div class="body" style="padding-top:14px;justify-content:flex-start">
+      <table class="inv">
+        <thead><tr><th>ID</th><th>Feature</th><th>Verdict</th><th>Scope in the base release</th></tr></thead>
+        <tbody>
+          <tr><td class="c-id">CT-01</td><td class="c-feat">Campaign</td><td class="c-ver"><span class="v keep">KEEP</span></td><td class="c-note">Name, objective, period; groups posts</td></tr>
+          <tr><td class="c-id">CT-02</td><td class="c-feat">Post</td><td class="c-ver"><span class="v keep">KEEP</span></td><td class="c-note">Caption, media, platform, scheduled time</td></tr>
+          <tr><td class="c-id">CT-03</td><td class="c-feat">Calendar</td><td class="c-ver"><span class="v keep">KEEP</span></td><td class="c-note">Month and week view, Asia/Jakarta</td></tr>
+          <tr><td class="c-id">CT-04</td><td class="c-feat">Approval</td><td class="c-ver"><span class="v keep">KEEP</span></td><td class="c-note">Draft, review, approved; only approved publishes</td></tr>
+          <tr><td class="c-id">CT-05</td><td class="c-feat">Auto-publish</td><td class="c-ver"><span class="v add">ADD-ON</span></td><td class="c-note">Base plans, approves, and reminds; staff posts</td></tr>
+          <tr><td class="c-id">CT-06</td><td class="c-feat">Publish retry</td><td class="c-ver"><span class="v add">ADD-ON</span></td><td class="c-note">Moot until auto-publish exists</td></tr>
+          <tr><td class="c-id">CT-07</td><td class="c-feat">Asset library</td><td class="c-ver"><span class="v keep">KEEP</span></td><td class="c-note">Upload, tag, alt text, reuse across posts</td></tr>
+          <tr><td class="c-id">CT-08</td><td class="c-feat">AI caption</td><td class="c-ver"><span class="v add">ADD-ON</span></td><td class="c-note">Ships with the AI gateway; staff write captions</td></tr>
+          <tr class="later"><td class="c-id">CT-09</td><td class="c-feat">Post metrics</td><td class="c-ver"><span class="v later">LATER</span></td><td class="c-note">Platform analytics are better and free</td></tr>
+          <tr><td class="c-id">CT-10</td><td class="c-feat">Templates</td><td class="c-ver"><span class="v simp">SIMPLIFY</span></td><td class="c-note">Duplicate a post; no template library</td></tr>
+          <tr class="later"><td class="c-id">CT-11</td><td class="c-feat">Bulk scheduling</td><td class="c-ver"><span class="v later">LATER</span></td><td class="c-note">One post at a time is enough</td></tr>
+          <tr class="later"><td class="c-id">CT-12</td><td class="c-feat">UTM tagging</td><td class="c-ver"><span class="v later">LATER</span></td><td class="c-note">No attribution claim without Sales integration</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="footer"><span>Proposal · 2026</span><span>22 / 24</span></div>
+</section>
+
+<!-- APPENDIX 6 -->
+<section class="slide" id="a6">
+  <div class="frame"></div><div class="rail"><span>Appendix</span></div>
+  <div class="content">
+    <div class="topline"><span>Appendix · Feature inventory</span><span>A6 / 7</span></div>
+    <h2 class="title" style="font-size:46px"><span style="color:#6D28D9">06</span><span style="color:#CBD5E1"> · </span>CRM & Database</h2>
+    <div class="invsum"><span><b>11</b> features</span><span><b>6</b> keep</span><span><b>4</b> simplify</span><span><b>1</b> add-on</span><span><b>0</b> later</span></div>
+    <div class="invlegend"><span><b class="v keep">KEEP</b> ships as specified</span><span><b class="v simp">SIMPLIFY</b> narrower build, still usable</span><span><b class="v add">ADD-ON</b> priced separately</span><span><b class="v later">LATER</b> later add-on</span></div>
+    <div class="body" style="padding-top:14px;justify-content:flex-start">
+      <table class="inv">
+        <thead><tr><th>ID</th><th>Feature</th><th>Verdict</th><th>Scope in the base release</th></tr></thead>
+        <tbody>
+          <tr><td class="c-id">CM-01</td><td class="c-feat">Profile extension</td><td class="c-ver"><span class="v keep">KEEP</span></td><td class="c-note">Stage, source, notes, birthday, tags</td></tr>
+          <tr><td class="c-id">CM-02</td><td class="c-feat">Interaction log</td><td class="c-ver"><span class="v keep">KEEP</span></td><td class="c-note">Channel, direction, summary, source id, deduped</td></tr>
+          <tr><td class="c-id">CM-03</td><td class="c-feat">Dedupe and merge</td><td class="c-ver"><span class="v simp">SIMPLIFY</span></td><td class="c-note">Duplicate warning and manual merge; no auto engine</td></tr>
+          <tr><td class="c-id">CM-04</td><td class="c-feat">Pipeline</td><td class="c-ver"><span class="v keep">KEEP</span></td><td class="c-note">Lead to churned; manual moves with a reason</td></tr>
+          <tr><td class="c-id">CM-05</td><td class="c-feat">Tasks and reminders</td><td class="c-ver"><span class="v keep">KEEP</span></td><td class="c-note">Due date, assignee, notification</td></tr>
+          <tr><td class="c-id">CM-06</td><td class="c-feat">Segments</td><td class="c-ver"><span class="v simp">SIMPLIFY</span></td><td class="c-note">Fixed filters: stage, last order, tag, spend</td></tr>
+          <tr><td class="c-id">CM-07</td><td class="c-feat">Timeline</td><td class="c-ver"><span class="v keep">KEEP</span></td><td class="c-note">Orders, conversations, interactions merged by time</td></tr>
+          <tr><td class="c-id">CM-08</td><td class="c-feat">LTV and RFM</td><td class="c-ver"><span class="v simp">SIMPLIFY</span></td><td class="c-note">Total spend and order count; no RFM recompute</td></tr>
+          <tr><td class="c-id">CM-09</td><td class="c-feat">Contact import</td><td class="c-ver"><span class="v keep">KEEP</span></td><td class="c-note">CSV, normalize, dry run, per-row errors</td></tr>
+          <tr><td class="c-id">CM-10</td><td class="c-feat">Broadcast</td><td class="c-ver"><span class="v add">ADD-ON</span></td><td class="c-note">Base tracks and reminds; no segmented broadcast</td></tr>
+          <tr><td class="c-id">CM-11</td><td class="c-feat">Consent</td><td class="c-ver"><span class="v simp">SIMPLIFY</span></td><td class="c-note">One do-not-contact flag per party</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="footer"><span>Proposal · 2026</span><span>23 / 24</span></div>
+</section>
+
+<!-- APPENDIX 7 -->
+<section class="slide" id="a7">
+  <div class="frame"></div><div class="rail"><span>Appendix</span></div>
+  <div class="content">
+    <div class="topline"><span>Appendix · Feature inventory</span><span>A7 / 7</span></div>
+    <h2 class="title" style="font-size:46px"><span style="color:#BE123C">07</span><span style="color:#CBD5E1"> · </span>AI Chatbot & Service</h2>
+    <div class="invsum"><span><b>12</b> features</span><span><b>7</b> keep</span><span><b>3</b> simplify</span><span><b>1</b> add-on</span><span><b>1</b> later</span></div>
+    <div class="invlegend"><span><b class="v keep">KEEP</b> ships as specified</span><span><b class="v simp">SIMPLIFY</b> narrower build, still usable</span><span><b class="v add">ADD-ON</b> priced separately</span><span><b class="v later">LATER</b> later add-on</span></div>
+    <div class="body" style="padding-top:14px;justify-content:flex-start">
+      <table class="inv">
+        <thead><tr><th>ID</th><th>Feature</th><th>Verdict</th><th>Scope in the base release</th></tr></thead>
+        <tbody>
+          <tr><td class="c-id">CB-01</td><td class="c-feat">WhatsApp channel</td><td class="c-ver"><span class="v keep">KEEP</span></td><td class="c-note">Connect a number, verify webhook, dedupe messages</td></tr>
+          <tr><td class="c-id">CB-02</td><td class="c-feat">Conversation threads</td><td class="c-ver"><span class="v keep">KEEP</span></td><td class="c-note">One thread per handle and channel</td></tr>
+          <tr><td class="c-id">CB-03</td><td class="c-feat">Message and reply</td><td class="c-ver"><span class="v keep">KEEP</span></td><td class="c-note">24-hour window enforced; template outside it</td></tr>
+          <tr><td class="c-id">CB-04</td><td class="c-feat">FAQ knowledge base</td><td class="c-ver"><span class="v keep">KEEP</span></td><td class="c-note">Patterns, variants, fuzzy match, test screen</td></tr>
+          <tr><td class="c-id">CB-05</td><td class="c-feat">Business-data answers</td><td class="c-ver"><span class="v simp">SIMPLIFY</span></td><td class="c-note">Order status and hours in MVP; stock optional</td></tr>
+          <tr><td class="c-id">CB-06</td><td class="c-feat">Handoff</td><td class="c-ver"><span class="v simp">SIMPLIFY</span></td><td class="c-note">Unassigned queue plus owner alert; no SLA timer</td></tr>
+          <tr><td class="c-id">CB-07</td><td class="c-feat">Canned replies</td><td class="c-ver"><span class="v keep">KEEP</span></td><td class="c-note">Shortcut expands in the composer</td></tr>
+          <tr><td class="c-id">CB-08</td><td class="c-feat">Unknown capture</td><td class="c-ver"><span class="v keep">KEEP</span></td><td class="c-note">Unmatched questions stored; one click to FAQ</td></tr>
+          <tr><td class="c-id">CB-09</td><td class="c-feat">LLM answers</td><td class="c-ver"><span class="v add">ADD-ON</span></td><td class="c-note">Keyword FAQ and handoff answer the repeats</td></tr>
+          <tr class="later"><td class="c-id">CB-10</td><td class="c-feat">Extra channels</td><td class="c-ver"><span class="v later">LATER</span></td><td class="c-note">WhatsApp is where the customers are</td></tr>
+          <tr><td class="c-id">CB-11</td><td class="c-feat">Analytics</td><td class="c-ver"><span class="v simp">SIMPLIFY</span></td><td class="c-note">Counts on the inbox header; no analytics screen</td></tr>
+          <tr><td class="c-id">CB-12</td><td class="c-feat">Abuse handling</td><td class="c-ver"><span class="v keep">KEEP</span></td><td class="c-note">Per-conversation rate limit and block log</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="footer"><span>Proposal · 2026</span><span>24 / 24</span></div>
+</section>
+
+</main>
+<div id="ui">
+  <div id="bar"><i></i></div>
+  <div id="hud">
+    <div class="hudpill">
+      <div class="meta"><span id="sec">Cover</span><span id="cnt">01 / 24</span></div>
+      <button class="hbtn" id="bPrev" type="button" aria-label="Previous slide" title="Previous (left arrow)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button class="hbtn" id="bNext" type="button" aria-label="Next slide" title="Next (right arrow)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+      <button class="hbtn" id="bGrid" type="button" aria-label="Slide overview" title="Overview (O)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </button>
+      <button class="hbtn" id="bFull" type="button" aria-label="Toggle fullscreen" title="Fullscreen (F)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="overview" aria-hidden="true">
+  <div class="ovhead"><h2>All slides</h2><p>24 slides · click to jump · Esc to close</p></div>
+  <div class="ovgrid" id="ovgrid"></div>
+</div>
+
+<div id="help" aria-hidden="true">
+  <div class="helpbox">
+    <h3>Controls</h3>
+    <dl>
+      <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Previous / next slide</dd>
+      <dt><kbd>Space</kbd></dt><dd>Next slide</dd>
+      <dt><kbd>O</kbd></dt><dd>Slide overview</dd>
+      <dt><kbd>F</kbd></dt><dd>Fullscreen</dd>
+      <dt><kbd>R</kbd></dt><dd>Replay the build on this slide</dd>
+      <dt><kbd>Home</kbd> <kbd>End</kbd></dt><dd>First / last slide</dd>
+      <dt><kbd>1</kbd> <kbd>9</kbd></dt><dd>Jump to slide</dd>
+      <dt><kbd>?</kbd></dt><dd>This help</dd>
+    </dl>
+  </div>
+</div>
+<script>
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var qs = location.search;
+  var isAudit = /[?&]audit\b/.test(qs);
+  var isPrint = /[?&](print|audit)\b/.test(qs);
+  var isTest = /[?&]selftest\b/.test(qs);
+  if (isAudit) root.classList.add('audit');
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var total = slides.length;
+  var cur = -1;
+  var seen = Object.create(null);
+  var overviewOn = false;
+  var helpOn = false;
+  var wheelLock = 0;
+  var hudTimer = null;
+  var touchX = null;
+  var hideTimers = Object.create(null);
+
+  var el = {
+    deck: document.getElementById('deck'),
+    sec: document.getElementById('sec'),
+    cnt: document.getElementById('cnt'),
+    bar: document.querySelector('#bar i'),
+    overview: document.getElementById('overview'),
+    ovgrid: document.getElementById('ovgrid'),
+    help: document.getElementById('help')
+  };
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function clamp(n) { return Math.max(0, Math.min(total - 1, n)); }
+
+  function fit() {
+    if (root.classList.contains('audit')) return;
+    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    root.style.setProperty('--s', Math.max(0.15, s).toFixed(4));
+  }
+
+  /* ---------------- build (entrance) ---------------- */
+  function build(slide) {
+    var els = [];
+    Array.prototype.forEach.call(slide.querySelectorAll('.content > *'), function (node) {
+      if (node.classList.contains('body')) {
+        Array.prototype.forEach.call(node.children, function (child) { els.push(child); });
+      } else {
+        els.push(node);
+      }
+    });
+    var hero = slide.querySelector('.hero');
+    if (hero) els.unshift(hero);
+
+    var anims = [];
+    els.forEach(function (node, i) {
+      var deco = node.classList.contains('hero');
+      var delay = reduce ? 0 : 70 + Math.min(i, 5) * 55;
+      anims.push(node.animate(
+        [
+          { opacity: 0, transform: (reduce || deco) ? 'none' : 'translate3d(0,18px,0)' },
+          { opacity: 1, transform: 'none' }
+        ],
+        {
+          duration: reduce ? 160 : 420,
+          delay: delay,
+          easing: 'cubic-bezier(.23,1,.32,1)',
+          fill: 'backwards'
+        }
+      ));
+    });
+
+    // Fail-safe: if the animation engine stalls, the slide must still become readable.
+    window.setTimeout(function () {
+      anims.forEach(function (a) {
+        try { if (a.playState !== 'finished' && a.playState !== 'idle') a.finish(); } catch (e) {}
+      });
+    }, 1100);
+  }
+
+  /* ---------------- navigation ---------------- */
+  function go(i, dir, opts) {
+    opts = opts || {};
+    i = clamp(i);
+    if (i === cur && !opts.force) return;
+
+    var from = cur >= 0 ? slides[cur] : null;
+    var to = slides[i];
+    var d = dir || (i > cur ? 1 : -1);
+
+    if (from && from !== to) {
+      from.getAnimations({ subtree: true }).forEach(function (a) { a.cancel(); });
+      if (hideTimers[cur]) { window.clearTimeout(hideTimers[cur]); delete hideTimers[cur]; }
+      from.style.visibility = 'visible';
+      if (!reduce) from.style.setProperty('--tx', (d > 0 ? -44 : 44) + 'px');
+      from.classList.remove('is-active');
+      hideTimers[cur] = window.setTimeout((function (node, key) {
+        return function () {
+          node.style.visibility = '';
+          delete hideTimers[key];
+        };
+      })(from, cur), 430);
+    }
+
+    if (to) {
+      if (hideTimers[i]) { window.clearTimeout(hideTimers[i]); delete hideTimers[i]; }
+      to.getAnimations({ subtree: true }).forEach(function (a) { a.cancel(); });
+      to.style.visibility = '';
+      if (!reduce) to.style.setProperty('--tx', (d > 0 ? 56 : -56) + 'px');
+      void to.offsetWidth;
+      to.classList.add('is-active');
+      if (!isPrint && (!seen[i] || opts.replay)) {
+        seen[i] = true;
+        build(to);
+      }
+    }
+
+    cur = i;
+    update();
+  }
+
+  function next() { go(cur + 1, 1); }
+  function prev() { go(cur - 1, -1); }
+
+  /* ---------------- chrome ---------------- */
+  function labelFor(slide, i) {
+    var rail = slide.querySelector('.rail span');
+    var label = rail ? rail.textContent.trim() : '';
+    if (!label) {
+      var top = slide.querySelector('.topline span:last-child');
+      if (top) label = top.textContent.replace(/^section\s*\d+\s*[·:]\s*/i, '').trim();
+    }
+    if (!label) label = i === 0 ? 'Cover' : (i === total - 1 ? 'Close' : '');
+    return label;
+  }
+
+  function update() {
+    var slide = slides[cur];
+    if (!slide) return;
+
+    if (el.sec) el.sec.textContent = labelFor(slide, cur).toUpperCase();
+    if (el.cnt) el.cnt.textContent = pad(cur + 1) + ' / ' + pad(total);
+    if (el.bar) el.bar.style.width = ((cur + 1) / total * 100).toFixed(3) + '%';
+
+    try { history.replaceState(null, '', '#' + (cur + 1)); } catch (e) {}
+
+    Array.prototype.forEach.call(document.querySelectorAll('.ovcard'), function (card, j) {
+      card.classList.toggle('cur', j === cur);
+    });
+    if (overviewOn) {
+      var active = document.querySelector('.ovcard.cur');
+      if (active) active.scrollIntoView({ block: 'nearest' });
+    }
+  }
+
+  /* ---------------- overview ---------------- */
+  function buildOverview() {
+    if (!el.ovgrid) return;
+    var frag = document.createDocumentFragment();
+    slides.forEach(function (slide, i) {
+      var head = slide.querySelector('h1, h2');
+      var title = head ? head.textContent.replace(/\s+/g, ' ').trim() : '';
+      var card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'ovcard';
+      card.setAttribute('data-i', String(i));
+
+      var num = document.createElement('span');
+      num.className = 'ovnum';
+      num.textContent = pad(i + 1);
+
+      var sec = document.createElement('span');
+      sec.className = 'ovsec';
+      sec.textContent = labelFor(slide, i);
+
+      var ti = document.createElement('span');
+      ti.className = 'ovtitle';
+      ti.textContent = title;
+
+      card.appendChild(num);
+      card.appendChild(sec);
+      card.appendChild(ti);
+      card.addEventListener('click', function () {
+        closeOverlays();
+        go(i);
+      });
+      frag.appendChild(card);
+    });
+    el.ovgrid.appendChild(frag);
+
+    var note = document.querySelector('.ovhead p');
+    if (note) note.textContent = total + ' slides · click to jump · Esc to close';
+  }
+
+  function toggleOverview() {
+    if (helpOn) { closeOverlays(); return; }
+    overviewOn = !overviewOn;
+    if (el.overview) {
+      el.overview.classList.toggle('on', overviewOn);
+      el.overview.setAttribute('aria-hidden', overviewOn ? 'false' : 'true');
+    }
+    if (overviewOn) {
+      var active = document.querySelector('.ovcard.cur');
+      if (active) active.scrollIntoView({ block: 'center' });
+    }
+  }
+
+  function toggleHelp() {
+    if (overviewOn) { closeOverlays(); return; }
+    helpOn = !helpOn;
+    if (el.help) {
+      el.help.classList.toggle('on', helpOn);
+      el.help.setAttribute('aria-hidden', helpOn ? 'false' : 'true');
+    }
+  }
+
+  function closeOverlays() {
+    overviewOn = false;
+    helpOn = false;
+    if (el.overview) {
+      el.overview.classList.remove('on');
+      el.overview.setAttribute('aria-hidden', 'true');
+    }
+    if (el.help) {
+      el.help.classList.remove('on');
+      el.help.setAttribute('aria-hidden', 'true');
+    }
+  }
+
+  function toggleFull() {
+    if (!document.fullscreenElement) {
+      var req = root.requestFullscreen || root.webkitRequestFullscreen;
+      if (req) req.call(root).catch(function () {});
+    } else if (document.exitFullscreen) {
+      document.exitFullscreen();
+    }
+  }
+
+  /* ---------------- hud autohide ---------------- */
+  function poke() {
+    document.body.classList.add('hud');
+    if (hudTimer) window.clearTimeout(hudTimer);
+    hudTimer = window.setTimeout(function () {
+      document.body.classList.remove('hud');
+    }, 2800);
+  }
+
+  /* ---------------- appendix filter ---------------- */
+  function wireFilters() {
+    Array.prototype.forEach.call(document.querySelectorAll('table.inv'), function (table) {
+      var slide = table.closest('.slide');
+      var legend = slide ? slide.querySelector('.invlegend') : null;
+      if (!legend) return;
+
+      Array.prototype.forEach.call(table.querySelectorAll('tbody tr'), function (row) {
+        var pill = row.querySelector('.v');
+        if (pill) row.setAttribute('data-v', pill.textContent.trim());
+      });
+
+      Array.prototype.forEach.call(legend.querySelectorAll('span'), function (chip) {
+        var pill = chip.querySelector('.v');
+        if (!pill) return;
+        var key = pill.textContent.trim();
+        chip.setAttribute('role', 'button');
+        chip.setAttribute('tabindex', '0');
+        chip.setAttribute('aria-pressed', 'false');
+
+        function toggle() {
+          var on = table.getAttribute('data-filter') === key;
+          if (on) {
+            table.removeAttribute('data-filter');
+            chip.setAttribute('aria-pressed', 'false');
+            Array.prototype.forEach.call(table.querySelectorAll('tbody tr'), function (r) {
+              r.classList.remove('miss');
+            });
+          } else {
+            table.setAttribute('data-filter', key);
+            Array.prototype.forEach.call(legend.querySelectorAll('span'), function (other) {
+              other.setAttribute('aria-pressed', other === chip ? 'true' : 'false');
+            });
+            Array.prototype.forEach.call(table.querySelectorAll('tbody tr'), function (r) {
+              r.classList.toggle('miss', r.getAttribute('data-v') !== key);
+            });
+          }
+        }
+
+        chip.addEventListener('click', toggle);
+        chip.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+        });
+      });
+    });
+  }
+
+  /* ---------------- input ---------------- */
+  function wireKeys() {
+    window.addEventListener('keydown', function (e) {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      var k = e.key;
+
+      if (k === 'Escape') {
+        e.preventDefault();
+        closeOverlays();
+        return;
+      }
+      if (k === '?' || k === '/') {
+        e.preventDefault();
+        toggleHelp();
+        return;
+      }
+      if (k === 'o' || k === 'O') {
+        e.preventDefault();
+        toggleOverview();
+        return;
+      }
+      if (k === 'f' || k === 'F') {
+        e.preventDefault();
+        toggleFull();
+        return;
+      }
+      if (k === 'r' || k === 'R') {
+        e.preventDefault();
+        go(cur, 1, { replay: true, force: true });
+        return;
+      }
+      if (k === 'Home') { e.preventDefault(); go(0); return; }
+      if (k === 'End') { e.preventDefault(); go(total - 1); return; }
+
+      if (/^[1-9]$/.test(k)) {
+        e.preventDefault();
+        go(parseInt(k, 10) - 1);
+        return;
+      }
+
+      if (k === 'ArrowRight' || k === 'ArrowDown' || k === ' ' || k === 'PageDown' || k === 'Enter') {
+        e.preventDefault();
+        next();
+        return;
+      }
+      if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === 'Backspace') {
+        e.preventDefault();
+        prev();
+      }
+    });
+  }
+
+  function wirePointer() {
+    var stage = document.getElementById('stage') || document.body;
+
+    stage.addEventListener('click', function (e) {
+      if (overviewOn || helpOn) return;
+      if (e.target.closest('a,button,table,.invlegend,.ovcard,input,select,textarea,label')) return;
+      var ratio = e.clientX / window.innerWidth;
+      if (ratio > 0.68) next();
+      else if (ratio < 0.32) prev();
+    });
+
+    window.addEventListener('wheel', function (e) {
+      if (overviewOn || helpOn) return;
+      var now = Date.now();
+      if (now < wheelLock) return;
+      if (Math.abs(e.deltaY) < 26) return;
+      wheelLock = now + 620;
+      if (e.deltaY > 0) next(); else prev();
+    }, { passive: true });
+
+    stage.addEventListener('touchstart', function (e) {
+      if (e.touches.length === 1) touchX = e.touches[0].clientX;
+    }, { passive: true });
+
+    stage.addEventListener('touchend', function (e) {
+      if (touchX === null) return;
+      var end = e.changedTouches[0].clientX;
+      var dx = end - touchX;
+      touchX = null;
+      if (Math.abs(dx) < 44) return;
+      if (dx < 0) next(); else prev();
+    }, { passive: true });
+
+    window.addEventListener('mousemove', poke);
+    window.addEventListener('keydown', poke);
+    window.addEventListener('touchstart', poke, { passive: true });
+
+    var pill = document.querySelector('.hudpill');
+    if (pill) {
+      pill.addEventListener('mouseenter', function () {
+        if (hudTimer) window.clearTimeout(hudTimer);
+        document.body.classList.add('hud');
+      });
+    }
+    if (window.matchMedia('(hover:none)').matches) {
+      document.body.classList.add('hud');
+      hudTimer = window.setTimeout(function () {}, 0);
+    }
+  }
+
+  function wireButtons() {
+    var map = { bPrev: prev, bNext: next, bGrid: toggleOverview, bFull: toggleFull };
+    Object.keys(map).forEach(function (id) {
+      var btn = document.getElementById(id);
+      if (btn) btn.addEventListener('click', function (e) { e.preventDefault(); map[id](); });
+    });
+  }
+
+  /* ---------------- audit ---------------- */
+  function runAudit() {
+    document.fonts.ready.then(function () {
+      var fonts = {
+        jakarta: document.fonts.check('800 96px "Plus Jakarta Sans"'),
+        inter: document.fonts.check('400 18px "InterVar"'),
+        mono: document.fonts.check('700 13px "JetBrains Mono"')
+      };
+      var out = [];
+      slides.forEach(function (s, i) {
+        var sr = s.getBoundingClientRect(), over = [];
+        s.querySelectorAll('*').forEach(function (node) {
+          var r = node.getBoundingClientRect();
+          if (r.width === 0 && r.height === 0) return;
+          var dx = Math.round(r.right - sr.right), dy = Math.round(r.bottom - sr.bottom);
+          if (dx > 1 || dy > 1) over.push((node.tagName + '.' + (node.className || '')).slice(0, 60) + ' +' + dx + 'x/+' + dy + 'y');
+        });
+        var boxes = [], bo = [];
+        s.querySelectorAll('.card,.pane,.mod,.price,.fact,.corebar,.team').forEach(function (node) {
+          if (node.scrollHeight > node.clientHeight + 2 || node.scrollWidth > node.clientWidth + 2)
+            bo.push((node.className || '') + ' ' + node.scrollHeight + '>' + node.clientHeight + ' / ' + node.scrollWidth + '>' + node.clientWidth);
+        });
+        var texts = [];
+        s.querySelectorAll('h1,h2,h3,p,li,td,th,.btn,.amount,.bignums b').forEach(function (node) {
+          var r = node.getBoundingClientRect();
+          if (r.width > 0 && r.height > 0) texts.push({ el: node, r: r });
+        });
+        for (var a = 0; a < texts.length; a++) for (var b = a + 1; b < texts.length; b++) {
+          var A = texts[a], B = texts[b];
+          if (A.el.contains(B.el) || B.el.contains(A.el)) continue;
+          var ix = Math.min(A.r.right, B.r.right) - Math.max(A.r.left, B.r.left);
+          var iy = Math.min(A.r.bottom, B.r.bottom) - Math.max(A.r.top, B.r.top);
+          if (ix > 4 && iy > 4) boxes.push((A.el.textContent || '').slice(0, 24) + ' <> ' + (B.el.textContent || '').slice(0, 24));
+        }
+        out.push({ p: i + 1, sh: s.scrollHeight, ch: s.clientHeight, over: over.slice(0, 6), bo: bo, ov: boxes.slice(0, 6) });
+      });
+      var shell = {
+        slides: total,
+        active: document.querySelectorAll('.slide.is-active').length,
+        overviewCards: document.querySelectorAll('.ovcard').length,
+        filters: document.querySelectorAll('.invlegend span[role="button"]').length,
+        hudCounter: el.cnt ? el.cnt.textContent : null,
+        hudSection: el.sec ? el.sec.textContent : null,
+        scale: getComputedStyle(root).getPropertyValue('--s').trim()
+      };
+      document.title = 'AUDIT ' + JSON.stringify({ fonts: fonts, slides: out, shell: shell });
+    });
+  }
+
+  /* ---------------- self test ---------------- */
+  async function runSelfTest() {
+    var results = [];
+    function check(name, pass, detail) { results.push({ name: name, pass: !!pass, detail: detail || '' }); }
+    function key(k) { window.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true })); }
+    function wait(ms) { return new Promise(function (r) { window.setTimeout(r, ms); }); }
+
+    check('starts on slide 1', cur === 0, 'cur=' + cur);
+    check('chrome mounted', !!(el.cnt && el.sec && el.bar && el.overview && el.help && el.ovgrid),
+      'cnt=' + !!el.cnt + ' overview=' + !!el.overview + ' help=' + !!el.help);
+    check('one overview card per slide', document.querySelectorAll('.ovcard').length === total,
+      'cards=' + document.querySelectorAll('.ovcard').length);
+
+    key('ArrowRight'); key('ArrowRight'); key('ArrowRight');
+    check('three rights land on slide 4', cur === 3, 'cur=' + cur);
+    check('counter follows navigation', el.cnt.textContent === '04 / ' + pad(total), 'cnt=' + el.cnt.textContent);
+    check('progress bar follows navigation', Math.abs(parseFloat(el.bar.style.width) - (4 / total * 100)) < 0.05, 'w=' + el.bar.style.width);
+    check('section label updates', el.sec.textContent === 'MARKET', 'sec=' + el.sec.textContent);
+
+    key('ArrowLeft');
+    check('left goes back to slide 3', cur === 2, 'cur=' + cur);
+
+    key('End');
+    check('End goes to last slide', cur === total - 1, 'cur=' + cur);
+    key('Home');
+    check('Home goes to first slide', cur === 0, 'cur=' + cur);
+
+    await wait(650);
+    check('exactly one slide is painted', document.querySelectorAll('.slide.is-active').length === 1,
+      'active=' + document.querySelectorAll('.slide.is-active').length);
+    var visible = Array.prototype.filter.call(slides, function (s) {
+      return getComputedStyle(s).visibility === 'visible';
+    }).length;
+    check('other slides hidden after transition', visible === 1, 'visible=' + visible);
+
+    key('o');
+    await wait(60);
+    check('overview opens', el.overview.classList.contains('on'), 'on=' + el.overview.classList.contains('on'));
+    check('overview marks current slide', !!document.querySelector('.ovcard.cur'), '');
+    key('Escape');
+    check('Escape closes overview', !el.overview.classList.contains('on'), '');
+
+    key('?');
+    check('help opens', el.help.classList.contains('on'), '');
+    key('Escape');
+    check('help closes', !el.help.classList.contains('on'), '');
+
+    var table = document.querySelector('table.inv');
+    var chip = table ? table.closest('.slide').querySelector('.invlegend span[role="button"]') : null;
+    if (chip) {
+      var keyName = chip.querySelector('.v').textContent.trim();
+      chip.click();
+      var matches = table.querySelectorAll('tbody tr:not(.miss)').length;
+      var dimmed = table.querySelectorAll('tbody tr.miss').length;
+      check('filter isolates ' + keyName, table.getAttribute('data-filter') === keyName && matches > 0,
+        'matches=' + matches + ' dimmed=' + dimmed);
+      chip.click();
+      check('filter clears on second click', !table.hasAttribute('data-filter'), '');
+    } else {
+      check('appendix filter present', false, 'no chip found');
+    }
+
+    go(6);
+    check('hash updates on navigation', location.hash === '#7', 'hash=' + location.hash);
+    go(0);
+
+    var failed = results.filter(function (r) { return !r.pass; }).length;
+    document.title = 'TEST ' + JSON.stringify({ pass: failed === 0, failed: failed, results: results });
+  }
+
+  /* ---------------- init ---------------- */
+  window.addEventListener('resize', fit);
+  window.addEventListener('beforeprint', function () {
+    document.getAnimations().forEach(function (a) { a.cancel(); });
+  });
+
+  fit();
+  buildOverview();
+  wireFilters();
+  wireKeys();
+  wirePointer();
+  wireButtons();
+  poke();
+
+  var start = 0;
+  var hash = /#(\d+)/.exec(location.hash);
+  if (hash) start = clamp(parseInt(hash[1], 10) - 1);
+  go(start, 1);
+
+  if (isAudit) runAudit();
+  if (isTest) window.setTimeout(runSelfTest, 120);
+})();
+</script>
+</body>
+</html>

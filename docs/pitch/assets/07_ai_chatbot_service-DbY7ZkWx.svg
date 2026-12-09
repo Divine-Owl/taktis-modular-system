@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" fill="none">
+  <defs>
+    <linearGradient id="m07_top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.45"/>
+      <stop offset="28%" stop-color="#FDA4AF" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#FDA4AF" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="m07_left" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FB7185" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#E11D48" stop-opacity="0.68"/>
+    </linearGradient>
+    <linearGradient id="m07_right" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E11D48" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#BE123C" stop-opacity="0.78"/>
+    </linearGradient>
+    <linearGradient id="m07_sheen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.52"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+    </linearGradient>
+    <linearGradient id="m07_back" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDA4AF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#E11D48" stop-opacity="0.16"/>
+    </linearGradient>
+    <radialGradient id="m07_shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#BE123C" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#BE123C" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#BE123C" stop-opacity="0.0"/>
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="120" cy="172" rx="64" ry="29" fill="url(#m07_shadow)"/>
+  <polygon points="96.62,49.5 162.44,87.5 143.38,98.5 77.56,60.5" fill="url(#m07_top)" stroke="#BE123C" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="162.44,87.5 169.36,99.5 150.31,110.5 143.38,98.5" fill="url(#m07_top)" stroke="#BE123C" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="169.36,99.5 169.36,143.5 150.31,154.5 150.31,110.5" fill="url(#m07_right)" stroke="#BE123C" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="169.36,143.5 162.44,147.5 143.38,158.5 150.31,154.5" fill="url(#m07_right)" stroke="#BE123C" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="162.44,147.5 120.87,123.5 101.81,134.5 143.38,158.5" fill="url(#m07_right)" stroke="#BE123C" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="120.87,123.5 107.01,131.5 87.96,142.5 101.81,134.5" fill="url(#m07_right)" stroke="#BE123C" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="96.62,49.5 162.44,87.5 169.36,99.5 169.36,143.5 162.44,147.5 120.87,123.5 107.01,131.5 108.74,116.5 96.62,109.5 89.69,97.5 89.69,53.5" fill="url(#m07_back)" stroke="#BE123C" stroke-width="0.9" stroke-opacity="0.25" stroke-dasharray="2.5 2.5"/>
+  <polygon points="77.56,60.5 143.38,98.5 150.31,110.5 150.31,154.5 143.38,158.5 101.81,134.5 87.96,142.5 89.69,127.5 77.56,120.5 70.64,108.5 70.64,64.5" fill="url(#m07_left)" stroke="#BE123C" stroke-width="1.7" stroke-linejoin="round"/>
+  <polygon points="80.86,66.6 105.1,80.6 87.78,122.6 73.93,114.6" fill="url(#m07_sheen)"/>
+  <polyline points="70.64,64.5 77.56,60.5 143.38,98.5 150.31,110.5" stroke="#FFFFFF" stroke-width="1.3" stroke-opacity="0.78" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="91.16" cy="98.65" rx="6.2" ry="7.4" fill="#BE123C" fill-opacity="0.55"/>
+  <ellipse cx="88.39" cy="100.25" rx="6.0" ry="7.2" fill="#FFFFFF" fill-opacity="0.92" stroke="#BE123C" stroke-width="1.2"/>
+  <circle cx="86.59" cy="98.05" r="1.6" fill="#FDA4AF"/>
+  <ellipse cx="110.21" cy="109.65" rx="6.2" ry="7.4" fill="#BE123C" fill-opacity="0.55"/>
+  <ellipse cx="107.44" cy="111.25" rx="6.0" ry="7.2" fill="#FFFFFF" fill-opacity="0.92" stroke="#BE123C" stroke-width="1.2"/>
+  <circle cx="105.64" cy="109.05" r="1.6" fill="#FDA4AF"/>
+  <ellipse cx="129.27" cy="120.65" rx="6.2" ry="7.4" fill="#BE123C" fill-opacity="0.55"/>
+  <ellipse cx="126.5" cy="122.25" rx="6.0" ry="7.2" fill="#FFFFFF" fill-opacity="0.92" stroke="#BE123C" stroke-width="1.2"/>
+  <circle cx="124.7" cy="120.05" r="1.6" fill="#FDA4AF"/>
+</svg>
