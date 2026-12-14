@@ -24,6 +24,7 @@ export const CORE_TABLE_NAMES = [
   'core_webhooks_out',
   'core_api_keys',
   'core_sequences',
+  'core_meta',
 ] as const;
 
 export type CoreTableName = (typeof CORE_TABLE_NAMES)[number];
@@ -69,9 +70,19 @@ export interface ProductRow {
   hpp_idr: number;
   price_idr: number;
   barcode: string | null;
+  min_qty: number;
+  pack_label: string | null;
+  units_per_pack: number;
   active: number;
   created_at: string;
   updated_at: string;
+}
+
+export interface SupplierPrefixRow {
+  prefix: string;
+  party_id: string;
+  created_by: string | null;
+  created_at: string;
 }
 
 export interface PartyRow {
