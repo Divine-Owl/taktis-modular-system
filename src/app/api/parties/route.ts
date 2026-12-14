@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
+import { checkCsrf } from '@/core/auth/csrf';
 import { requirePermission } from '@/core/auth/permissions';
+import { writeGuard } from '@/core/license/guard';
 import { currentUser } from '@/core/auth/request';
 import { getDatabase } from '@/core/db/runtime';
 import { withTx } from '@/core/db/tx';
@@ -35,6 +37,10 @@ export async function GET(request: Request): Promise<NextResponse> {
 }
 
 export async function POST(request: Request): Promise<NextResponse> {
+  const csrf = checkCsrf(request);
+  if (csrf) {
+    return NextResponse.json({ error: { code: csrf.code, message: csrf.message } }, { status: csrf.status });
+  }
   const user = currentUser(request);
   if (!user) {
     return NextResponse.json({ error: { code: 'forbidden', message: 'login required' } }, { status: 403 });
@@ -42,6 +48,10 @@ export async function POST(request: Request): Promise<NextResponse> {
   const guard = requirePermission(user.role, 'parties.write');
   if (!guard.ok) {
     return NextResponse.json({ error: { code: guard.code, message: guard.message } }, { status: guard.status });
+  }
+  const writable = writeGuard();
+  if (!writable.ok) {
+    return NextResponse.json({ error: { code: writable.code, message: writable.message } }, { status: writable.status });
   }
 
   let body: unknown;

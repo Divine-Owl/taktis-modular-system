@@ -29,7 +29,10 @@ export async function GET(
     headers: {
       'content-type': file.mimeType,
       'content-length': String(file.bytes.byteLength),
-      'content-disposition': `inline; filename="${file.filename.replace(/[\r\n"]/g, '')}"`,
+      'content-disposition': `${
+        file.mimeType.startsWith('image/') || file.mimeType.startsWith('video/') ? 'inline' : 'attachment'
+      }; filename="${file.filename.replace(/[\r\n"]/g, '')}"`,
+      'content-security-policy': "default-src 'none'; sandbox",
       'x-content-type-options': 'nosniff',
       'x-checksum-sha256': file.checksum,
     },

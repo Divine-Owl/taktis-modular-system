@@ -39,7 +39,7 @@ export function login(
   meta: { userAgent?: string; ip?: string } = {},
   now = new Date(),
 ): LoginResult {
-  const normalized = email.trim().toLowerCase();
+  const normalized = email.normalize('NFKC').trim().toLowerCase();
   const user = sqlite.prepare('SELECT * FROM core_users WHERE email = ?').get(normalized) as UserRow | undefined;
 
   const sessionMeta = meta;
@@ -99,7 +99,7 @@ export function createUser(
       .prepare(
         'INSERT INTO core_users (id, business_id, email, password_hash, name, role, active, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, 1, ?, ?)',
       )
-      .run(id, input.businessId, input.email.trim().toLowerCase(), hashPassword(input.password), input.name, input.role, ts, ts);
+      .run(id, input.businessId, input.email.normalize('NFKC').trim().toLowerCase(), hashPassword(input.password), input.name, input.role, ts, ts);
   });
   return id;
 }

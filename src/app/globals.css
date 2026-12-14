@@ -2,45 +2,58 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --taktis-navy: #0c2c49;
+  --taktis-teal: #1c737f;
+  --taktis-teal-hover: #155c66;
+  --taktis-surface: #ffffff;
+  --taktis-bg: #f8fafc;
+  --taktis-border: #e2e8f0;
+  --taktis-text: #0c2c49;
+  --taktis-muted: #475569;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --taktis-surface: #0d1c2b;
+    --taktis-bg: #08131e;
+    --taktis-border: #1e293b;
+    --taktis-text: #f1f5f9;
+    --taktis-muted: #94a3b8;
+  }
+}
+
 body {
-  background-color: #F8FAFC;
-  background-image:
-    linear-gradient(to right, rgba(12, 44, 73, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(12, 44, 73, 0.045) 1px, transparent 1px);
-  background-size: 32px 32px;
-  color: #0C2C49;
+  background-color: var(--taktis-bg);
+  color: var(--taktis-text);
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
 }
 
-.glass-nav {
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(12, 44, 73, 0.08);
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
-.crystal-panel {
-  background: rgba(255, 255, 255, 0.47);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(12, 44, 73, 0.09);
-  box-shadow: 0 10px 30px -12px rgba(12, 44, 73, 0.08);
+:focus-visible {
+  outline: 2px solid var(--taktis-teal);
+  outline-offset: 2px;
 }
 
-.crystal-card {
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(12, 44, 73, 0.08);
-  box-shadow: 0 4px 16px -6px rgba(12, 44, 73, 0.06);
-}
-
-.crystal-subcard {
-  background: rgba(255, 255, 255, 0.86);
-  border: 1px solid rgba(12, 44, 73, 0.07);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 @media print {
   body {
     background-image: none;
     background-color: #fff;
+    color: #000;
   }
 
   [data-print='hide'] {

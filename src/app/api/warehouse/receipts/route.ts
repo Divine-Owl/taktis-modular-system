@@ -1,7 +1,10 @@
 import { randomUUID } from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
+import { checkCsrf } from '@/core/auth/csrf';
 import { currentUser } from '@/core/auth/request';
+import { writeGuard } from '@/core/license/guard';
+import { requireModuleApi } from '@/core/modules/guard';
 import { getDatabase } from '@/core/db/runtime';
 import { createOutboxNotificationPort } from '@/core/notifications/staff-master-data-alert';
 import { warehouseAccess } from '@/modules/warehouse/access';
@@ -59,6 +62,12 @@ const atomicReceiptSchema = z.object({
 });
 
 export async function POST(request: Request): Promise<NextResponse> {
+  const blocked = requireModuleApi('warehouse');
+  if (blocked) return blocked;
+  const csrf = checkCsrf(request);
+  if (csrf) {
+    return NextResponse.json({ error: { code: csrf.code, message: csrf.message } }, { status: csrf.status });
+  }
   const user = currentUser(request);
   const access = warehouseAccess(user?.role ?? null);
   if (!access.ok || !user) {
@@ -66,6 +75,11 @@ export async function POST(request: Request): Promise<NextResponse> {
       { error: { code: access.ok ? 'forbidden' : access.code, message: access.ok ? 'login required' : access.message } },
       { status: 403 },
     );
+  }
+
+  const writable = writeGuard();
+  if (!writable.ok) {
+    return NextResponse.json({ error: { code: writable.code, message: writable.message } }, { status: writable.status });
   }
 
   let body: unknown;
