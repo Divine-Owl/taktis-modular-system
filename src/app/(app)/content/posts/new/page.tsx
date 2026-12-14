@@ -10,6 +10,7 @@ import { contentAccess } from '@/modules/content/access';
 import { captionsAvailable, generateCaptions } from '@/modules/content/captions';
 import { PLATFORMS } from '@/modules/content/schema';
 import { createPost, listCampaigns } from '@/modules/content/posts';
+import { requireModulePage } from '@/core/modules/guard';
 
 export const dynamic = 'force-dynamic';
 
@@ -76,6 +77,7 @@ export default async function NewPostPage({
 }: {
   searchParams: Promise<{ error?: string }>;
 }) {
+  requireModulePage('content');
   const params = await searchParams;
   const db = getDatabase();
   const token = (await cookies()).get(SESSION_COOKIE)?.value;

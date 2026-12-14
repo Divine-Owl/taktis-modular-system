@@ -6,6 +6,7 @@ import { findSession, SESSION_COOKIE } from '@/core/auth/sessions';
 import { getDatabase } from '@/core/db/runtime';
 import { crmAccess } from '@/modules/crm/access';
 import { importContacts } from '@/modules/crm/import';
+import { requireModulePage } from '@/core/modules/guard';
 
 export const dynamic = 'force-dynamic';
 
@@ -39,6 +40,7 @@ export default async function CrmImportPage({
 }: {
   searchParams: Promise<{ error?: string; created?: string; duplicates?: string; errors?: string; dryRun?: string }>;
 }) {
+  requireModulePage('crm');
   const query = await searchParams;
   const db = getDatabase();
   const token = (await cookies()).get(SESSION_COOKIE)?.value;

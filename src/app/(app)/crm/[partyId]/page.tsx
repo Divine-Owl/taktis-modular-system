@@ -12,6 +12,7 @@ import { moveStage, stageHistory } from '@/modules/crm/pipeline';
 import { profileByParty, setDoNotContact, updateProfile } from '@/modules/crm/profiles';
 import { CHANNELS, STAGES } from '@/modules/crm/schema';
 import { createTask, partyTasks, setTaskStatus } from '@/modules/crm/tasks';
+import { requireModulePage } from '@/core/modules/guard';
 
 export const dynamic = 'force-dynamic';
 
@@ -119,6 +120,7 @@ export default async function CrmDetailPage({
   params: Promise<{ partyId: string }>;
   searchParams: Promise<{ error?: string }>;
 }) {
+  requireModulePage('crm');
   const { partyId } = await params;
   const query = await searchParams;
   const db = getDatabase();

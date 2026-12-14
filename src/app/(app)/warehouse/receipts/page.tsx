@@ -9,6 +9,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { listLocations } from '@/modules/warehouse/locations';
 import { warehouseAccess } from '@/modules/warehouse/access';
 import { createReceipt } from '@/modules/warehouse/receipts';
+import { requireModulePage } from '@/core/modules/guard';
 
 export const dynamic = 'force-dynamic';
 
@@ -48,6 +49,7 @@ export default async function ReceiptsPage({
 }: {
   searchParams: Promise<{ ok?: string; error?: string }>;
 }) {
+  requireModulePage('warehouse');
   const params = await searchParams;
   const db = getDatabase();
   const token = (await cookies()).get(SESSION_COOKIE)?.value;

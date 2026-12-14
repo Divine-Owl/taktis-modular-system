@@ -5,6 +5,7 @@ import { findSession, SESSION_COOKIE } from '@/core/auth/sessions';
 import { getDatabase } from '@/core/db/runtime';
 import { productionAccess } from '@/modules/production/access';
 import { activeBom, bomHistory, bomLines, saveBom } from '@/modules/production/bom';
+import { requireModulePage } from '@/core/modules/guard';
 
 export const dynamic = 'force-dynamic';
 
@@ -50,6 +51,7 @@ export default async function BomsPage({
 }: {
   searchParams: Promise<{ error?: string; saved?: string; product?: string }>;
 }) {
+  requireModulePage('production');
   const query = await searchParams;
   const db = getDatabase();
   const token = (await cookies()).get(SESSION_COOKIE)?.value;

@@ -13,6 +13,7 @@ import type { Stage } from '@/modules/production/schema';
 import { batchYield } from '@/modules/production/yield';
 import { createLocationPort } from '@/modules/warehouse/ports/location';
 import { createStockPort } from '@/modules/warehouse/ports/stock';
+import { requireModulePage } from '@/core/modules/guard';
 
 export const dynamic = 'force-dynamic';
 
@@ -105,6 +106,7 @@ export default async function BatchPage({
   params: Promise<{ id: string }>;
   searchParams: Promise<{ error?: string }>;
 }) {
+  requireModulePage('production');
   const { id } = await params;
   const query = await searchParams;
   const db = getDatabase();

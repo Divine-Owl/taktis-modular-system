@@ -7,6 +7,7 @@ import type { Role } from '@/core/auth/permissions';
 import { createCatalogPort, createPartyPort } from '@/core/parties/ports';
 import { getDatabase } from '@/core/db/runtime';
 import { createOrder } from '@/modules/sales/orders';
+import { requireModulePage } from '@/core/modules/guard';
 
 export const dynamic = 'force-dynamic';
 
@@ -60,6 +61,7 @@ export default async function NewOrderPage({
 }: {
   searchParams: Promise<{ error?: string; created?: string }>;
 }) {
+  requireModulePage('sales');
   const params = await searchParams;
   const db = getDatabase();
   const parties = db

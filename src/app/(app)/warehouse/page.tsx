@@ -7,6 +7,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { warehouseAccess } from '@/modules/warehouse/access';
 import { importOpeningStock, listOpeningImports } from '@/modules/warehouse/import';
 import { BarcodeScan } from './BarcodeScan';
+import { requireModulePage } from '@/core/modules/guard';
 
 export const dynamic = 'force-dynamic';
 
@@ -44,6 +45,7 @@ export default async function WarehousePage({
 }: {
   searchParams: Promise<{ imported?: string; skipped?: string; error?: string }>;
 }) {
+  requireModulePage('warehouse');
   const params = await searchParams;
   const db = getDatabase();
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
@@ -177,4 +179,3 @@ export default async function WarehousePage({
     </section>
   );
 }
-

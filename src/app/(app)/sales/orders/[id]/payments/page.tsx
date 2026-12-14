@@ -7,6 +7,7 @@ import { getDatabase } from '@/core/db/runtime';
 import { createFilePort } from '@/core/files/files';
 import { listPayments, paymentSummary, recordPayment } from '@/modules/sales/payments';
 import { getOrder } from '@/modules/sales/orders';
+import { requireModulePage } from '@/core/modules/guard';
 
 export const dynamic = 'force-dynamic';
 
@@ -68,6 +69,7 @@ export default async function PaymentsPage({
   params: Promise<{ id: string }>;
   searchParams: Promise<{ error?: string; recorded?: string }>;
 }) {
+  requireModulePage('sales');
   const { id } = await params;
   const query = await searchParams;
   const db = getDatabase();

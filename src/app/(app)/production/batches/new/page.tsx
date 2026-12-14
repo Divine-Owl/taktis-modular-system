@@ -5,6 +5,7 @@ import { findSession, SESSION_COOKIE } from '@/core/auth/sessions';
 import { getDatabase } from '@/core/db/runtime';
 import { productionAccess } from '@/modules/production/access';
 import { createBatch } from '@/modules/production/batches';
+import { requireModulePage } from '@/core/modules/guard';
 
 export const dynamic = 'force-dynamic';
 
@@ -39,6 +40,7 @@ export default async function NewBatchPage({
 }: {
   searchParams: Promise<{ error?: string }>;
 }) {
+  requireModulePage('production');
   const params = await searchParams;
   const db = getDatabase();
   const products = db

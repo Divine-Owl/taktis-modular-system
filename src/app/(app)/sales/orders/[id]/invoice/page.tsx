@@ -3,10 +3,12 @@ import { notFound } from 'next/navigation';
 import { getDatabase } from '@/core/db/runtime';
 import { invoiceView } from '@/modules/sales/invoice';
 import { PrintButton } from './PrintButton';
+import { requireModulePage } from '@/core/modules/guard';
 
 export const dynamic = 'force-dynamic';
 
 export default async function InvoicePage({ params }: { params: Promise<{ id: string }> }) {
+  requireModulePage('sales');
   const { id } = await params;
   const db = getDatabase();
   const view = invoiceView(db, id);
