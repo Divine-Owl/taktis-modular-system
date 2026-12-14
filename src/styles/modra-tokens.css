@@ -1,0 +1,44 @@
+/* Modra Brand Tokens (v1.0) — Derived from TAKTIS Brand Identity
+ * Typography: Figtree (Display) + Public Sans (UI/Body) + Source Code Pro (Mono)
+ */
+
+:root {
+  /* Typography */
+  --font-display: 'Figtree', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Public Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Source Code Pro', ui-monospace, SFMono-Regular, monospace;
+
+  /* Modra Brand Core */
+  --modra-petrol: #0F4C5C;
+  --modra-petrol-hover: #0B3A47;
+  --modra-petrol-soft: #E6F2F5;
+  --modra-amber: #F59E0B;
+  --modra-amber-hover: #D97706;
+  --modra-amber-ink: #B45309;
+  --modra-amber-soft: #FEF3C7;
+  --modra-harbor: #08242C;
+
+  /* Surfaces & Neutrals (Aligned with TAKTIS Light Swiss Blueprint) */
+  --bg-canvas: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F1F5F9;
+  --border-subtle: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --text-primary: #0F2933;
+  --text-secondary: #475569;
+
+  /* Parent Endorsement */
+  --taktis-navy: #0C2C49;
+  --taktis-teal: #1C737F;
+}
+
+.dark {
+  --bg-canvas: #08242C;
+  --bg-surface: #0D323D;
+  --bg-subtle: #12414F;
+  --border-subtle: #1B5466;
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --modra-petrol: #2DD4BF;
+  --modra-amber: #FBBF24;
+}

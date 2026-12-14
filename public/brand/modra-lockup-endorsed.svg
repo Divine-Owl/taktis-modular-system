@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 256" width="760" height="256" fill="none">
+  <!-- Symbol 2I (y=44..212) -->
+  <path d="M 46 44 H 60 Q 70 44 77.1 51.1 L 110.9 84.9 Q 118 92 118 102 V 128 A 12 12 0 0 1 106 140 H 92 A 14 14 0 0 0 78 154 V 194 A 18 18 0 0 1 60 212 H 46 A 18 18 0 0 1 28 194 V 62 A 18 18 0 0 1 46 44 Z" fill="#0F4C5C"/>
+  <path d="M 210 44 H 196 Q 186 44 178.9 51.1 L 145.1 84.9 Q 138 92 138 102 V 128 A 12 12 0 0 0 150 140 H 164 A 14 14 0 0 1 178 154 V 194 A 18 18 0 0 0 196 212 H 210 A 18 18 0 0 0 228 194 V 62 A 18 18 0 0 0 210 44 Z" fill="#F59E0B"/>
+  <!-- Option A: Soft-Cornered Wordmark aligned to cap-height y=44 and upper baseline y=164 -->
+  <g transform="translate(268, 44) scale(0.87) translate(-268, -74)" fill="#0F4C5C">
+    <path d="M 276 74 H 294 Q 300 74 303 79 L 330 128 L 357 79 Q 360 74 366 74 H 384 A 8 8 0 0 1 392 82 V 204 A 8 8 0 0 1 384 212 H 372 A 8 8 0 0 1 364 204 V 122 L 338 166 Q 335 170 330 170 Q 325 170 322 166 L 296 122 V 204 A 8 8 0 0 1 288 212 H 276 A 8 8 0 0 1 268 204 V 82 A 8 8 0 0 1 276 74 Z"/>
+    <path fill-rule="evenodd" d="M 458 113 A 48 50 0 1 0 458 213 A 48 50 0 1 0 458 113 Z M 458 138 A 22 25 0 1 1 458 188 A 22 25 0 1 1 458 138 Z"/>
+    <path fill-rule="evenodd" d="M 592 82 A 8 8 0 0 1 600 74 H 610 A 8 8 0 0 1 618 82 V 204 A 8 8 0 0 1 610 212 H 600 A 8 8 0 0 1 592 204 V 202 A 46 50 0 1 1 592 124 Z M 570 138 A 22 25 0 1 0 570 188 A 22 25 0 1 0 570 138 Z"/>
+    <path d="M 646 114 H 656 A 8 8 0 0 1 664 122 V 128 C 670 118 679 113 691 113 A 7 7 0 0 1 698 120 V 132 A 7 7 0 0 1 691 139 C 675 139 664 146 664 164 V 204 A 8 8 0 0 1 656 212 H 646 A 8 8 0 0 1 638 204 V 122 A 8 8 0 0 1 646 114 Z"/>
+    <path fill-rule="evenodd" d="M 772 122 A 8 8 0 0 1 780 114 H 790 A 8 8 0 0 1 798 122 V 204 A 8 8 0 0 1 790 212 H 780 A 8 8 0 0 1 772 204 V 202 A 44 50 0 1 1 772 124 Z M 751 138 A 21 25 0 1 0 751 188 A 21 25 0 1 0 751 138 Z"/>
+  </g>
+  <!-- Endorsement anchored flush to symbol bottom baseline y=212 -->
+  <text x="270" y="212" font-family="'Public Sans', system-ui, -apple-system, sans-serif" font-size="26" font-weight="500" letter-spacing="0.03em" fill="#475569">by <tspan font-weight="700" letter-spacing="0.14em" fill="#0C2C49">TAKTIS</tspan></text>
+</svg>
