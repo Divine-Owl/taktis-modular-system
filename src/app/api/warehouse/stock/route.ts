@@ -3,6 +3,7 @@ import { currentUser } from '@/core/auth/request';
 import { getDatabase } from '@/core/db/runtime';
 import { warehouseAccess } from '@/modules/warehouse/access';
 import { stockTotals, stockValuation } from '@/modules/warehouse/reports';
+import { requireModuleApi } from '@/core/modules/guard';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,6 +17,8 @@ function parseLimit(raw: string | null): number {
 }
 
 export async function GET(request: Request): Promise<NextResponse> {
+  const blocked = requireModuleApi('warehouse');
+  if (blocked) return blocked;
   const user = currentUser(request);
   const access = warehouseAccess(user?.role ?? null);
   if (!access.ok) {

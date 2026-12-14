@@ -6,6 +6,7 @@ import { chatbotAccess } from '@/modules/chatbot/access';
 import { inboxCounts } from '@/modules/chatbot/handoff';
 import { CONVERSATION_STATUSES, type ConversationStatus } from '@/modules/chatbot/schema';
 import { listConversations } from '@/modules/chatbot/threads';
+import { requireModulePage } from '@/core/modules/guard';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,6 +17,7 @@ function statusOf(value: string | undefined): ConversationStatus | undefined {
 }
 
 export default async function ChatbotPage({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
+  requireModulePage('chatbot');
   const query = await searchParams;
   const db = getDatabase();
   const token = (await cookies()).get(SESSION_COOKIE)?.value;

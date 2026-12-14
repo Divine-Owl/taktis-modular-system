@@ -6,6 +6,7 @@ import { findSession, SESSION_COOKIE } from '@/core/auth/sessions';
 import { getDatabase } from '@/core/db/runtime';
 import { contentAccess } from '@/modules/content/access';
 import { createCampaign } from '@/modules/content/posts';
+import { requireModulePage } from '@/core/modules/guard';
 
 export const dynamic = 'force-dynamic';
 
@@ -40,6 +41,7 @@ export default async function NewCampaignPage({
 }: {
   searchParams: Promise<{ error?: string }>;
 }) {
+  requireModulePage('content');
   const params = await searchParams;
   const db = getDatabase();
   const token = (await cookies()).get(SESSION_COOKIE)?.value;

@@ -5,10 +5,12 @@ import { getDatabase } from '@/core/db/runtime';
 import { contentAccess } from '@/modules/content/access';
 import { STATUS_LABEL } from '@/modules/content/labels';
 import { listCampaigns, listPosts } from '@/modules/content/posts';
+import { requireModulePage } from '@/core/modules/guard';
 
 export const dynamic = 'force-dynamic';
 
 export default async function ContentPage() {
+  requireModulePage('content');
   const db = getDatabase();
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
   const access = contentAccess(token ? findSession(db, token)?.role ?? null : null);

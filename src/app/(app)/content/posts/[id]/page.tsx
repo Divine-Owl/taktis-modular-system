@@ -13,6 +13,7 @@ import { PLATFORM_LABEL, STATUS_LABEL } from '@/modules/content/labels';
 import { campaignById, postById, postHashtags, updatePost } from '@/modules/content/posts';
 import { publishPost } from '@/modules/content/publish';
 import { PLATFORMS } from '@/modules/content/schema';
+import { requireModulePage } from '@/core/modules/guard';
 
 export const dynamic = 'force-dynamic';
 
@@ -98,6 +99,7 @@ export default async function PostPage({
   params: Promise<{ id: string }>;
   searchParams: Promise<{ error?: string }>;
 }) {
+  requireModulePage('content');
   const { id } = await params;
   const query = await searchParams;
   const db = getDatabase();

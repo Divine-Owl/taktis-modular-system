@@ -8,6 +8,7 @@ import { createMessagingPort } from '@/core/messaging/messaging';
 import { chatbotAccess } from '@/modules/chatbot/access';
 import { conversationMessages, conversationView, setConversationStatus } from '@/modules/chatbot/threads';
 import { isWindowOpen, sendReply } from '@/modules/chatbot/window';
+import { requireModulePage } from '@/core/modules/guard';
 
 export const dynamic = 'force-dynamic';
 
@@ -72,6 +73,7 @@ export default async function ChatbotThreadPage({
   params: Promise<{ conversationId: string }>;
   searchParams: Promise<{ error?: string }>;
 }) {
+  requireModulePage('chatbot');
   const { conversationId } = await params;
   const query = await searchParams;
   const db = getDatabase();

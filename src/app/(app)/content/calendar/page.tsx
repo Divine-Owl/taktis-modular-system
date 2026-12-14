@@ -5,6 +5,7 @@ import { getDatabase } from '@/core/db/runtime';
 import { contentAccess } from '@/modules/content/access';
 import { calendarMonth, calendarWeek, jakartaDate } from '@/modules/content/calendar';
 import { STATUS_LABEL } from '@/modules/content/labels';
+import { requireModulePage } from '@/core/modules/guard';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,6 +23,7 @@ export default async function ContentCalendarPage({
 }: {
   searchParams: Promise<{ month?: string; date?: string; view?: string }>;
 }) {
+  requireModulePage('content');
   const query = await searchParams;
   const db = getDatabase();
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
