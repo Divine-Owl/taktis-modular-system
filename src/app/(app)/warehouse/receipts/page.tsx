@@ -7,15 +7,24 @@ import { findSession, SESSION_COOKIE } from '@/core/auth/sessions';
 import { getDatabase } from '@/core/db/runtime';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { listLocations } from '@/modules/warehouse/locations';
+import { writeGuard } from '@/core/license/guard';
 import { warehouseAccess } from '@/modules/warehouse/access';
 import { createReceipt } from '@/modules/warehouse/receipts';
 import { requireModulePage } from '@/core/modules/guard';
+import { ReceiptReceivingForm } from './ReceiptReceivingForm';
 
 export const dynamic = 'force-dynamic';
 
 async function receive(formData: FormData): Promise<void> {
   'use server';
   const db = getDatabase();
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
+  const session = token ? findSession(db, token) : null;
+  if (!session) redirect('/login');
+  const access = warehouseAccess(session.role);
+  if (!access.ok) redirect(`/warehouse/receipts?error=${encodeURIComponent(access.message)}`);
+  const writable = writeGuard();
+  if (!writable.ok) redirect(`/warehouse/receipts?error=${encodeURIComponent(writable.message)}`);
   const raw = String(formData.get('lines') ?? '');
   const parsed = parseCsv(raw);
   const lines: Array<{ productId: string; qty: number; unitCost: number }> = [];
@@ -32,7 +41,7 @@ async function receive(formData: FormData): Promise<void> {
     supplierPartyId: String(formData.get('supplierPartyId') ?? ''),
     locationId: String(formData.get('locationId') ?? ''),
     reference: String(formData.get('reference') ?? ''),
-    receivedBy: 'owner',
+    receivedBy: session.id,
     note: String(formData.get('note') ?? '') || null,
     lines,
     idempotencyKey: `receipt:${String(formData.get('supplierPartyId') ?? '')}:${String(formData.get('reference') ?? '')}`,
@@ -80,6 +89,20 @@ export default async function ReceiptsPage({
     )
     .all() as Array<{ id: string; name: string }>;
   const locations = listLocations(db);
+  const prefixes = db.prepare('SELECT prefix, party_id AS partyId FROM core_supplier_prefixes ORDER BY length(prefix) DESC').all() as Array<{ prefix: string; partyId: string }>;
+  const products = db
+    .prepare(
+      'SELECT id, sku, name, barcode, pack_label AS packLabel, units_per_pack AS unitsPerPack, hpp_idr AS hppIdr FROM core_products WHERE active = 1 ORDER BY name',
+    )
+    .all() as Array<{
+    id: string;
+    sku: string;
+    name: string;
+    barcode: string | null;
+    packLabel: string | null;
+    unitsPerPack: number;
+    hppIdr: number;
+  }>;
   const receipts = db
     .prepare(
       `SELECT r.id, r.reference, r.received_at, r.received_by, p.name AS supplier,
@@ -117,52 +140,12 @@ export default async function ReceiptsPage({
         </p>
       ) : null}
 
-      <form action={receive} className="grid gap-3 rounded border border-slate-200 bg-white p-4 lg:grid-cols-2">
-        <label className="space-y-1 text-sm">
-          <span className="text-slate-600">Supplier</span>
-          <select name="supplierPartyId" required className="w-full rounded border border-slate-300 px-3 py-2">
-            <option value="">Pilih supplier</option>
-            {suppliers.map((supplier) => (
-              <option key={supplier.id} value={supplier.id}>
-                {supplier.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="space-y-1 text-sm">
-          <span className="text-slate-600">Lokasi</span>
-          <select name="locationId" required className="w-full rounded border border-slate-300 px-3 py-2">
-            {locations.map((location) => (
-              <option key={location.id} value={location.id}>
-                {location.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="space-y-1 text-sm">
-          <span className="text-slate-600">Nomor referensi</span>
-          <input name="reference" required className="w-full rounded border border-slate-300 px-3 py-2" />
-        </label>
-        <label className="space-y-1 text-sm">
-          <span className="text-slate-600">Catatan</span>
-          <input name="note" className="w-full rounded border border-slate-300 px-3 py-2" />
-        </label>
-        <label className="space-y-1 text-sm lg:col-span-2">
-          <span className="text-slate-600">Baris: SKU, qty, biaya satuan</span>
-          <textarea
-            name="lines"
-            required
-            rows={5}
-            placeholder={'K-1,10,1000\nK-2,20,200'}
-            className="w-full rounded border border-slate-300 px-3 py-2 font-mono text-sm"
-          />
-        </label>
-        <div className="lg:col-span-2">
-          <button type="submit" className="rounded bg-slate-900 px-3 py-2 text-sm text-white">
-            Simpan penerimaan
-          </button>
-        </div>
-      </form>
+      <ReceiptReceivingForm
+        suppliers={suppliers}
+        locations={locations.map((l) => ({ id: l.id, name: l.name }))}
+        prefixes={prefixes}
+        products={products}
+      />
 
       <div className="overflow-x-auto rounded border border-slate-200 bg-white">
         <table className="w-full border-collapse text-sm">

@@ -60,11 +60,29 @@ export function listConversations(
   return rows.map((row) => viewOf(sqlite, row));
 }
 
+export interface MessageWithDelivery extends MessageRow {
+  delivery_status: string;
+  delivery_error: string | null;
+}
+
 /** Oldest first: the thread reads like a conversation. */
-export function conversationMessages(sqlite: Database.Database, conversationId: string, limit = 500): MessageRow[] {
+export function conversationMessages(
+  sqlite: Database.Database,
+  conversationId: string,
+  limit = 500,
+): MessageWithDelivery[] {
   return sqlite
-    .prepare('SELECT * FROM bot_messages WHERE conversation_id = ? ORDER BY created_at, id LIMIT ?')
-    .all(conversationId, limit) as MessageRow[];
+    .prepare(
+      `SELECT bm.*,
+              COALESCE(cm.status, bm.status) AS delivery_status,
+              cm.error AS delivery_error
+       FROM bot_messages bm
+       LEFT JOIN core_messages cm ON cm.id = bm.core_message_id
+       WHERE bm.conversation_id = ?
+       ORDER BY bm.created_at, bm.id
+       LIMIT ?`,
+    )
+    .all(conversationId, limit) as MessageWithDelivery[];
 }
 
 export function conversationByParty(

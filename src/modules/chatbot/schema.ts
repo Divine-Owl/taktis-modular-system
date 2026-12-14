@@ -46,6 +46,7 @@ export interface MessageRow {
   sender_type: SenderType;
   body: string;
   provider_message_id: string | null;
+  core_message_id?: string | null;
   status: MessageStatus;
   source: string;
   created_at: string;

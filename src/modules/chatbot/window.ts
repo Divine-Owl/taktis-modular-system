@@ -87,14 +87,15 @@ export function sendReply(
     tx.sqlite
       .prepare(
         `INSERT INTO bot_messages
-          (id, conversation_id, direction, sender_type, body, provider_message_id, status, source, created_at)
-         VALUES (?, ?, 'outbound', ?, ?, NULL, 'queued', ?, ?)`,
+          (id, conversation_id, direction, sender_type, body, provider_message_id, core_message_id, status, source, created_at)
+         VALUES (?, ?, 'outbound', ?, ?, NULL, ?, 'queued', ?, ?)`,
       )
       .run(
         messageId,
         conversation.id,
         input.senderType ?? 'agent',
         freeForm ? (input.body ?? '').trim() : `template:${input.template}`,
+        sent.data.messageId,
         freeForm ? 'text' : 'template',
         ts,
       );

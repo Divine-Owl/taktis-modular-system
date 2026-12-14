@@ -39,7 +39,7 @@ export function listLocations(sqlite: Database.Database, activeOnly = true): Loc
 }
 
 export function defaultLocation(sqlite: Database.Database): LocationRow | null {
-  return (sqlite.prepare('SELECT * FROM wh_locations WHERE active = 1 ORDER BY created_at, id LIMIT 1').get() as
+  return (sqlite.prepare('SELECT * FROM wh_locations WHERE active = 1 ORDER BY CASE WHEN id = ? THEN 0 ELSE 1 END, created_at, id LIMIT 1').get(DEFAULT_LOCATION_ID) as
     | LocationRow
     | undefined) ?? null;
 }

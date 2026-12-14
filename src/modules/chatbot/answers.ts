@@ -7,7 +7,7 @@ import type { StockPort } from '../../core/ports/stock';
 import { getSettings } from '../../core/settings/settings';
 import { normalizeQuestion } from './faq';
 
-export type AnswerKind = 'order' | 'stock' | 'settings' | 'unknown';
+export type AnswerKind = 'order' | 'stock' | 'settings' | 'crisis' | 'unknown';
 
 export interface Answer {
   kind: AnswerKind;
@@ -27,6 +27,29 @@ export interface AnswerPorts {
 export interface AnswerContext {
   partyId?: string | null;
 }
+
+const CRISIS_PHRASES = [
+  'bunuh diri',
+  'ingin mati',
+  'mau mati',
+  'akhiri hidup',
+  'mengakhiri hidup',
+  'melukai diri',
+  'menyakiti diri',
+  'suicide',
+  'kill myself',
+  'end my life',
+  'self harm',
+  'self-harm',
+  'hurt myself',
+];
+
+function isCrisisText(normalized: string): boolean {
+  return CRISIS_PHRASES.some((phrase) => normalized.includes(phrase));
+}
+
+const CRISIS_RESPONSE =
+  'Kami peduli dengan keselamatan Anda. Jika Anda sedang mengalami tekanan berat atau pikiran untuk menyakiti diri sendiri, segera hubungi layanan bantuan darurat: Kementerian Kesehatan RI 119 ext. 8 atau Halo Kemenkes 1500-567, serta Into The Light Indonesia (intothelightid.org). Jika dalam bahaya segera, hubungi 112 atau datangi IGD terdekat.';
 
 const ORDER_WORDS = new Set(['pesanan', 'order', 'status', 'resi', 'pengiriman', 'kirim', 'tracking', 'paket']);
 const STOCK_WORDS = new Set(['stok', 'tersedia', 'ready', 'sisa', 'persediaan']);
@@ -66,7 +89,11 @@ export async function answerQuestion(
   context: AnswerContext,
   ports: AnswerPorts,
 ): Promise<PortResult<Answer>> {
-  const tokens = normalizeQuestion(question).split(' ').filter((token) => token !== '');
+  const normalized = normalizeQuestion(question);
+  if (isCrisisText(normalized)) {
+    return ok({ kind: 'crisis', answer: CRISIS_RESPONSE, source: 'Safety.CrisisGuardrail', available: true });
+  }
+  const tokens = normalized.split(' ').filter((token) => token !== '');
 
   if (hasWord(tokens, ORDER_WORDS)) return answerOrder(context, ports);
   if (hasWord(tokens, STOCK_WORDS)) return answerStock(question, tokens, ports);
