@@ -1,4 +1,9 @@
 import { revalidatePath } from 'next/cache';
+import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
+import { requirePermission } from '@/core/auth/permissions';
+import { findSession, SESSION_COOKIE } from '@/core/auth/sessions';
+import { writeGuard } from '@/core/license/guard';
 import { getDatabase } from '@/core/db/runtime';
 import { createParty, listParties, type PartyType } from '@/core/parties/parties';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -12,7 +17,15 @@ function parsePartyType(raw: FormDataEntryValue | null): PartyType {
 
 async function create(formData: FormData): Promise<void> {
   'use server';
-  createParty(getDatabase(), {
+  const db = getDatabase();
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
+  const session = token ? findSession(db, token) : null;
+  if (!session) redirect('/login');
+  const guard = requirePermission(session.role, 'parties.write');
+  if (!guard.ok) redirect('/parties');
+  const writable = writeGuard();
+  if (!writable.ok) redirect('/parties');
+  createParty(db, {
     name: String(formData.get('name') ?? ''),
     phone: String(formData.get('phone') ?? '') || null,
     email: String(formData.get('email') ?? '') || null,

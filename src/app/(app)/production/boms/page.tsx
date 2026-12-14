@@ -3,15 +3,24 @@ import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { findSession, SESSION_COOKIE } from '@/core/auth/sessions';
 import { getDatabase } from '@/core/db/runtime';
+import { writeGuard } from '@/core/license/guard';
 import { productionAccess } from '@/modules/production/access';
 import { activeBom, bomHistory, bomLines, saveBom } from '@/modules/production/bom';
 import { requireModulePage } from '@/core/modules/guard';
+import { BomLinesEditor } from './BomLinesEditor';
 
 export const dynamic = 'force-dynamic';
 
 async function submit(formData: FormData): Promise<void> {
   'use server';
   const db = getDatabase();
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
+  const session = token ? findSession(db, token) : null;
+  if (!session) redirect('/login');
+  const access = productionAccess(session.role);
+  if (!access.ok) redirect(`/production/boms?error=${encodeURIComponent(access.message)}`);
+  const writable = writeGuard();
+  if (!writable.ok) redirect(`/production/boms?error=${encodeURIComponent(writable.message)}`);
   const productId = String(formData.get('productId') ?? '');
   const skuByLine = String(formData.get('lines') ?? '')
     .split('\n')
@@ -66,8 +75,8 @@ export default async function BomsPage({
   }
 
   const products = db
-    .prepare('SELECT id, name, sku FROM core_products WHERE active = 1 ORDER BY name')
-    .all() as Array<{ id: string; name: string; sku: string }>;
+    .prepare('SELECT id, name, sku, unit FROM core_products WHERE active = 1 ORDER BY name')
+    .all() as Array<{ id: string; name: string; sku: string; unit: string }>;
   const selected = query.product ? products.find((product) => product.id === query.product) : undefined;
   const current = selected ? activeBom(db, selected.id) : null;
   const currentLines = current
@@ -75,7 +84,12 @@ export default async function BomsPage({
         const component = db.prepare('SELECT sku FROM core_products WHERE id = ?').get(line.component_product_id) as
           | { sku: string }
           | undefined;
-        return `${component?.sku ?? line.component_product_id},${line.qty},${line.scrap_bp},${line.unit}`;
+        return {
+          sku: component?.sku ?? line.component_product_id,
+          qty: String(line.qty),
+          scrapBp: String(line.scrap_bp),
+          unit: line.unit,
+        };
       })
     : [];
   const history = selected ? bomHistory(db, selected.id) : [];
@@ -137,17 +151,7 @@ export default async function BomsPage({
             ))}
           </select>
         </label>
-        <label className="block text-sm">
-          <span className="text-slate-700">Baris komponen: SKU,jumlah,scrap_bp,satuan per baris</span>
-          <textarea
-            name="lines"
-            rows={5}
-            required
-            defaultValue={currentLines.join('\n')}
-            placeholder={'M-1,4,0,batang\nM-2,0.5,500,liter'}
-            className="mt-1 w-full rounded border border-slate-300 px-3 py-2 font-mono text-xs"
-          />
-        </label>
+        <BomLinesEditor products={products} initialLines={currentLines} />
         <label className="block text-sm">
           <span className="text-slate-700">Catatan hasil</span>
           <input

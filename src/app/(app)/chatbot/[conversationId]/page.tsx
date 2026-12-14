@@ -159,7 +159,15 @@ export default async function ChatbotThreadPage({
           >
             <p className="text-xs text-slate-500">
               {message.sender_type} · {message.created_at}
+              {message.direction === 'outbound' ? (
+                <span className="ml-2 inline-block rounded bg-white/70 px-1.5 py-0.5 text-[11px] font-medium text-slate-700">
+                  {message.delivery_status}
+                </span>
+              ) : null}
             </p>
+            {message.delivery_status === 'failed' && message.delivery_error ? (
+              <p className="mt-0.5 text-xs text-red-700">{message.delivery_error}</p>
+            ) : null}
             <p className="mt-1 whitespace-pre-wrap">{message.body}</p>
           </div>
         ))}
