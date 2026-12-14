@@ -12,6 +12,7 @@ export interface LicenseClaims {
   coreRange: string;
   issuedAt: string;
   expiresAt: string | null;
+  installId?: string;
 }
 
 export interface SignedLicense {
@@ -22,7 +23,7 @@ export interface SignedLicense {
 export interface LicenseState {
   valid: boolean;
   readOnly: boolean;
-  reason: 'ok' | 'missing' | 'malformed' | 'bad_signature' | 'expired' | 'core_incompatible';
+  reason: 'ok' | 'missing' | 'malformed' | 'bad_signature' | 'expired' | 'core_incompatible' | 'install_mismatch';
   claims: LicenseClaims | null;
   source: string | null;
 }
@@ -39,7 +40,7 @@ export function signLicense(claims: LicenseClaims, privateKeyPem: string): Signe
 
 export function verifyLicense(
   signed: SignedLicense,
-  options: { publicKey?: string; now?: Date; coreVersion?: string } = {},
+  options: { publicKey?: string; now?: Date; coreVersion?: string; installId?: string } = {},
 ): LicenseState {
   const publicKey = options.publicKey ?? LICENSE_PUBLIC_KEY;
   const now = options.now ?? new Date();
@@ -62,12 +63,15 @@ export function verifyLicense(
   if (!satisfies(coreVersion, claims.coreRange)) {
     return { valid: false, readOnly: true, reason: 'core_incompatible', claims, source: null };
   }
+  if (claims.installId !== undefined && options.installId !== undefined && claims.installId !== options.installId) {
+    return { valid: false, readOnly: true, reason: 'install_mismatch', claims, source: null };
+  }
   return { valid: true, readOnly: false, reason: 'ok', claims, source: null };
 }
 
 export function loadLicense(
   path = process.env.LICENSE_PATH ?? './license.json',
-  options: { publicKey?: string; now?: Date; coreVersion?: string } = {},
+  options: { publicKey?: string; now?: Date; coreVersion?: string; installId?: string } = {},
 ): LicenseState {
   const absolute = resolve(path);
   if (!existsSync(absolute)) {
@@ -84,8 +88,11 @@ export function loadLicense(
 
 let cached: LicenseState | null = null;
 
-export function currentLicense(): LicenseState {
-  if (!cached) cached = loadLicense();
+export function currentLicense(installId?: string): LicenseState {
+  if (!cached) cached = loadLicense(undefined, installId !== undefined ? { installId } : {});
+  if (cached.valid && cached.claims?.installId !== undefined && installId !== undefined && cached.claims.installId !== installId) {
+    return { ...cached, valid: false, readOnly: true, reason: 'install_mismatch' };
+  }
   return cached;
 }
 

@@ -61,12 +61,19 @@ export async function confirmOrder(
   }
   if (order.status !== 'draft') return fail('conflict', `order is ${order.status}`);
 
-  const warehousePresent = Boolean(ports.location && ports.stock);
+  let warehousePresent = Boolean(ports.location && ports.stock);
   let locationId: string | null = null;
   if (warehousePresent && ports.location) {
     const location = await ports.location.default();
-    if (!location.ok) return fail(location.reason, location.message ?? 'no stock location');
-    locationId = location.data.locationId;
+    if (!location.ok) {
+      if (location.reason === 'unavailable') {
+        warehousePresent = false;
+      } else {
+        return fail(location.reason, location.message ?? 'no stock location');
+      }
+    } else {
+      locationId = location.data.locationId;
+    }
   }
 
   const items = orderItems(sqlite, order.id);
@@ -155,4 +162,3 @@ export async function confirmOrder(
     throw error;
   }
 }
-

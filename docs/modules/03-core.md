@@ -72,6 +72,8 @@ Core is the platform every other module depends on. It owns identity, shared mas
 | `core_webhooks_out` | client subscriptions, secret, active |
 | `core_api_keys` | hashed key, module scope, label, last used |
 | `core_sequences` | document type, prefix, next value |
+| `core_supplier_prefixes` | SKU prefix to supplier party binding for auto-supplier matching |
+| `core_meta` | internal instance metadata key-value store (e.g., `install_id`) |
 
 Add-on tables, applied only when licensed:
 

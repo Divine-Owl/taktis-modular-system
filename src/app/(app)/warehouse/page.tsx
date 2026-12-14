@@ -4,16 +4,26 @@ import { redirect } from 'next/navigation';
 import { findSession, SESSION_COOKIE } from '@/core/auth/sessions';
 import { getDatabase } from '@/core/db/runtime';
 import { EmptyState } from '@/components/ui/EmptyState';
+import { writeGuard } from '@/core/license/guard';
 import { warehouseAccess } from '@/modules/warehouse/access';
 import { importOpeningStock, listOpeningImports } from '@/modules/warehouse/import';
 import { BarcodeScan } from './BarcodeScan';
+import { requireModulePage } from '@/core/modules/guard';
 
 export const dynamic = 'force-dynamic';
 
 async function importStock(formData: FormData): Promise<void> {
   'use server';
+  const db = getDatabase();
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
+  const session = token ? findSession(db, token) : null;
+  if (!session) redirect('/login');
+  const access = warehouseAccess(session.role);
+  if (!access.ok) redirect(`/warehouse?error=${encodeURIComponent(access.message)}`);
+  const writable = writeGuard();
+  if (!writable.ok) redirect(`/warehouse?error=${encodeURIComponent(writable.message)}`);
   const csv = String(formData.get('csv') ?? '');
-  const result = importOpeningStock(getDatabase(), { csv, importedBy: 'owner' });
+  const result = importOpeningStock(db, { csv, importedBy: session.id });
   revalidatePath('/warehouse');
   if (!result.ok) {
     redirect(`/warehouse?error=${encodeURIComponent(result.message ?? 'impor gagal')}`);
@@ -44,6 +54,7 @@ export default async function WarehousePage({
 }: {
   searchParams: Promise<{ imported?: string; skipped?: string; error?: string }>;
 }) {
+  requireModulePage('warehouse');
   const params = await searchParams;
   const db = getDatabase();
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
@@ -177,4 +188,3 @@ export default async function WarehousePage({
     </section>
   );
 }
-

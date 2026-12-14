@@ -3,12 +3,19 @@ import type Database from 'better-sqlite3';
 
 const PREFIX = 'v1';
 
+const keyCache = new Map<string, Buffer>();
+
 function key(): Buffer {
   const secret = process.env.SESSION_SECRET ?? '';
   if (process.env.NODE_ENV === 'production' && (secret.length < 32 || secret === 'change-this-to-a-secure-random-secret')) {
     throw new Error('SESSION_SECRET must be a random string of at least 32 characters in production');
   }
-  return scryptSync(secret || 'dev-session-secret', 'taktis-credentials', 32);
+  const effective = secret || 'dev-session-secret';
+  const cached = keyCache.get(effective);
+  if (cached) return cached;
+  const derived = scryptSync(effective, 'taktis-credentials', 32);
+  keyCache.set(effective, derived);
+  return derived;
 }
 
 export function encryptJson(value: Record<string, string>): string {

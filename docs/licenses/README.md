@@ -14,6 +14,7 @@ The issuer dashboard is deferred. Track it in GitHub issue #1.
 | Public key | `src/core/license/public-key.ts` | no |
 | Ledger | `docs/licenses/ledger.json` | no |
 | Per-client license | `/data/license.json` on the client install | no, it is signed, not secret |
+| Install ID | `core_meta` (`install_id`) & `/data/install-id` | no, deployment identifier |
 
 ## Key handling
 
@@ -52,17 +53,23 @@ key. Plan key rotation as a release, not an edit.
 }
 ```
 
-2. Sign it:
+2. Read the client's `installId` on the target deployment:
+
+```bash
+node --import tsx scripts/install-id.ts
+```
+
+3. Sign it (pass `--install-id` or include `"installId"` in `claims.json` to bind the license to that deployment):
 
 ```bash
 node --import tsx scripts/license-issue.ts \
-  --claims claims.json --private ~/.taktis/keys/private.pem --out license.json
+  --claims claims.json --private ~/.taktis/keys/private.pem --install-id <uuid> --out license.json
 ```
 
-3. Add a row to `docs/licenses/ledger.json` with the same `licenseId`, the client
+4. Add a row to `docs/licenses/ledger.json` with the same `licenseId`, the client
    name, the key id, and the expiry.
 
-4. Copy `license.json` to the client install at `/data/license.json` and restart
+5. Copy `license.json` to the client install at `/data/license.json` and restart
    the app. `GET /api/health` must report `license.valid: true`.
 
 ## Renewal
@@ -72,17 +79,30 @@ expires. Never edit a signed license; the signature breaks.
 
 ## Expiry and failure
 
-An expired, missing, malformed, or badly signed license does not stop the base
-modules. Core stays writable, unlicensed add-on surfaces return 404, and health
-reports `status: degraded` with the reason. Read-only mode is reserved for a
-failed migration, not for licensing (ADR-015).
+An expired, missing, malformed, badly signed, or `install_mismatch` license does
+not stop the base modules. Core stays writable, unlicensed add-on surfaces
+return 404, and health reports `status: degraded` with the reason (without
+exposing the local `installId`). Read-only mode is reserved for a failed
+migration, not for licensing (ADR-015).
+
+## Install binding & casual-copy scope
+
+Each deployment generates a persistent `installId` (`crypto.randomUUID()`) on
+first boot in `core_meta` (`key = 'install_id'`) and mirrors it to
+`/data/install-id`. When a license includes `installId`, `verifyLicense` enforces
+that it matches the local `installId` and returns `reason: 'install_mismatch'`
+otherwise. Existing 0.1.0 licenses without `installId` remain valid for
+backward compatibility.
+
+This binding is intentionally **not** hardware-fingerprinted (no MAC/CPU/disk
+serial checks) so that legitimate DB backup/restore and server migrations keep
+working. It deters casual copying of `/data/license.json` to unrelated servers,
+not determined tampering with the database or filesystem.
 
 ## What the ledger tracks
 
 `licenseId`, client, key id, modules, addons, `coreRange`, issued and expiry
-dates, status, and a note. It does not track install fingerprints. A license
-file is not bound to one deployment today; copying it to another server works.
-That is an accepted limitation, recorded in GitHub issue #1.
+dates, status, and a note.
 
 ## Revocation
 

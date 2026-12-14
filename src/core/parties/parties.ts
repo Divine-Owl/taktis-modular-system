@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import type Database from 'better-sqlite3';
 import type { PartyRow } from '../db/schema/core';
 import { withTx } from '../db/tx';
+import type { Tx } from '../ports/tx';
 import { normalizePhone } from './phone';
 
 export type PartyType = 'customer' | 'supplier' | 'both';
@@ -21,8 +22,8 @@ export interface CreatePartyResult {
   duplicatePhoneOf: string | null;
 }
 
-export function createParty(
-  sqlite: Database.Database,
+export function createPartyInTx(
+  tx: Tx,
   input: CreatePartyInput,
   now = new Date(),
 ): CreatePartyResult {
@@ -42,34 +43,40 @@ export function createParty(
   const duplicate =
     phone === null
       ? null
-      : (sqlite.prepare('SELECT id FROM core_parties WHERE phone = ? LIMIT 1').get(phone) as { id: string } | undefined);
+      : (tx.sqlite.prepare('SELECT id FROM core_parties WHERE phone = ? LIMIT 1').get(phone) as { id: string } | undefined);
 
   const id = randomUUID();
   const ts = now.toISOString();
-  withTx(sqlite, (tx) => {
-    tx.sqlite
-      .prepare(
-        `INSERT INTO core_parties (id, type, name, phone, email, address, tags, do_not_contact, merged_into_id, created_at, updated_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?)`,
-      )
-      .run(
-        id,
-        input.type ?? 'customer',
-        name,
-        phone,
-        email,
-        input.address ?? null,
-        JSON.stringify(input.tags ?? []),
-        input.doNotContact ? 1 : 0,
-        ts,
-        ts,
-      );
-  });
+  tx.sqlite
+    .prepare(
+      `INSERT INTO core_parties (id, type, name, phone, email, address, tags, do_not_contact, merged_into_id, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?)`,
+    )
+    .run(
+      id,
+      input.type ?? 'customer',
+      name,
+      phone,
+      email,
+      input.address ?? null,
+      JSON.stringify(input.tags ?? []),
+      input.doNotContact ? 1 : 0,
+      ts,
+      ts,
+    );
 
   return {
-    party: sqlite.prepare('SELECT * FROM core_parties WHERE id = ?').get(id) as PartyRow,
+    party: tx.sqlite.prepare('SELECT * FROM core_parties WHERE id = ?').get(id) as PartyRow,
     duplicatePhoneOf: duplicate?.id ?? null,
   };
+}
+
+export function createParty(
+  sqlite: Database.Database,
+  input: CreatePartyInput,
+  now = new Date(),
+): CreatePartyResult {
+  return withTx(sqlite, (tx) => createPartyInTx(tx, input, now));
 }
 
 export function findPartyById(sqlite: Database.Database, id: string): PartyRow | null {

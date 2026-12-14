@@ -3,10 +3,13 @@ import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { parseCsv } from '@/core/csv/csv';
 import { findSession, SESSION_COOKIE } from '@/core/auth/sessions';
-import type { Role } from '@/core/auth/permissions';
+import { writeGuard } from '@/core/license/guard';
+import { salesAccess } from '@/modules/sales/access';
 import { createCatalogPort, createPartyPort } from '@/core/parties/ports';
 import { getDatabase } from '@/core/db/runtime';
 import { createOrder } from '@/modules/sales/orders';
+import { requireModulePage } from '@/core/modules/guard';
+import { OrderLinesEditor } from './OrderLinesEditor';
 
 export const dynamic = 'force-dynamic';
 
@@ -14,7 +17,12 @@ async function submit(formData: FormData): Promise<void> {
   'use server';
   const db = getDatabase();
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
-  const role: Role = (token ? findSession(db, token)?.role : null) ?? 'staff';
+  const session = token ? findSession(db, token) : null;
+  if (!session) redirect('/login');
+  const access = salesAccess(session.role);
+  if (!access.ok) redirect(`/sales/orders/new?error=${encodeURIComponent(access.message)}`);
+  const writable = writeGuard();
+  if (!writable.ok) redirect(`/sales/orders/new?error=${encodeURIComponent(writable.message)}`);
   const catalog = createCatalogPort(db);
   const partyPhone = String(formData.get('partyPhone') ?? '').trim();
 
@@ -43,8 +51,8 @@ async function submit(formData: FormData): Promise<void> {
       party: { phone: partyPhone },
       channelId: String(formData.get('channelId') ?? '') || null,
       lines,
-      actorUserId: 'session',
-      actorRole: role,
+      actorUserId: session.id,
+      actorRole: session.role,
       note: String(formData.get('note') ?? '') || null,
     },
   );
@@ -60,6 +68,7 @@ export default async function NewOrderPage({
 }: {
   searchParams: Promise<{ error?: string; created?: string }>;
 }) {
+  requireModulePage('sales');
   const params = await searchParams;
   const db = getDatabase();
   const parties = db
@@ -67,6 +76,9 @@ export default async function NewOrderPage({
       "SELECT name, phone FROM core_parties WHERE type IN ('customer', 'both') AND merged_into_id IS NULL AND phone IS NOT NULL ORDER BY name",
     )
     .all() as Array<{ name: string; phone: string }>;
+  const products = db
+    .prepare('SELECT sku, name, price_idr AS priceIdr FROM core_products WHERE active = 1 ORDER BY name')
+    .all() as Array<{ sku: string; name: string; priceIdr: number }>;
   const channels = db.prepare('SELECT id, name, fee_percent_bp FROM sales_channels WHERE active = 1 ORDER BY name').all() as Array<{
     id: string;
     name: string;
@@ -112,16 +124,7 @@ export default async function NewOrderPage({
             ))}
           </select>
         </label>
-        <label className="space-y-1 text-sm lg:col-span-2">
-          <span className="text-slate-600">Baris: SKU, qty, harga (opsional), diskon (opsional)</span>
-          <textarea
-            name="lines"
-            required
-            rows={6}
-            placeholder={'K-1,2,,5000\nK-2,1'}
-            className="w-full rounded border border-slate-300 px-3 py-2 font-mono text-sm"
-          />
-        </label>
+        <OrderLinesEditor products={products} />
         <label className="space-y-1 text-sm lg:col-span-2">
           <span className="text-slate-600">Catatan</span>
           <input name="note" className="w-full rounded border border-slate-300 px-3 py-2" />

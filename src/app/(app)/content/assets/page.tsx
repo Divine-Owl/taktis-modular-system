@@ -7,6 +7,7 @@ import { getDatabase } from '@/core/db/runtime';
 import { createFilePort } from '@/core/files/files';
 import { contentAccess } from '@/modules/content/access';
 import { assetTags, deleteAsset, ingestAsset, listAssets } from '@/modules/content/assets';
+import { requireModulePage } from '@/core/modules/guard';
 
 export const dynamic = 'force-dynamic';
 
@@ -61,6 +62,7 @@ export default async function AssetsPage({
 }: {
   searchParams: Promise<{ error?: string }>;
 }) {
+  requireModulePage('content');
   const params = await searchParams;
   const db = getDatabase();
   const token = (await cookies()).get(SESSION_COOKIE)?.value;

@@ -134,7 +134,7 @@ test('the print stylesheet hides navigation and the page renders a print sheet',
   assert.match(css, /\[data-print='hide'\]\s*\{\s*display: none !important;/);
   assert.match(css, /\.print-sheet/);
 
-  const layout = readFileSync(join(import.meta.dirname, '../../src/app/(app)/layout.tsx'), 'utf8');
+  const layout = readFileSync(join(import.meta.dirname, '../../src/components/AppShell.tsx'), 'utf8');
   assert.match(layout, /data-print="hide"/);
 
   const page = readFileSync(

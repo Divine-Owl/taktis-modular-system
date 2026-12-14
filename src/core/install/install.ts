@@ -1,6 +1,7 @@
 import type Database from 'better-sqlite3';
 import { runMigrations, type MigrationRoot } from '../db/migrate';
 import type { ModuleManifest } from '../manifest/types';
+import { getEnabledModules } from '../modules/registry';
 
 export interface InstallInput {
   manifest: ModuleManifest;
@@ -105,7 +106,10 @@ export function recordLicense(sqlite: Database.Database, claims: { licenseId: st
 }
 
 export function installedModules(sqlite: Database.Database): string[] {
+  const enabled = new Set<string>(getEnabledModules());
   return (sqlite.prepare('SELECT module_id FROM core_module_installs WHERE active = 1 ORDER BY module_id').all() as Array<{
     module_id: string;
-  }>).map((row) => row.module_id);
+  }>)
+    .map((row) => row.module_id)
+    .filter((id) => enabled.has(id));
 }

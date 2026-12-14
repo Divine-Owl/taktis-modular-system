@@ -6,6 +6,7 @@ import { salesAccess } from '@/modules/sales/access';
 import { bookedOrders, salesTotals } from '@/modules/sales/reports';
 import { paymentSummary } from '@/modules/sales/payments';
 import type { OrderRow } from '@/modules/sales/schema';
+import { requireModulePage } from '@/core/modules/guard';
 
 export const dynamic = 'force-dynamic';
 
@@ -23,6 +24,7 @@ function startOfMonth(now: Date): string {
 }
 
 export default async function SalesPage() {
+  requireModulePage('sales');
   const db = getDatabase();
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
   const access = salesAccess(token ? findSession(db, token)?.role ?? null : null);

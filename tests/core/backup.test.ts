@@ -46,7 +46,7 @@ test('a backup produces a readable database and a matching manifest', () => {
 
     const copy = openDatabase(path);
     try {
-      assert.equal((copy.prepare('SELECT MAX(version) AS n FROM schema_migrations').get() as { n: number }).n, 7);
+      assert.equal((copy.prepare('SELECT MAX(version) AS n FROM schema_migrations').get() as { n: number }).n, 9);
     } finally {
       copy.close();
     }
@@ -92,7 +92,7 @@ test('restore into a fresh path opens the copy and passes health', () => {
     if (restored.ok) {
       assert.equal(restored.data.health.ok, true);
       assert.equal(restored.data.health.status, 'degraded');
-      assert.equal(restored.data.health.migrations[0].version, 7);
+      assert.equal(restored.data.health.migrations[0].version, 9);
     }
 
     const again = restoreBackup({ backupPath: join(outDir, backup.data.database.path), targetPath: target });
@@ -239,7 +239,7 @@ test('base export writes the SQLite copy plus one CSV per module', () => {
 
     const copy = openDatabase(result.database);
     try {
-      assert.equal((copy.prepare('SELECT MAX(version) AS n FROM schema_migrations').get() as { n: number }).n, 7);
+      assert.equal((copy.prepare('SELECT MAX(version) AS n FROM schema_migrations').get() as { n: number }).n, 9);
     } finally {
       copy.close();
     }

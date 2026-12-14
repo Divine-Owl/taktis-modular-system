@@ -5,6 +5,7 @@ import { createPartyPort } from '@/core/parties/ports';
 import { normalizeWhatsAppInbound, verifyWebhookToken, verifyWhatsAppSignature } from '@/core/webhooks/whatsapp';
 import { ingestInbound } from '@/modules/chatbot/channel';
 import { clientIp, consume } from '@/core/http/ratelimit';
+import { requireModuleApi } from '@/core/modules/guard';
 
 export const dynamic = 'force-dynamic';
 
@@ -15,6 +16,8 @@ function appSecret(sqlite: ReturnType<typeof getDatabase>): string {
 
 /** Meta webhook verification handshake. */
 export async function GET(request: Request): Promise<Response> {
+  const blocked = requireModuleApi('chatbot');
+  if (blocked) return blocked;
   const url = new URL(request.url);
   const mode = url.searchParams.get('hub.mode');
   const token = url.searchParams.get('hub.verify_token');
@@ -27,6 +30,8 @@ export async function GET(request: Request): Promise<Response> {
 }
 
 export async function POST(request: Request): Promise<NextResponse> {
+  const blocked = requireModuleApi('chatbot');
+  if (blocked) return blocked;
   if (!consume(`webhook:meta:${clientIp(request)}`, 120, 60_000)) {
     return NextResponse.json({ error: { code: 'rate_limited' } }, { status: 429 });
   }

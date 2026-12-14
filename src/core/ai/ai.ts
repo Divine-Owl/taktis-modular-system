@@ -58,13 +58,15 @@ export function createAiPort(sqlite: Database.Database, config: AiConfig, deps: 
       const model = config.model ?? 'gpt-4o-mini';
       const baseUrl = (config.baseUrl ?? 'https://api.openai.com/v1').replace(/\/$/, '');
       const started = Date.now();
-      const controller = AbortSignal.timeout(input.timeoutMs ?? config.timeoutMs ?? 15_000);
+      const timeoutMs = input.timeoutMs ?? config.timeoutMs ?? 15_000;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
 
       try {
         const response = await fetchImpl(`${baseUrl}/chat/completions`, {
           method: 'POST',
           headers: { 'content-type': 'application/json', authorization: `Bearer ${apiKey}` },
-          signal: controller,
+          signal: controller.signal,
           body: JSON.stringify({
             model,
             max_tokens: input.maxTokens ?? config.maxTokens ?? 400,
@@ -104,6 +106,8 @@ export function createAiPort(sqlite: Database.Database, config: AiConfig, deps: 
           return fail('unavailable', 'timeout');
         }
         return fail('unavailable', error instanceof Error ? error.message : 'ai call failed');
+      } finally {
+        clearTimeout(timer);
       }
     },
   };

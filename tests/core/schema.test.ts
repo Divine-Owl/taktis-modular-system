@@ -35,14 +35,14 @@ function party(sqlite: Database.Database, id: string, phone: string | null = nul
     .run(id, 'customer', `Party ${id}`, phone, mergedInto, '2026-12-10T00:00:00.000Z', '2026-12-10T00:00:00.000Z');
 }
 
-test('all 20 core tables exist after migration', () => {
+test('all 21 core tables exist after migration', () => {
   const db = coreDb();
   try {
     const names = tableNames(db.sqlite);
     for (const table of CORE_TABLE_NAMES) {
       assert.equal(names.includes(table), true, `missing table ${table}`);
     }
-    assert.equal(CORE_TABLE_NAMES.length, 20);
+    assert.equal(CORE_TABLE_NAMES.length, 21);
   } finally {
     db.cleanup();
   }

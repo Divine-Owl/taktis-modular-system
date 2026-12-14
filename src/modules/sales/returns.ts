@@ -146,9 +146,20 @@ export function createReturn(
     if (line.resellable) needsStock = true;
   }
 
-  if (needsStock && !input.stock) return fail('unavailable', 'stock port is not available for a resellable return');
-  if (needsStock && input.stock && !(input.stock.locationId ?? order.location_id)) {
-    return fail('conflict', 'a location is required to return stock');
+  let shouldReturnStock = needsStock;
+  if (needsStock && !input.stock) {
+    if (order.location_id === null) {
+      shouldReturnStock = false;
+    } else {
+      return fail('unavailable', 'stock port is not available for a resellable return');
+    }
+  }
+  if (shouldReturnStock && input.stock && !(input.stock.locationId ?? order.location_id)) {
+    if (order.stock_verified === 0) {
+      shouldReturnStock = false;
+    } else {
+      return fail('conflict', 'a location is required to return stock');
+    }
   }
 
   const ts = now.toISOString();
@@ -169,8 +180,8 @@ export function createReturn(
           order.id,
           input.reason.trim(),
           refundTotal,
-          needsStock ? 1 : 0,
-          needsStock ? (input.stock?.locationId ?? order.location_id) : null,
+          shouldReturnStock ? 1 : 0,
+          shouldReturnStock ? (input.stock?.locationId ?? order.location_id) : null,
           input.idempotencyKey.trim(),
           input.actorUserId,
           ts,
@@ -195,7 +206,7 @@ export function createReturn(
             line.refundIdr ?? 0,
           );
 
-        if (line.resellable && input.stock) {
+        if (line.resellable && shouldReturnStock && input.stock) {
           const received = input.stock.port.receive(
             {
               productId: item.product_id,
@@ -220,7 +231,7 @@ export function createReturn(
           action: 'sales.return.created',
           entityType: 'return',
           entityId: returnId,
-          metadata: { orderId: order.id, refundIdr: refundTotal, stockReturned: needsStock },
+          metadata: { orderId: order.id, refundIdr: refundTotal, stockReturned: shouldReturnStock },
         },
         now,
       );

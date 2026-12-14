@@ -4,7 +4,7 @@ import type { Tx } from './tx';
 export interface StockAvailability {
   onHand: number;
   reserved: number;
-  available: number;
+  available: number | null;
 }
 
 export interface StockPort {

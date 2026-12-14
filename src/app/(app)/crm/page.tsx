@@ -5,6 +5,7 @@ import { getDatabase } from '@/core/db/runtime';
 import { crmAccess } from '@/modules/crm/access';
 import { listProfiles, provisionCustomerProfiles } from '@/modules/crm/profiles';
 import { STAGES, type Stage } from '@/modules/crm/schema';
+import { requireModulePage } from '@/core/modules/guard';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,6 +14,7 @@ function stageOf(value: string | undefined): Stage | undefined {
 }
 
 export default async function CrmPage({ searchParams }: { searchParams: Promise<{ stage?: string }> }) {
+  requireModulePage('crm');
   const query = await searchParams;
   const db = getDatabase();
   const token = (await cookies()).get(SESSION_COOKIE)?.value;

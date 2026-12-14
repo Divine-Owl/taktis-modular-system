@@ -161,7 +161,7 @@ test('the chatbot manifest declares its surface and lands in the generated regis
   assert.equal(manifest.portsProvided.includes('PartyMergePort'), true);
   assert.deepEqual(
     manifest.migrations.map((migration) => migration.file),
-    ['0001_init.sql', '0002_ratelimit.sql', '0003_llm.sql'],
+    ['0001_init.sql', '0002_ratelimit.sql', '0003_llm.sql', '0004_message_core_link.sql'],
   );
 
   const registered = MODULE_MANIFESTS.find((entry) => entry.id === 'chatbot');

@@ -7,21 +7,25 @@ export interface CsrfFailure {
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 
 function hostOf(request: Request): string {
-  const forwarded = request.headers.get('x-forwarded-host');
-  if (forwarded) return forwarded.split(',')[0]?.trim() ?? '';
+  if (process.env.TRUST_PROXY === '1') {
+    const forwarded = request.headers.get('x-forwarded-host');
+    if (forwarded) return forwarded.split(',')[0]?.trim() ?? '';
+  }
   return request.headers.get('host') ?? new URL(request.url).host;
 }
 
 /**
  * Cookie-authenticated writes must come from the same host. SameSite=Lax is the
- * first line; this rejects a mismatched Origin or Referer that still carries the
- * cookie. A server-to-server caller with its own token is not covered here; those
- * routes verify a signature or a shared token instead.
+ * first line; this rejects a mismatched Origin, Referer, or Sec-Fetch-Site that
+ * still carries the cookie.
  */
 export function checkCsrf(request: Request): CsrfFailure | null {
   if (SAFE_METHODS.has(request.method.toUpperCase())) return null;
   const host = hostOf(request);
   const failure: CsrfFailure = { status: 403, code: 'forbidden', message: 'cross-origin request refused' };
+
+  const secFetchSite = request.headers.get('sec-fetch-site');
+  if (secFetchSite === 'cross-site') return failure;
 
   const origin = request.headers.get('origin');
   if (origin !== null) {

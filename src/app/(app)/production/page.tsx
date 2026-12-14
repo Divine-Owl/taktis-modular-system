@@ -4,6 +4,7 @@ import { findSession, SESSION_COOKIE } from '@/core/auth/sessions';
 import { getDatabase } from '@/core/db/runtime';
 import { productionAccess } from '@/modules/production/access';
 import { activeBatchCount, overdueBatchCount, stageBoard } from '@/modules/production/yield';
+import { requireModulePage } from '@/core/modules/guard';
 
 export const dynamic = 'force-dynamic';
 
@@ -18,6 +19,7 @@ const STAGE_LABEL = {
 const BOARD_STAGES = ['queued', 'in_progress', 'qc'] as const;
 
 export default async function ProductionPage() {
+  requireModulePage('production');
   const db = getDatabase();
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
   const access = productionAccess(token ? findSession(db, token)?.role ?? null : null);

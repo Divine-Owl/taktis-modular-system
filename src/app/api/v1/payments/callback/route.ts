@@ -5,11 +5,14 @@ import { hasAddon } from '@/core/license/license';
 import { createPaymentPort } from '@/core/payments/gateway';
 import { handleGatewayCallback } from '@/modules/sales/gateway';
 import { clientIp, consume } from '@/core/http/ratelimit';
+import { requireModuleApi } from '@/core/modules/guard';
 
 export const dynamic = 'force-dynamic';
 
 /** SL-07 add-on: the provider callback. Unlicensed means the route is absent. */
 export async function POST(request: Request): Promise<NextResponse> {
+  const blocked = requireModuleApi('sales');
+  if (blocked) return blocked;
   const gate = addonGate(hasAddon('SL-07'));
   if (!gate.ok) return NextResponse.json({ error: { code: gate.code } }, { status: gate.status });
 

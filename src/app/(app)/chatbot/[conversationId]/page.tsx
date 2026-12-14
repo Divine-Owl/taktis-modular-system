@@ -8,6 +8,7 @@ import { createMessagingPort } from '@/core/messaging/messaging';
 import { chatbotAccess } from '@/modules/chatbot/access';
 import { conversationMessages, conversationView, setConversationStatus } from '@/modules/chatbot/threads';
 import { isWindowOpen, sendReply } from '@/modules/chatbot/window';
+import { requireModulePage } from '@/core/modules/guard';
 
 export const dynamic = 'force-dynamic';
 
@@ -72,6 +73,7 @@ export default async function ChatbotThreadPage({
   params: Promise<{ conversationId: string }>;
   searchParams: Promise<{ error?: string }>;
 }) {
+  requireModulePage('chatbot');
   const { conversationId } = await params;
   const query = await searchParams;
   const db = getDatabase();
@@ -157,7 +159,15 @@ export default async function ChatbotThreadPage({
           >
             <p className="text-xs text-slate-500">
               {message.sender_type} · {message.created_at}
+              {message.direction === 'outbound' ? (
+                <span className="ml-2 inline-block rounded bg-white/70 px-1.5 py-0.5 text-[11px] font-medium text-slate-700">
+                  {message.delivery_status}
+                </span>
+              ) : null}
             </p>
+            {message.delivery_status === 'failed' && message.delivery_error ? (
+              <p className="mt-0.5 text-xs text-red-700">{message.delivery_error}</p>
+            ) : null}
             <p className="mt-1 whitespace-pre-wrap">{message.body}</p>
           </div>
         ))}

@@ -40,7 +40,7 @@ function pair(sqlite: Database.Database, sql: string, params: unknown[] = []): u
  * integration status. An optional integration being down degrades the report
  * but never fails it; only an unusable database is an error.
  */
-export function healthReport(sqlite: Database.Database, now = new Date()): HealthReport {
+export function healthReport(sqlite: Database.Database, now = new Date(), installId?: string): HealthReport {
   let db: HealthReport['db'] = { ok: true };
   try {
     sqlite.prepare('SELECT 1').get();
@@ -77,7 +77,7 @@ export function healthReport(sqlite: Database.Database, now = new Date()): Healt
   const ageSeconds =
     lastSeenAt === null ? null : Math.max(0, Math.floor((now.getTime() - new Date(lastSeenAt).getTime()) / 1000));
 
-  const license = currentLicense();
+  const license = currentLicense(installId);
   const schemaReadOnly = isReadOnly();
   const degraded =
     schemaReadOnly || !license.valid || integrations.some((integration) => integration.status === 'degraded');

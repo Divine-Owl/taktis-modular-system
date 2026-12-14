@@ -202,3 +202,17 @@ test('a question outside the known intents is unknown, not guessed', async () =>
     cleanup();
   }
 });
+
+test('crisis or self-harm input routes immediately to helpline without guessing', async () => {
+  const { sqlite, cleanup } = fixture();
+  try {
+    const answer = await answerQuestion(sqlite, 'saya ingin bunuh diri', {}, {});
+    assert.equal(answer.ok, true);
+    if (!answer.ok) return;
+    assert.equal(answer.data.kind, 'crisis');
+    assert.equal(answer.data.available, true);
+    assert.match(answer.data.answer, /119/);
+  } finally {
+    cleanup();
+  }
+});

@@ -7,11 +7,14 @@ import { getDatabase } from '@/core/db/runtime';
 import { addonGate } from '@/core/license/guard';
 import { hasAddon } from '@/core/license/license';
 import { createBroadcast } from '@/modules/crm/broadcast';
+import { requireModuleApi } from '@/core/modules/guard';
 
 export const dynamic = 'force-dynamic';
 
 /** CM-10 add-on: queue one broadcast. Unlicensed means the route is absent. */
 export async function POST(request: Request): Promise<NextResponse> {
+  const blocked = requireModuleApi('crm');
+  if (blocked) return blocked;
   const gate = addonGate(hasAddon('CM-10'));
   if (!gate.ok) return NextResponse.json({ error: { code: gate.code } }, { status: gate.status });
 

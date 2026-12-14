@@ -8,7 +8,8 @@ export type NotificationCondition =
   | 'handoff'
   | 'post_due'
   | 'post_failed'
-  | 'integration_degraded';
+  | 'integration_degraded'
+  | 'master_data_changed';
 
 export interface NotificationPort {
   /** Owner alerts only. There is no in-app inbox. */

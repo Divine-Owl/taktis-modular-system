@@ -54,7 +54,7 @@ test('Core alone boots, migrates, and serves health with no business module', ()
     const report = healthReport(sqlite, TS);
     assert.equal(report.ok, true);
     assert.deepEqual(report.installedModules, []);
-    assert.deepEqual(report.migrations, [{ module: 'core', version: 7 }]);
+    assert.deepEqual(report.migrations, [{ module: 'core', version: 9 }]);
     assert.equal(report.license.reason, 'missing');
     assert.equal(getSettings(sqlite).timezone, 'Asia/Jakarta');
   } finally {

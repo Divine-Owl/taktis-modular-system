@@ -7,6 +7,9 @@ import { resetDatabase, setDatabase } from '@/core/db/runtime';
 import { dashboardCards } from '@/core/dashboard/cards';
 import { healthReport } from '@/core/dashboard/health';
 import { setReadOnly } from '@/core/license/guard';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { getOrCreateInstallId } from '@/core/license/install-id';
 import { resetLicenseState, setLicenseState, signLicense, verifyLicense } from '@/core/license/license';
 import type { ModuleManifest } from '@/core/manifest/types';
 import { createTestDb } from '../helpers/db';
@@ -62,7 +65,7 @@ test('health reports db, migrations, modules, license, worker, and integrations'
     assert.equal(report.status, 'ok');
     assert.equal(report.version, '0.1.0');
     assert.deepEqual(report.db, { ok: true });
-    assert.deepEqual(report.migrations, [{ module: 'core', version: 7 }]);
+    assert.deepEqual(report.migrations, [{ module: 'core', version: 9 }]);
     assert.deepEqual(report.installedModules, ['warehouse']);
     assert.deepEqual(report.license, { valid: true, reason: 'ok', readOnly: false });
     assert.deepEqual(report.schema, { readOnly: false, reason: null });
@@ -201,4 +204,62 @@ test('the dashboard renders one manifest card per installed module and no KPI ma
     href: '/warehouse',
   });
   assert.deepEqual(dashboardCards(manifests, []), []);
+});
+
+test('health reports install_mismatch without leaking the local installId', async () => {
+  const { sqlite, cleanup } = db();
+  const dataDir = mkdtempSync(join(tmpdir(), 'taktis-health-install-'));
+  const previousDb = process.env.DATABASE_URL;
+  const previousLicense = process.env.LICENSE_PATH;
+  const previousDataDir = process.env.DATA_DIR;
+  try {
+    const localId = getOrCreateInstallId(sqlite, dataDir);
+    const mismatchedLicense = signLicense(
+      {
+        licenseId: 'lic-mismatch',
+        modules: ['warehouse'],
+        addons: ['CR-14'],
+        coreRange: '^0.1',
+        issuedAt: '2026-12-01T00:00:00.000Z',
+        expiresAt: '2027-12-01T00:00:00.000Z',
+        installId: '99999999-9999-4999-8999-999999999999',
+      },
+      PRIVATE_PEM,
+    );
+    const licensePath = join(dataDir, 'license.json');
+    writeFileSync(licensePath, JSON.stringify(mismatchedLicense));
+
+    setLicenseState(
+      verifyLicense(mismatchedLicense, {
+        publicKey: PUBLIC_PEM,
+        now: TS,
+      }),
+    );
+
+    process.env.DATABASE_URL = sqlite.name;
+    process.env.DATA_DIR = dataDir;
+    process.env.LICENSE_PATH = licensePath;
+    setDatabase(sqlite, sqlite.name);
+
+    const response = await healthRoute();
+    assert.equal(response.status, 200);
+    const raw = await response.text();
+    const body = JSON.parse(raw) as { status: string; license: { valid: boolean; reason: string } };
+    assert.equal(body.status, 'degraded');
+    assert.equal(body.license.valid, false);
+    assert.equal(body.license.reason, 'install_mismatch');
+    assert.equal(raw.includes(localId), false);
+    assert.equal(raw.includes('99999999-9999-4999-8999-999999999999'), false);
+  } finally {
+    resetDatabase();
+    resetLicenseState();
+    if (previousDb === undefined) delete process.env.DATABASE_URL;
+    else process.env.DATABASE_URL = previousDb;
+    if (previousLicense === undefined) delete process.env.LICENSE_PATH;
+    else process.env.LICENSE_PATH = previousLicense;
+    if (previousDataDir === undefined) delete process.env.DATA_DIR;
+    else process.env.DATA_DIR = previousDataDir;
+    rmSync(dataDir, { recursive: true, force: true });
+    cleanup();
+  }
 });
