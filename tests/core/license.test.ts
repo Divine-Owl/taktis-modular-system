@@ -197,7 +197,7 @@ test('the upload route returns 403 only when the schema is read-only', async () 
   try {
     sqlite.prepare('INSERT INTO core_businesses (id, name, created_at, updated_at) VALUES (?, ?, ?, ?)').run('business', 'Toko', TS.toISOString(), TS.toISOString());
     createUser(sqlite, { businessId: 'business', email: 'owner@example.com', name: 'Owner', password: 'rahasia-owner', role: 'owner' }, TS);
-    const session = login(sqlite, 'owner@example.com', 'rahasia-owner', {}, TS);
+    const session = login(sqlite, 'owner@example.com', 'rahasia-owner', {}, new Date());
     if (!session.ok) throw new Error('login failed');
     process.env.DATABASE_URL = (sqlite as unknown as { name: string }).name;
     setDatabase(sqlite, process.env.DATABASE_URL);

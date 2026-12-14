@@ -28,7 +28,8 @@ function fixture() {
     ],
   });
   registerChannel(handle.sqlite, { channel: 'whatsapp', accountRef: ACCOUNT }, TS);
-  return { ...handle, parties: createPartyPort(handle.sqlite), messaging: createMessagingPort(handle.sqlite) };
+  let clock = TS;
+  return { ...handle, parties: createPartyPort(handle.sqlite), messaging: createMessagingPort(handle.sqlite, { now: () => clock }), setNow: (d: Date) => { clock = d; } };
 }
 
 function inbound(id: string, text: string, occurredAt = '2026-12-10T00:00:00.000Z'): NormalizedInbound {
@@ -50,13 +51,14 @@ async function openThread(sqlite: ReturnType<typeof fixture>['sqlite'], parties:
 }
 
 test('free-form works inside 24 hours and is blocked exactly at the boundary', async () => {
-  const { sqlite, parties, messaging, cleanup } = fixture();
+  const { sqlite, parties, messaging, setNow, cleanup } = fixture();
   try {
     const conversationId = await openThread(sqlite, parties);
     assert.equal(windowEndsAt('2026-12-10T00:00:00.000Z'), '2026-12-11T00:00:00.000Z');
     assert.equal(isWindowOpen(conversationById(sqlite, conversationId)!, new Date('2026-12-10T23:59:59.000Z')), true);
     assert.equal(isWindowOpen(conversationById(sqlite, conversationId)!, new Date('2026-12-11T00:00:00.000Z')), false);
 
+    setNow(new Date('2026-12-10T23:00:00.000Z'));
     const inside = sendReply(
       sqlite,
       { conversationId, body: 'Halo juga', actorUserId: 'staff-1', idempotencyKey: 'reply-1' },
@@ -69,6 +71,7 @@ test('free-form works inside 24 hours and is blocked exactly at the boundary', a
     assert.equal(inside.data.message.direction, 'outbound');
     assert.equal(inside.data.message.status, 'queued');
 
+    setNow(new Date('2026-12-11T00:00:00.000Z'));
     const closed = sendReply(
       sqlite,
       { conversationId, body: 'Halo lagi', actorUserId: 'staff-1', idempotencyKey: 'reply-2' },
@@ -92,9 +95,10 @@ test('free-form works inside 24 hours and is blocked exactly at the boundary', a
 });
 
 test('a template is allowed outside the window and recorded in the thread', async () => {
-  const { sqlite, parties, messaging, cleanup } = fixture();
+  const { sqlite, parties, messaging, setNow, cleanup } = fixture();
   try {
     const conversationId = await openThread(sqlite, parties);
+    setNow(new Date('2026-12-15T00:00:00.000Z'));
     const sent = sendReply(
       sqlite,
       {

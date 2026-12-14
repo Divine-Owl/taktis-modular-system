@@ -36,10 +36,12 @@ function fixture() {
     ],
   });
   registerChannel(handle.sqlite, { channel: 'whatsapp', accountRef: ACCOUNT }, TS);
+  let clock = TS;
   return {
     ...handle,
     parties: createPartyPort(handle.sqlite),
-    messaging: createMessagingPort(handle.sqlite),
+    messaging: createMessagingPort(handle.sqlite, { now: () => clock }),
+    setNow: (d: Date) => { clock = d; },
   };
 }
 
@@ -85,9 +87,10 @@ test('a duplicate provider message stores one message and one party', async () =
 });
 
 test('free-form replies stop exactly at the 24-hour boundary', async () => {
-  const { sqlite, parties, messaging, cleanup } = fixture();
+  const { sqlite, parties, messaging, setNow, cleanup } = fixture();
   try {
     const conversationId = await thread(sqlite, parties);
+    setNow(new Date('2026-12-10T23:59:59.000Z'));
     const inside = sendReply(
       sqlite,
       { conversationId, body: 'Halo juga', actorUserId: 'staff-1', idempotencyKey: 'r-1' },
@@ -96,6 +99,7 @@ test('free-form replies stop exactly at the 24-hour boundary', async () => {
     );
     assert.equal(inside.ok, true, inside.ok ? '' : inside.message);
 
+    setNow(new Date('2026-12-11T00:00:00.000Z'));
     const outside = sendReply(
       sqlite,
       { conversationId, body: 'Halo lagi', actorUserId: 'staff-1', idempotencyKey: 'r-2' },
