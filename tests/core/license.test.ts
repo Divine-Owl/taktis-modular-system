@@ -355,3 +355,70 @@ test('every null adapter returns its documented reason', async () => {
   );
   assert.deepEqual(notification, { ok: true, data: { sent: false } });
 });
+
+test('installId claim matches, mismatches with install_mismatch, and remains valid when absent', () => {
+  const localId = '11111111-1111-4111-8111-111111111111';
+  const otherId = '22222222-2222-4222-8222-222222222222';
+
+  const matching = verifyLicense(
+    signLicense(claims({ installId: localId, addons: ['CR-14'] }), PRIVATE_PEM),
+    { publicKey: PUBLIC_PEM, now: TS, installId: localId },
+  );
+  assert.equal(matching.valid, true);
+  assert.equal(matching.reason, 'ok');
+
+  const mismatched = verifyLicense(
+    signLicense(claims({ installId: localId, addons: ['CR-14'] }), PRIVATE_PEM),
+    { publicKey: PUBLIC_PEM, now: TS, installId: otherId },
+  );
+  assert.equal(mismatched.valid, false);
+  assert.equal(mismatched.readOnly, true);
+  assert.equal(mismatched.reason, 'install_mismatch');
+
+  setLicenseState(mismatched);
+  try {
+    assert.equal(writeGuard().ok, true);
+    assert.equal(hasAddon('CR-14'), false);
+    const gate = addonGate(hasAddon('CR-14'));
+    assert.equal(gate.ok, false);
+    if (!gate.ok) assert.equal(gate.status, 404);
+  } finally {
+    resetLicenseState();
+  }
+
+  const legacy = verifyLicense(
+    signLicense(claims({ addons: ['CR-14'] }), PRIVATE_PEM),
+    { publicKey: PUBLIC_PEM, now: TS, installId: otherId },
+  );
+  assert.equal(legacy.valid, true);
+  assert.equal(legacy.reason, 'ok');
+});
+
+test('scripts/license-issue.ts embeds --install-id into signed license claims', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'taktis-issue-'));
+  const claimsPath = join(dir, 'claims.json');
+  const keyPath = join(dir, 'private.pem');
+  const outPath = join(dir, 'license.json');
+  const targetId = '33333333-3333-4333-8333-333333333333';
+
+  writeFileSync(claimsPath, JSON.stringify(claims()));
+  writeFileSync(keyPath, PRIVATE_PEM);
+
+  const root = join(import.meta.dirname, '../..');
+  const env: NodeJS.ProcessEnv = { ...process.env, NODE_OPTIONS: '' };
+  delete env.NODE_TEST_CONTEXT;
+  const res = spawnSync(
+    process.execPath,
+    ['--import', 'tsx', join(root, 'scripts/license-issue.ts'), '--claims', claimsPath, '--private', keyPath, '--install-id', targetId, '--out', outPath],
+    { cwd: root, encoding: 'utf8', env },
+  );
+  assert.equal(res.status, 0, res.stderr);
+
+  const loaded = loadLicense(outPath, { publicKey: PUBLIC_PEM, now: TS, installId: targetId });
+  assert.equal(loaded.valid, true);
+  assert.equal(loaded.claims?.installId, targetId);
+
+  const wrong = loadLicense(outPath, { publicKey: PUBLIC_PEM, now: TS, installId: '44444444-4444-4444-8444-444444444444' });
+  assert.equal(wrong.valid, false);
+  assert.equal(wrong.reason, 'install_mismatch');
+});
