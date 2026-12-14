@@ -4,34 +4,28 @@ import type { ReactNode } from 'react';
 import { findSession, SESSION_COOKIE } from '@/core/auth/sessions';
 import type { Role } from '@/core/auth/permissions';
 import { getDatabase } from '@/core/db/runtime';
-import { isModuleId, type ModuleId } from '@/core/manifest/types';
-import { visibleNav } from '@/core/settings/nav';
+import { getEnabledNavItems } from '@/core/modules/registry';
 
 export const dynamic = 'force-dynamic';
 
-async function loadShell(): Promise<{ installed: ModuleId[]; role: Role }> {
-  let installed: ModuleId[] = [];
+async function loadRole(): Promise<Role> {
   let role: Role = 'owner';
   try {
     const db = getDatabase();
-    const rows = db.prepare('SELECT module_id FROM core_module_installs WHERE active = 1').all() as Array<{
-      module_id: string;
-    }>;
-    installed = rows.map((r) => r.module_id).filter(isModuleId);
     const token = (await cookies()).get(SESSION_COOKIE)?.value;
     if (token) {
       const user = findSession(db, token);
       if (user) role = user.role;
     }
   } catch {
-    installed = [];
+    role = 'owner';
   }
-  return { installed, role };
+  return role;
 }
 
 export default async function AppLayout({ children }: { children: ReactNode }) {
-  const { installed, role } = await loadShell();
-  const nav = visibleNav(installed, role);
+  const role = await loadRole();
+  const nav = getEnabledNavItems(role);
 
   return (
     <div className="min-h-screen bg-slate-50">

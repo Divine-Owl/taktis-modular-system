@@ -132,7 +132,7 @@ async function answerStock(question: string, tokens: string[], ports: AnswerPort
     return unavailable('stock', source, 'Lokasi stok belum tersedia. Coba lagi nanti.');
   }
   const availability = await (ports.stock as StockPort).getAvailability(productId, location.data.locationId);
-  if (!availability.ok) {
+  if (!availability.ok || availability.data.available === null || availability.data.available === undefined) {
     return unavailable('stock', source, 'Data stok sedang tidak tersedia. Coba lagi nanti.');
   }
   return ok({

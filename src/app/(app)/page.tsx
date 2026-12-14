@@ -1,6 +1,5 @@
 import { getDatabase } from '@/core/db/runtime';
-import { dashboardCards } from '@/core/dashboard/cards';
-import { MODULE_MANIFESTS } from '@/core/manifest/registry.generated';
+import { getEnabledModules, getEnabledWidgets } from '@/core/modules/registry';
 import { CORE_VERSION } from '@/core/license/public-key';
 import { EmptyState } from '@/components/ui/EmptyState';
 
@@ -8,17 +7,15 @@ export const dynamic = 'force-dynamic';
 
 export default function DashboardPage() {
   const db = getDatabase();
-  const installed = (
-    db.prepare('SELECT module_id FROM core_module_installs WHERE active = 1').all() as Array<{ module_id: string }>
-  ).map((row) => row.module_id);
-  const cards = dashboardCards(MODULE_MANIFESTS, installed, db);
+  const enabled = getEnabledModules();
+  const cards = getEnabledWidgets(db);
 
   return (
     <section className="space-y-6">
       <header>
         <h1 className="text-xl font-semibold text-slate-900">Ringkasan</h1>
         <p className="mt-1 text-sm text-slate-600">
-          Core {CORE_VERSION} · {installed.length} modul terpasang
+          Core {CORE_VERSION} · {enabled.length} modul terpasang
         </p>
       </header>
 
